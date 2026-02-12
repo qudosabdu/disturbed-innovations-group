@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Menu } from "lucide-react";
+import Assets from "@/lib/assests";
+import Link from "next/link";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,15 +40,16 @@ const Header = () => {
     >
       <div className="section-padding flex items-center justify-between px-6 md:px-32">
         {/* Logo */}
-        <a className="group flex items-center" href="/">
-          <div className="relative">
-            <img
-              src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/logo-dig-white-DZ1z6w9Z-1.png"
-              alt="DIG"
-              className="h-8 md:h-10 w-auto object-contain transition-opacity duration-300"
-            />
-          </div>
-        </a>
+        <Link className="group flex items-center" href="/">
+          <Image
+            src={Assets.logo}
+            alt="Logo"
+            width={120}
+            height={40}
+            className="transition-transform duration-700 group-hover:scale-105"
+          />
+        </Link>
+
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-8">

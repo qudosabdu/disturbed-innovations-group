@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import Assets from "@/lib/assests";
 
 interface Project {
   id: number;
@@ -17,28 +18,28 @@ const projects: Project[] = [
     id: 1,
     title: "WWE Live Tour",
     category: "Sports Entertainment",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-wwe-new-Bp7p8Dry-21.png",
+    image: Assets.WWE_Live,
     tag: "Sports Entertainment",
   },
   {
     id: 2,
     title: "Heineken Stadium Experience",
     category: "Sports Sponsorship",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-heineken-DRDjaQB6-22.png",
+    image: Assets.HeinekenStadium,
     tag: "Sports Sponsorship",
   },
   {
     id: 3,
     title: "Mastercard Priceless",
     category: "Brand Campaign",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-mastercard-Am2hhvS3-23.png",
+    image: Assets.MasterCard,
     tag: "Brand Campaign",
   },
   {
     id: 4,
     title: "Nescafe Experience",
     category: "Product Launch",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-nescafe-D482sGDF-24.png",
+    image: Assets.NescafeExperience,
     tag: "Product Launch",
   },
 ];
@@ -97,7 +98,7 @@ export default function FeaturedProjectsSlider() {
             {projects.map((project) => (
               <div
                 key={project.id}
-                className="min-w-[85%] md:min-w-[calc(25%-18px)] flex-shrink-0 snap-start"
+                className="flex-shrink-0 snap-start w-[85%] md:w-[23%]"
               >
                 <a href={`/projects/${project.id}`} className="block group/card">
                   <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-5">
@@ -115,7 +116,7 @@ export default function FeaturedProjectsSlider() {
                       </span>
                     </div>
                   </div>
-                  <h3 className="text-[18px] md:text-[20px] font-normal text-foreground group-hover/card:text-muted-foreground transition-colors duration-300">
+                  <h3 className="text-lg md:text-[20px] font-semibold text-foreground group-hover/card:text-muted-foreground transition-colors duration-300">
                     {project.title}
                   </h3>
                 </a>

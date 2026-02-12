@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Assets from '@/lib/assests';
 
 interface LocationCardProps {
   title: string;
@@ -14,32 +15,32 @@ const locations: LocationCardProps[] = [
   {
     title: "Shopping Malls",
     description: "High-traffic retail environments",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/activate-shopping-Bf5Ks7Hv-15.png",
+    image: Assets.ShoppingMall.src,
   },
   {
     title: "Train Stations",
     description: "Commuter touchpoints",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/activate-train-DGFM43_R-16.png",
+    image: Assets.TrainStation.src,
   },
   {
     title: "Music Events",
     description: "Festival & concert activations",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/activate-music-CLUXN5Md-17.png",
+    image: Assets.MusicEvents.src,
   },
   {
     title: "Sports Arenas",
     description: "High-energy fan engagement",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/activate-sports-Dv17CkrP-18.png",
+    image: Assets.SportArena.src,
   },
   {
     title: "Corporate Events",
     description: "B2B brand experiences",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/activate-corporate-DWNRdA8R-19.png",
+    image: Assets.CoorporateEvents.src,
   },
   {
     title: "Outdoor Spaces",
     description: "Public space activations",
-    image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/activate-outdoor-rdUAzOZx-20.png",
+    image: Assets.OutdoorSpaces,
   },
 ];
 
@@ -64,7 +65,7 @@ const LocationActivations = () => {
           <h2 className="text-[36px] md:text-[44px] font-normal leading-[1.2] tracking-[-0.01em] mb-4">
             Where We Activate
           </h2>
-          <p className="text-muted-foreground text-[16px] font-light max-w-2xl mx-auto opacity-70">
+          <p className="text-white/60 text-lg font-light max-w-2xl mx-auto ">
             Explore where our brand experiences connect with audiences.
           </p>
         </div>

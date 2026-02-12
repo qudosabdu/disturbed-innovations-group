@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
+import Image from "next/image";
+import Assets from "@/lib/assests";
 
 const categories = ["All", "HyperGram", "HyperTouch", "Activations", "Campaigns"];
 
@@ -11,7 +13,7 @@ const projects = [
     title: "WWE Live Tour",
     slug: "wwe-money-in-the-bank",
     description: "Transforming fan experiences with holographic championship displays",
-    image: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&h=400&fit=crop",
+    image: Assets.WWE_Live,
     tags: ["Holographic", "3D Display", "DJ Arena"],
     category: "HyperGram",
   },
@@ -19,7 +21,7 @@ const projects = [
     title: "Heineken Stadium Experience",
     slug: "heineken-stadium-experience",
     description: "Creating wow factor with lovable plush characters in 3D",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=400&fit=crop",
+    image: Assets.HeinekenStadium,
     tags: ["Holographic", "3D Display", "UK Retail Locations"],
     category: "HyperGram",
   },
@@ -27,7 +29,7 @@ const projects = [
     title: "Mastercard Priceless",
     slug: "mastercard-priceless",
     description: "Industry-first HyperGram experience in London",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+    image: Assets.MasterCard,
     tags: ["Holographic", "3D Display", "London"],
     category: "HyperGram",
   },
@@ -104,7 +106,7 @@ export default function WorkPage() {
       {/* Hero Section */}
       <section className="pt-40 pb-20 px-6 md:px-12 lg:px-24 bg-gradient-to-b from-[#F8F6FF] to-white text-center">
         <div className="max-w-4xl mx-auto">
-          <p className="label-caps text-[#A78BFA] mb-6 tracking-[0.2em]">PORTFOLIO</p>
+          <p className="label-caps text-[#71717A]  mb-6 tracking-[0.2em]">PORTFOLIO</p>
           <h1 className="text-4xl md:text-5xl lg:text-[56px] font-normal tracking-tight text-[#0A0A0A] leading-[1.1] mb-5">
             Projects that make an impact
           </h1>
@@ -145,10 +147,11 @@ export default function WorkPage() {
                 >
                 {/* Image */}
                 <div className="relative overflow-hidden rounded-xl mb-4 aspect-[4/3] bg-[#F4F4F5]">
-                  <img
+                  <Image
                     src={project.image}
                     alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
 

@@ -8,6 +8,7 @@ import Philosophy from "@/components/sections/philosophy";
 import LocationActivations from "@/components/sections/location-activations";
 import FeaturedProjectsSlider from "@/components/sections/featured-projects-slider";
 import Footer from "@/components/sections/footer";
+import BrandServicesSection from "@/components/sections/brand-services-section";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <KeyBenefits />
       <BrandGrid />
       <Philosophy />
+       <BrandServicesSection />
       <LocationActivations />
       <FeaturedProjectsSlider />
       <Footer />

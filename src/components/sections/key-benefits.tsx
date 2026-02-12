@@ -82,7 +82,7 @@ export default function KeyBenefits() {
     <section className="pt-6 pb-6 md:pt-10 md:pb-10 px-4 md:px-8 lg:px-12 bg-background font-display overflow-hidden">
       <div className="max-w-7xl mx-auto rounded-[32px] bg-[#F4F4F5] relative overflow-hidden px-6 md:px-8 lg:px-10 pt-12 md:pt-16 lg:pt-20 pb-0 shadow-sm">
         <div className="relative z-10">
-          <div className="text-center mb-10 md:mb-14">
+          <div className="text-center mb-4 md:mb-6">
             <p className="text-[12px] uppercase tracking-[0.2em] font-medium mb-4 text-[#71717A]">
               Key Benefits
             </p>

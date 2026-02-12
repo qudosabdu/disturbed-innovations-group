@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import Assets from '@/lib/assests';
 
 interface ProjectCardProps {
   title: string;
@@ -8,11 +9,28 @@ interface ProjectCardProps {
   image: string;
   tags: string[];
   href: string;
+  additionalImages?: string[];
 }
 
-const ProjectCard = ({ title, description, image, tags, href }: ProjectCardProps) => (
+const ProjectCard = ({ title, description, image, tags, href, additionalImages }: ProjectCardProps) => (
   <div className="group">
     <a href={href} className="block group">
+      {additionalImages && additionalImages.length > 0 && (
+        <div className="flex gap-2 mb-3">
+          {additionalImages.map((img, index) => (
+            <div key={index} className="flex items-center justify-center">
+              <Image
+                src={img}
+                alt={`Additional image ${index + 1}`}
+                width={281}
+                height={48}
+                className="object-contain"
+              />
+            </div>
+          ))}
+        </div>
+      )}
+      {!additionalImages && <div className="flex gap-2 mb-3"><div className="w-[281px] h-[48px]"></div></div>}
       <div className="relative aspect-[4/3] rounded-lg overflow-hidden mb-5">
         <Image
           src={image}
@@ -47,23 +65,25 @@ const TopProjects = () => {
     {
       title: "UEFA Women's Euros 2025",
       description: "Immersive holographic displays across 10+ stadiums reaching 500,000+ attendees.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-uefa-CKPqiC6P-2.png",
+      image: Assets.uefaImage,
       tags: ["Sports", "Holographic", "Events"],
       href: "/projects/uefa-womens-euros",
+      additionalImages: [Assets.HyperGram],
     },
     {
       title: "Amazon Retail Experience",
       description: "Interactive AR experiences transforming retail spaces globally.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-amazon-building-zYleloE1-3.jpg",
+      image: Assets.amazonImage,
       tags: ["Retail", "AR", "Global"],
       href: "/projects/amazon-retail",
     },
     {
       title: "Pepsi Campaign",
       description: "Engaging brand activations at major events worldwide.",
-      image: "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-pepsi-new2-Cm921raA-4.png",
+      image: Assets.pepsiImage,
       tags: ["Beverage", "Events", "Experiential"],
       href: "/projects/pepsi-campaign",
+      additionalImages: [Assets.HyperTouch],
     },
   ];
 
