@@ -1,0 +1,522 @@
+"use client";
+
+import React, { useRef } from "react";
+import { useParams } from "next/navigation";
+import Header from "@/components/sections/header";
+import Footer from "@/components/sections/footer";
+
+const projectsData: Record<string, {
+  title: string;
+  category: string;
+  tagline: string;
+  client: string;
+  year: string;
+  location: string;
+  heroImage: string;
+  videoThumbnail: string;
+  stats: { value: string; label: string }[];
+  overview: string;
+  challenge: string;
+  solution: string;
+  keyResults: string[];
+  technologies: string[];
+  gallery: string[];
+  prevProject: { slug: string; title: string };
+  nextProject: { slug: string; title: string };
+}> = {
+  "wwe-money-in-the-bank": {
+    title: "WWE Money In The Bank",
+    category: "HYPERGRAM",
+    tagline: "Transforming fan experiences with holographic championship displays",
+    client: "WWE",
+    year: "2024",
+    location: "O2 Arena, London",
+    heroImage: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=900&h=500&fit=crop",
+    videoThumbnail: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1200&h=600&fit=crop",
+    stats: [
+      { value: "50K+", label: "Fan Interactions" },
+      { value: "5M+", label: "Social Reach" },
+      { value: "3 Days", label: "Event Duration" },
+    ],
+    overview: "Disturbed Media Group transformed the WWE Money In The Bank event at the O2 Arena with a dynamic and immersive fanzone. Leveraging our extensive marketing expertise, we facilitated an engaging fan experience, transitioning from traditional spectating to active participation.",
+    challenge: "WWE needed to create an unforgettable fan experience that would set their Money In The Bank event apart from traditional sports entertainment events.",
+    solution: "We deployed our flagship HyperGram technology to create life-sized holographic displays of championship belts and WWE superstars, allowing fans to interact with floating 3D holograms in real-time.",
+    keyResults: [
+      "Over 50,000 fan interactions",
+      "300% increase in social media engagement",
+      "Featured in 15+ major publications",
+      "Set new standard for sports entertainment activations",
+    ],
+    technologies: ["HyperGram AR", "Real-time Rendering", "Interactive Sensors"],
+    gallery: [
+      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=300&fit=crop",
+    ],
+    prevProject: { slug: "sixt-hypergram-experience", title: "SIXT HyperGram Experience" },
+    nextProject: { slug: "squishmallows-3d-hologram", title: "Squishmallows 3D Hologram" },
+  },
+  "sixt-hypergram-experience": {
+    title: "SIXT HyperGram Experience",
+    category: "HYPERGRAM",
+    tagline: "Bringing premium car rental to life with immersive holographic displays",
+    client: "SIXT",
+    year: "2024",
+    location: "Munich, Germany",
+    heroImage: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&h=500&fit=crop",
+    videoThumbnail: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&h=600&fit=crop",
+    stats: [
+      { value: "30K+", label: "Visitor Interactions" },
+      { value: "2M+", label: "Social Impressions" },
+      { value: "5 Days", label: "Activation Duration" },
+    ],
+    overview: "We partnered with SIXT to create a groundbreaking holographic experience showcasing their premium vehicle fleet using our proprietary HyperGram technology.",
+    challenge: "SIXT wanted to differentiate their brand presence at a major automotive expo and create a memorable experience that would drive social media engagement.",
+    solution: "Our team deployed large-scale HyperGram units to project life-sized holographic vehicles that visitors could walk around and interact with in real-time.",
+    keyResults: [
+      "Over 30,000 visitor interactions across the event",
+      "200% increase in booth dwell time",
+      "Featured in 10+ automotive publications",
+      "Highest engagement booth at the expo",
+    ],
+    technologies: ["HyperGram AR", "Motion Tracking", "3D Projection"],
+    gallery: [
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
+    ],
+    prevProject: { slug: "pepsi-live-experience", title: "Pepsi Live Experience" },
+    nextProject: { slug: "wwe-money-in-the-bank", title: "WWE Money In The Bank" },
+  },
+  "squishmallows-3d-hologram": {
+    title: "Squishmallows 3D Hologram",
+    category: "HYPERGRAM",
+    tagline: "Creating wow factor with lovable plush characters in 3D",
+    client: "Squishmallows",
+    year: "2024",
+    location: "UK Retail Locations",
+    heroImage: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=900&h=500&fit=crop",
+    videoThumbnail: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&h=600&fit=crop",
+    stats: [
+      { value: "100K+", label: "Store Visitors" },
+      { value: "8M+", label: "Social Reach" },
+      { value: "2 Weeks", label: "Campaign Duration" },
+    ],
+    overview: "We brought the beloved Squishmallows characters to life through stunning 3D holographic displays placed in major UK retail locations.",
+    challenge: "Squishmallows needed to create standout in-store displays that would captivate their young audience and drive foot traffic to retail partners.",
+    solution: "We created custom HyperGram displays featuring animated 3D Squishmallows characters that appeared to float and dance, drawing crowds of excited fans.",
+    keyResults: [
+      "100,000+ in-store visitor interactions",
+      "45% increase in product sales at display locations",
+      "Viral social media content with 8M+ reach",
+      "Expanded to 50+ retail locations",
+    ],
+    technologies: ["HyperGram AR", "3D Animation", "Retail Display Tech"],
+    gallery: [
+      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
+    ],
+    prevProject: { slug: "wwe-money-in-the-bank", title: "WWE Money In The Bank" },
+    nextProject: { slug: "heineken-stadium-experience", title: "Heineken Stadium Experience" },
+  },
+  "heineken-stadium-experience": {
+    title: "Heineken Stadium Experience",
+    category: "ACTIVATIONS",
+    tagline: "Immersive brand activation at major sporting events",
+    client: "Heineken",
+    year: "2023",
+    location: "Multiple Stadiums, Europe",
+    heroImage: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&h=500&fit=crop",
+    videoThumbnail: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=600&fit=crop",
+    stats: [
+      { value: "200K+", label: "Event Attendees" },
+      { value: "12M+", label: "Media Impressions" },
+      { value: "10+", label: "Stadium Events" },
+    ],
+    overview: "Heineken partnered with us to deliver cutting-edge experiential activations across major European stadiums, bringing their brand to life for sports fans.",
+    challenge: "Heineken wanted to create consistent yet locally relevant brand experiences across multiple stadium venues in different European cities.",
+    solution: "We developed a modular activation system using HyperGram and interactive touch technology that could be adapted for each venue while maintaining brand consistency.",
+    keyResults: [
+      "200,000+ attendee interactions across all events",
+      "Consistent 95%+ positive sentiment scores",
+      "12M+ earned media impressions",
+      "Partnership extended for next season",
+    ],
+    technologies: ["HyperGram AR", "HyperTouch", "Modular Display Systems"],
+    gallery: [
+      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=300&fit=crop",
+    ],
+    prevProject: { slug: "squishmallows-3d-hologram", title: "Squishmallows 3D Hologram" },
+    nextProject: { slug: "mastercard-priceless", title: "Mastercard Priceless" },
+  },
+  "mastercard-priceless": {
+    title: "Mastercard Priceless",
+    category: "HYPERGRAM",
+    tagline: "Industry-first HyperGram experience in London",
+    client: "Mastercard",
+    year: "2023",
+    location: "London, UK",
+    heroImage: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=500&fit=crop",
+    videoThumbnail: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=600&fit=crop",
+    stats: [
+      { value: "75K+", label: "Participants" },
+      { value: "10M+", label: "Digital Reach" },
+      { value: "7 Days", label: "Pop-up Duration" },
+    ],
+    overview: "We created an industry-first holographic pop-up experience for Mastercard in central London, blending payment technology with immersive entertainment.",
+    challenge: "Mastercard wanted to create a Priceless experience that would showcase the future of payment technology in an engaging, consumer-friendly way.",
+    solution: "We built an immersive pop-up featuring HyperGram holographic displays that allowed visitors to interact with virtual products and experience contactless payment in a futuristic setting.",
+    keyResults: [
+      "75,000+ participants over the pop-up duration",
+      "Highest-rated Priceless experience in the UK",
+      "10M+ digital impressions across channels",
+      "Won Campaign of the Year at industry awards",
+    ],
+    technologies: ["HyperGram AR", "NFC Integration", "Interactive Displays"],
+    gallery: [
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=300&fit=crop",
+    ],
+    prevProject: { slug: "heineken-stadium-experience", title: "Heineken Stadium Experience" },
+    nextProject: { slug: "uefa-womens-euros", title: "UEFA Women's Euros" },
+  },
+  "uefa-womens-euros": {
+    title: "UEFA Women's Euros",
+    category: "CAMPAIGNS",
+    tagline: "Delivering immersive brand activations across 10+ stadiums",
+    client: "UEFA",
+    year: "2023",
+    location: "Multiple Stadiums, UK",
+    heroImage: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&h=500&fit=crop",
+    videoThumbnail: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=600&fit=crop",
+    stats: [
+      { value: "500K+", label: "Attendees Reached" },
+      { value: "20M+", label: "Media Impressions" },
+      { value: "10+", label: "Stadium Activations" },
+    ],
+    overview: "We partnered with UEFA to create immersive fan experiences across 10+ stadiums during the Women's Euros, reaching over 500,000 attendees with cutting-edge technology.",
+    challenge: "UEFA needed to create engaging fan zones that would elevate the Women's Euros experience and drive equal excitement compared to the men's tournament.",
+    solution: "We deployed a fleet of HyperGram units and interactive installations across all tournament venues, creating consistent yet unique fan experiences at each stadium.",
+    keyResults: [
+      "500,000+ attendees engaged across all venues",
+      "Record-breaking social media engagement for the tournament",
+      "20M+ earned media impressions",
+      "Template established for future UEFA tournaments",
+    ],
+    technologies: ["HyperGram AR", "Interactive Fan Zones", "Multi-venue Systems"],
+    gallery: [
+      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
+    ],
+    prevProject: { slug: "mastercard-priceless", title: "Mastercard Priceless" },
+    nextProject: { slug: "pepsi-live-experience", title: "Pepsi Live Experience" },
+  },
+  "pepsi-live-experience": {
+    title: "Pepsi Live Experience",
+    category: "CAMPAIGNS",
+    tagline: "Bringing refreshment to life with 8K holographic displays",
+    client: "Pepsi",
+    year: "2023",
+    location: "Multiple Global Locations",
+    heroImage: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=900&h=500&fit=crop",
+    videoThumbnail: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=1200&h=600&fit=crop",
+    stats: [
+      { value: "1M+", label: "Consumer Interactions" },
+      { value: "25M+", label: "Social Impressions" },
+      { value: "15+", label: "Global Locations" },
+    ],
+    overview: "Pepsi partnered with us to create a global experiential campaign bringing their brand to life through stunning 8K holographic displays in 15+ locations worldwide.",
+    challenge: "Pepsi needed a global activation that could scale across different markets while delivering a consistent, premium brand experience.",
+    solution: "We developed a turnkey holographic experience using our latest 8K HyperGram technology, creating a modular system that could be deployed rapidly across global locations.",
+    keyResults: [
+      "1M+ consumer interactions globally",
+      "25M+ social media impressions",
+      "Deployed across 15+ countries",
+      "Highest-performing experiential campaign for Pepsi that year",
+    ],
+    technologies: ["8K HyperGram", "Global Deployment Systems", "Real-time Analytics"],
+    gallery: [
+      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop",
+    ],
+    prevProject: { slug: "uefa-womens-euros", title: "UEFA Women's Euros" },
+    nextProject: { slug: "sixt-hypergram-experience", title: "SIXT HyperGram Experience" },
+  },
+};
+
+export default function ProjectDetailPage() {
+  const params = useParams();
+  const slug = params.slug as string;
+  const galleryRef = useRef<HTMLDivElement>(null);
+
+  const project = projectsData[slug];
+
+  if (!project) {
+    return (
+      <main className="min-h-screen bg-background">
+        <Header />
+        <div className="pt-40 pb-20 text-center">
+          <h1 className="text-3xl font-normal text-[#0A0A0A]">Project not found</h1>
+          <a href="/work" className="mt-6 inline-block text-sm text-[#A78BFA] hover:underline">
+            &larr; Back to Projects
+          </a>
+        </div>
+        <Footer />
+      </main>
+    );
+  }
+
+  const scrollGallery = (direction: "left" | "right") => {
+    if (galleryRef.current) {
+      const scrollAmount = 320;
+      galleryRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-background">
+      <Header />
+
+      {/* Hero Section */}
+      <section className="pt-28 pb-16 px-6 md:px-12 lg:px-24 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <a
+            href="/work"
+            className="inline-flex items-center gap-2 text-sm text-[#71717A] hover:text-[#0A0A0A] transition-colors mb-10"
+          >
+            <span>&larr;</span> Back to Projects
+          </a>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left: Text */}
+            <div>
+              <span className="inline-block px-3 py-1.5 text-[11px] font-semibold tracking-[0.15em] text-[#FF7E33] bg-[#FFF3EB] rounded-full mb-6">
+                {project.category}
+              </span>
+              <h1 className="text-4xl md:text-5xl font-normal tracking-tight text-[#0A0A0A] leading-[1.1] mb-4">
+                {project.title}
+              </h1>
+              <p className="text-[#71717A] text-base font-light leading-relaxed mb-8 max-w-md">
+                {project.tagline}
+              </p>
+              <div className="flex flex-wrap items-center gap-6 text-sm text-[#71717A]">
+                <span className="flex items-center gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  {project.client}
+                </span>
+                <span className="flex items-center gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  {project.year}
+                </span>
+                <span className="flex items-center gap-2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  {project.location}
+                </span>
+              </div>
+            </div>
+
+            {/* Right: Hero Image */}
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F4F5]">
+              <img
+                src={project.heroImage}
+                alt={project.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Video Section */}
+      <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#0F0F0F] text-white">
+        <div className="max-w-4xl mx-auto text-center mb-10">
+          <p className="label-caps text-[#A78BFA] mb-4 tracking-[0.2em]">PROJECT VIDEO</p>
+          <h2 className="text-3xl md:text-4xl font-normal tracking-tight mb-4">
+            Watch the Experience
+          </h2>
+          <p className="text-[#A1A1AA] text-sm font-light max-w-lg mx-auto leading-relaxed">
+            See how we brought this campaign to life. Watch the full video to experience the incredible results we achieved for {project.client}.
+          </p>
+        </div>
+        <div className="max-w-4xl mx-auto relative rounded-2xl overflow-hidden aspect-video bg-[#1A1A1A]">
+          <img
+            src={project.videoThumbnail}
+            alt="Video thumbnail"
+            className="w-full h-full object-cover opacity-70"
+          />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <button className="w-16 h-16 rounded-full bg-[#FF7E33] flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-[#FF7E33]/30">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <polygon points="8,5 20,12 8,19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="py-16 px-6 md:px-12 lg:px-24 bg-white border-b border-black/5">
+        <div className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center">
+          {project.stats.map((stat, i) => (
+            <div key={i}>
+              <p className="text-3xl md:text-4xl font-normal tracking-tight text-[#0A0A0A]">{stat.value}</p>
+              <p className="text-sm text-[#71717A] font-light mt-1">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Overview + Sidebar */}
+      <section className="py-16 px-6 md:px-12 lg:px-24 bg-white">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-16">
+          {/* Left: Content */}
+          <div>
+            <h3 className="text-xl font-medium text-[#0A0A0A] mb-4">Overview</h3>
+            <p className="text-[#52525B] text-sm font-light leading-relaxed mb-10">
+              {project.overview}
+            </p>
+
+            <h4 className="text-base font-semibold text-[#0A0A0A] mb-3">The Challenge</h4>
+            <p className="text-[#52525B] text-sm font-light leading-relaxed mb-8">
+              {project.challenge}
+            </p>
+
+            <h4 className="text-base font-semibold text-[#0A0A0A] mb-3">Our Solution</h4>
+            <p className="text-[#52525B] text-sm font-light leading-relaxed mb-8">
+              {project.solution}
+            </p>
+
+            <h4 className="text-base font-semibold text-[#0A0A0A] mb-3">Key Results</h4>
+            <ul className="space-y-2 mb-4">
+              {project.keyResults.map((result, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm text-[#52525B] font-light">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0A0A0A] flex-shrink-0" />
+                  {result}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right: Sidebar */}
+          <div>
+            <div className="bg-[#FAFAFA] rounded-2xl p-6 border border-black/5">
+              <h4 className="text-sm font-semibold text-[#0A0A0A] mb-4">Technologies Used</h4>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 text-[12px] font-medium text-[#52525B] bg-white border border-black/10 rounded-full"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <a
+                href="#"
+                className="block w-full text-center px-5 py-3 rounded-full border border-[#0A0A0A] text-sm font-medium text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-all"
+              >
+                Start Your Project
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="py-16 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
+        <div className="max-w-7xl mx-auto">
+          <h3 className="text-xl font-medium text-[#0A0A0A] mb-8">Gallery</h3>
+          <div
+            ref={galleryRef}
+            className="flex gap-4 overflow-x-auto scrollbar-hide pb-4 -mx-2 px-2"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {project.gallery.map((img, i) => (
+              <div
+                key={i}
+                className="flex-shrink-0 w-[260px] h-[200px] rounded-xl overflow-hidden bg-[#F4F4F5]"
+              >
+                <img
+                  src={img}
+                  alt={`Gallery ${i + 1}`}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Prev / Next Navigation */}
+      <section className="py-10 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <a
+            href={`/work/${project.prevProject.slug}`}
+            className="group flex items-center gap-3 text-sm text-[#71717A] hover:text-[#0A0A0A] transition-colors"
+          >
+            <span className="text-lg">&larr;</span>
+            <div>
+              <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA] mb-0.5">Previous</p>
+              <p className="font-medium text-[#0A0A0A] group-hover:text-[#0A0A0A]">{project.prevProject.title}</p>
+            </div>
+          </a>
+          <a
+            href={`/work/${project.nextProject.slug}`}
+            className="group flex items-center gap-3 text-sm text-[#71717A] hover:text-[#0A0A0A] transition-colors text-right"
+          >
+            <div>
+              <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA] mb-0.5">Next</p>
+              <p className="font-medium text-[#0A0A0A] group-hover:text-[#0A0A0A]">{project.nextProject.title}</p>
+            </div>
+            <span className="text-lg">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#FAFAFA] border-t border-black/5">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-2xl md:text-3xl font-normal tracking-tight text-[#0A0A0A] mb-3">
+            Want similar results for your brand?
+          </h2>
+          <p className="text-[#71717A] text-sm font-light mb-8">
+            Let&apos;s create an unforgettable experience together
+          </p>
+          <div className="flex items-center justify-center gap-4">
+            <a
+              href="#"
+              className="px-6 py-3 rounded-full bg-[#0A0A0A] text-white text-sm font-medium hover:bg-[#1A1A1A] transition-colors"
+            >
+              Start Your Project
+            </a>
+            <a
+              href="/work"
+              className="px-6 py-3 rounded-full border border-[#0A0A0A] text-sm font-medium text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-all"
+            >
+              View More Projects
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  );
+}
