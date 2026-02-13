@@ -62,7 +62,7 @@ export default function StudioPage() {
 
   return (
     <main className="min-h-screen bg-white">
-      <Header />
+      <Header forceWhiteBg={true} />
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-gradient-to-b from-[#F5F0FF] to-white text-center px-6">
