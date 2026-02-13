@@ -2,6 +2,8 @@ import uefaImage from "@/assets/images/event-uefa-womens-euros.png";
 import amazonImage from "@/assets/images/amazon-retail.png";
 import pepsiImage from "@/assets/images/pepsi-campaign.png";
 import logo from "@/assets/images/logo.svg";
+import logo_w from "@/assets/images/logo_w.svg";
+
 import HyperGram from "@/assets/images/HyperGram.svg";
 import HyperTouch from "@/assets/images/HyperTouch.svg";
 
@@ -37,17 +39,24 @@ import music_events from "@/assets/images/global-reach-section/music_events.png"
 import coorporate_events from "@/assets/images/global-reach-section/coorporate_events.png";
 import outdoor_spaces from "@/assets/images/global-reach-section/outdoor_spaces.png";
 
-
 import wwe_live from "@/assets/images/feature-work/wwe_live.png";
 import heineken_stadium from "@/assets/images/feature-work/heineken_stadium.png";
 import master_card from "@/assets/images/feature-work/master_card.png";
 import nescafe_experience from "@/assets/images/feature-work/nescafe_experience.png";
+import dancing_robot from "@/assets/images/feature-work/dancing_robot_hologram.png";
+// import grasshoper_club_zurich from "@/assets/images/feature-work/grasshopper_club_zurich.jpg";
+import pepsi_live_experience from "@/assets/images/feature-work/pepsi_live_experience.png";
+import terry_chocolate_orange from "@/assets/images/feature-work/terry_chocolate_orange.png";
+import VOXI_by_vodafone from "@/assets/images/feature-work/VOXI_by_vodafone.png";
+import womens_euros from "@/assets/images/feature-work/womens_euros.png";
+
 
 const Assets = {
   uefaImage: uefaImage,
   amazonImage: amazonImage,
   pepsiImage: pepsiImage,
   logo: logo,
+  LogoWhite: logo_w,
   HyperGram: HyperGram,
   HyperTouch: HyperTouch,
 
@@ -75,18 +84,23 @@ const Assets = {
   Hyper2: hyper_2,
   Hyper3: hyper_3,
 
-    ShoppingMall: shopping_mall,
-    TrainStation: train_station,
-    SportArena: sport_arena,
-    MusicEvents: music_events,
-    CoorporateEvents: coorporate_events,
-    OutdoorSpaces: outdoor_spaces,
-
+  ShoppingMall: shopping_mall,
+  TrainStation: train_station,
+  SportArena: sport_arena,
+  MusicEvents: music_events,
+  CoorporateEvents: coorporate_events,
+  OutdoorSpaces: outdoor_spaces,
 
   WWE_Live: wwe_live,
   HeinekenStadium: heineken_stadium,
   MasterCard: master_card,
   NescafeExperience: nescafe_experience,
+  DancingRobot: dancing_robot,
+  // GrasshoperClubZurich: grasshoper_club_zurich,
+  PepsiLiveExperience: pepsi_live_experience,
+  TerryChocolateOrange: terry_chocolate_orange,
+  VOXIByVodafone: VOXI_by_vodafone,
+  WomensEuros: womens_euros
 };
 
 export default Assets;

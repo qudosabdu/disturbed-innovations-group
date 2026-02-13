@@ -34,12 +34,12 @@ const HeroSection: React.FC = () => {
       {/* Hero Content Container */}
       <div className="relative z-10 text-center max-w-[1024px] mx-auto px-6 mt-[-40px]">
         {/* Main Headline */}
-        <h1 className="text-white mb-8 mx-auto text-balance tracking-[-0.02em] font-normal leading-[1.1]" style={{ fontSize: 'clamp(32px, 6vw, 56px)' }}>
+        {/* <h1 className="text-white mb-8 mx-auto text-balance tracking-[-0.02em] font-normal leading-[1.1]" style={{ fontSize: 'clamp(32px, 6vw, 56px)' }}>
           Breakthrough traditional advertising with cutting-edge 8K Ultra-HD 3D technology, our exclusive Hypergram experiential campaigns
-        </h1>
+        </h1> */}
 
         {/* Global Contact Info Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+        {/* <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8">
           <div className="flex items-center gap-2 text-white/70 text-sm tracking-wide">
             <MapPin size={14} className="text-white/80" />
             <span className="font-light">Global</span>
@@ -52,7 +52,7 @@ const HeroSection: React.FC = () => {
             <Mail size={14} className="text-white/80 group-hover:text-white transition-colors" />
             <span className="font-light">info@disturbedmediagroup.com</span>
           </a>
-        </div>
+        </div> */}
       </div>
 
       {/* Bottom Right Watch Reel Button */}
@@ -69,12 +69,12 @@ const HeroSection: React.FC = () => {
       </button>
 
       {/* Center Bottom Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
+      {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
         <div className="w-[20px] h-[34px] border border-white/30 rounded-full flex items-start justify-center p-2">
-          {/* Animated Scroll Dot */}
+         
           <div className="w-1 h-1.5 bg-white/80 rounded-full animate-bounce"></div>
         </div>
-      </div>
+      </div> */}
     </section>
   );
 };

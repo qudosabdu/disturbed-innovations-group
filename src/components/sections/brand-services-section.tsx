@@ -28,31 +28,41 @@ const BrandServicesSection = () => {
   ];
 
   return (
-    <section className="bg-white py-[100px] md:py-[140px] px-6 md:px-12 overflow-hidden">
-      <div className="max-w-[1280px] mx-auto">
-        <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
+    <section className="bg-white py-12 md:py-24 px-6 md:px-12 overflow-hidden relative">
+      {/* Overlay from Top Right */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse at top right, rgba(110, 12, 195, 0.2) 0%, transparent 40%)'
+        }}
+      />
+      {/* Overlay from Bottom Left */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse at bottom left, rgba(110, 12, 195, 0.2) 0%, transparent 40%)'
+        }}
+      />
+      <div className="max-w-[1280px] mx-auto relative z-10">
+        <div className="flex flex-col lg:flex-row items-start gap-16 lg:gap-24">
           {/* Left Content */}
           <div className="w-full lg:w-1/2">
-            <h2 className="text-[32px] md:text-[40px] font-normal leading-tight text-[#0A0A0A] tracking-[-0.02em] mb-8">
+          <p className="text-[13px] font-light text-[#737373] leading-[28px] mt-2 max-w-150 mx-auto">
+              The Home of Hypergram and Hypertouch
+            </p>
+            <h2 className="text-3xl md:text-4xl font-normal leading-tight text-[#141414CC]/80 tracking-[-0.02em] mb-8">
               We design brands that utilize holographic displays, augmented reality experiences, and experiential marketing.
             </h2>
             <p className="text-[16px] font-light text-[#71717A] leading-[1.6] mb-10 max-w-[500px]">
-              A holistic approach to brand experiences. We combine cutting-edge technology with creative strategy to deliver unforgettable moments.
+              We design and deliver end-to-end brand experiences by aligning strategy, creativity, and technology into one cohesive system. By combining deep audience insight, clear brand positioning, and cutting-edge digital solutions, we create experiences that are not only visually compelling but strategically effective. Every touchpoint is thoughtfully crafted to engage, resonate, and leave a lasting impression turning interactions into meaningful, memorable moments that drive long-term brand value.
             </p>
-            <a
-              href="/creative-studio"
-              className="inline-flex items-center gap-2 text-[14px] font-medium text-[#0A0A0A] group hover:gap-3 transition-all duration-300"
-            >
-              All services
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </a>
           </div>
 
           {/* Right Cards */}
           <div className="w-full lg:w-1/2">
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-2 gap-6 relative">
               {/* Hypergram Card */}
-              <div className="relative bg-white border border-black/5 rounded-[12px] p-8 min-h-[300px] flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper1.src})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+              <div className="relative bg-white border border-black/5 rounded-[10px] p-8 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper1.src})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '266px', height: '244px' }}>
                 <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}></div>
                 <div className="relative z-10 flex flex-col justify-end h-full">
                   <div className="h-6 mb-6 relative">
@@ -71,7 +81,7 @@ const BrandServicesSection = () => {
               </div>
 
               {/* Hypertouch Card */}
-              <div className="relative bg-white border border-black/5 rounded-[12px] p-8 min-h-[300px] flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper2.src})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+              <div className="relative bg-white border border-black/5 rounded-[10px] p-8 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper2.src})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '266px', height: '244px' }}>
                 <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}></div>
                 <div className="relative z-10 flex flex-col justify-end h-full">
                   <div className="h-6 mb-6 relative">
@@ -90,7 +100,7 @@ const BrandServicesSection = () => {
               </div>
 
               {/* Innovation Card (Dark) */}
-              <div className="col-span-2 relative bg-[#1A1A1A] rounded-[12px] p-8 min-h-[300px] flex flex-col justify-between text-white border border-white/5 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper3.src})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+              <div className="col-span-2 bg-[#1A1A1A] rounded-[10px] p-8 flex flex-col justify-between text-white border border-white/5 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper3.src})`, backgroundSize: 'cover', backgroundPosition: 'center', position: 'absolute', top: '262.93px', width: '552px', height: '174px' }}>
                 <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}></div>
                 <div className="relative z-10 flex flex-col justify-end h-full">
                   <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-white mb-3">New Activation</p>

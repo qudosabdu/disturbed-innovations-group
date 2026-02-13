@@ -2,6 +2,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+
+/* @media (min-width: 48rem) {
+    .md\:px-32 {
+        padding-inline: calc(var(--spacing) * 32);
+    } */
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {

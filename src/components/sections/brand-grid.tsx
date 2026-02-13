@@ -25,22 +25,18 @@ const brands = [
 
 const BrandGrid = () => {
   return (
-    <section className="py-[100px] md:py-[140px] px-6 md:px-12 relative overflow-hidden bg-white">
-      {/* Subtle Gradient Background Effect */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-[400px] pointer-events-none opacity-40 z-0"
-        style={{
-          background: 'radial-gradient(ellipse at center, rgba(168, 168, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%)',
-          transform: 'translateY(50%)'
-        }}
-      />
-
+    <section 
+      className="py-12 md:py-16 px-6 md:px-32 relative overflow-hidden"
+      style={{
+        background: 'linear-gradient(180deg, #FFFFFF 0%, #D9CDDF 30%, #D9D4E2 50%, #D9E3E8 80%, #DEEDE8 100%), linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 58%)'
+      }}
+    >
       <div className="max-w-[1280px] mx-auto relative z-10">
-        <div className="mb-16 md:mb-20 text-center">
+        <div className="mb-8 md:mb-12 text-center">
           <h2
-            className="text-foreground font-light tracking-[-0.01em]"
+            className="text-foreground font-light text-4xl tracking-[-0.01em]"
             style={{
-              fontSize: 'clamp(32px, 4vw, 44px)',
+              // fontSize: 'clamp(32px, 4vw, 44px)',
               lineHeight: '1.2'
             }}
           >
@@ -48,7 +44,7 @@ const BrandGrid = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-8 gap-y-12 md:gap-y-16 items-center justify-items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-8 gap-y-6 md:gap-y-16 items-center justify-items-center">
           {brands.map((brand, index) => (
             <div
               key={`${brand.name}-${index}`}
@@ -68,10 +64,10 @@ const BrandGrid = () => {
           ))}
         </div>
 
-        <div className="text-center mt-16 md:mt-24">
+        <div className="text-center mt-8 md:mt-12">
           <a
             href="/clients"
-            className="group inline-flex items-center gap-2 text-sm text-foreground/50 hover:text-foreground transition-all duration-300 link-animated"
+            className="group inline-flex items-center gap-2 text-sm font-normal text-[#14141499]/60 hover:text-black transition-all duration-300 link-animated"
           >
             Our clients
             <svg

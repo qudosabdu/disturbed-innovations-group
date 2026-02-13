@@ -6,7 +6,7 @@ import { ArrowUpRight, Menu } from "lucide-react";
 import Assets from "@/lib/assests";
 import Link from "next/link";
 
-const Header = () => {
+const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -32,9 +32,9 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-        isScrolled 
-          ? "bg-black/80 backdrop-blur-md py-4 border-white/5" 
+      className={`fixed top-0 left-[15.5px] right-[15.5px] z-50 transition-all duration-500 border-b rounded-bl-lg rounded-br-lg ${
+        forceWhiteBg || isScrolled 
+          ? "bg-[#FFFFFFF2] backdrop-blur-md py-4 border-black/5" 
           : "bg-transparent py-6 border-white/10"
       }`}
     >
@@ -42,7 +42,7 @@ const Header = () => {
         {/* Logo */}
         <Link className="group flex items-center" href="/">
           <Image
-            src={Assets.logo}
+            src={forceWhiteBg || isScrolled ? Assets.LogoWhite : Assets.logo}
             alt="Logo"
             width={120}
             height={40}
@@ -57,7 +57,9 @@ const Header = () => {
             <div key={link.label}>
               <a
                 href={link.href}
-                className="text-[14px] font-normal tracking-normal transition-colors duration-300 text-white/70 hover:text-white relative link-animated"
+                className={`text-[14px] font-normal tracking-normal transition-colors duration-300 relative link-animated ${
+                  forceWhiteBg || isScrolled ? "text-black/70 hover:text-black" : "text-white/70 hover:text-white"
+                }`}
                 style={{ fontFamily: 'var(--font-body)' }}
               >
                 {link.label}
@@ -69,19 +71,25 @@ const Header = () => {
         {/* Contact CTA */}
         <div className="hidden md:flex items-center">
           <a
-            className="group flex items-center gap-3 text-[14px] font-normal transition-all duration-300 text-white"
+            className={`group flex items-center gap-3 text-[14px] font-normal transition-all duration-300 ${
+              forceWhiteBg || isScrolled ? "text-black" : "text-white"
+            }`}
             href="/contact"
             style={{ fontFamily: 'var(--font-body)' }}
           >
             <span>Contact</span>
-            <span className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center transition-all duration-300 group-hover:bg-white group-hover:text-black">
+            <span className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${
+              forceWhiteBg || isScrolled 
+                ? "border-black/30 group-hover:bg-black group-hover:text-white" 
+                : "border-white/30 group-hover:bg-white group-hover:text-black"
+            }`}>
               <ArrowUpRight strokeWidth={1.5} size={14} />
             </span>
           </a>
         </div>
 
         {/* Mobile Menu Button */}
-        <button className="lg:hidden p-2 text-white">
+        <button className={`lg:hidden p-2 ${forceWhiteBg || isScrolled ? "text-black" : "text-white"}`}>
           <Menu size={24} />
         </button>
       </div>

@@ -54,16 +54,14 @@ const Philosophy = () => {
         <div 
           className="absolute inset-0"
           style={{
-            background: 'radial-gradient(ellipse at top left, rgba(110, 12, 195, 0.15) 0%, rgba(15, 15, 15, 0.05) 50%, rgba(15, 15, 15, 0.8) 100%)',
-            backdropFilter: 'blur(100px)'
+            background: 'radial-gradient(ellipse at top left, rgba(110, 12, 195, 0.4) 0%, transparent 40%)'
           }}
         />
         {/* Overlay from Bottom Right */}
         <div 
           className="absolute inset-0"
           style={{
-            background: 'radial-gradient(ellipse at bottom right, rgba(110, 12, 195, 0.1) 0%, rgba(15, 15, 15, 0.03) 50%, rgba(15, 15, 15, 0.9) 100%)',
-            backdropFilter: 'blur(120px)'
+            background: 'radial-gradient(ellipse at bottom right, rgba(110, 12, 195, 0.4) 0%, transparent 40%)'
           }}
         />
         <div className="max-w-[1280px] mx-auto relative z-10">

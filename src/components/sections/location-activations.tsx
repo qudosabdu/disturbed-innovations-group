@@ -56,13 +56,27 @@ const LocationActivations = () => {
   };
 
   return (
-    <section className="bg-dark-section py-[100px] md:py-[140px] overflow-hidden text-white">
-      <div className="container px-6 md:px-12">
-        <div className="text-center mb-16">
-          <p className="label-caps mb-4 opacity-70 tracking-[0.2em] text-[12px] uppercase font-medium">
+    <section className="bg-dark-section md:px-32 py-12 md:py-24 overflow-hidden text-white relative">
+      {/* Overlay from Top Right */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse at top right, rgba(110, 12, 195, 0.4) 0%, transparent 40%)'
+        }}
+      />
+      {/* Overlay from Bottom Left */}
+      <div 
+        className="absolute inset-0"
+        style={{
+          background: 'radial-gradient(ellipse at bottom left, rgba(110, 12, 195, 0.4) 0%, transparent 40%)'
+        }}
+      />
+      <div className="container px-6 md:px-12 relative z-10">
+        <div className="text-center mb-12">
+          <p className="label-caps mb-2 text-white/60 tracking-[0.2em] text-[13px] uppercase font-medium">
             Global Reach
           </p>
-          <h2 className="text-[36px] md:text-[44px] font-normal leading-[1.2] tracking-[-0.01em] mb-4">
+          <h2 className="text-2xl md:text-4xl font-normal leading-[1.2] tracking-[-0.01em] mb-4">
             Where We Activate
           </h2>
           <p className="text-white/60 text-lg font-light max-w-2xl mx-auto ">
@@ -70,7 +84,7 @@ const LocationActivations = () => {
           </p>
         </div>
 
-        <div className="relative group">
+        <div className="relative group p-[40px] bg-[#141414] rounded-lg">
           {/* Navigation Arrows */}
           <button 
             onClick={() => scroll('left')}
@@ -91,13 +105,13 @@ const LocationActivations = () => {
           {/* Scrolling Container */}
           <div 
             ref={scrollRef}
-            className="flex gap-5 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide no-scrollbar"
+            className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide no-scrollbar"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {locations.map((item, index) => (
               <div 
                 key={index}
-                className="flex-shrink-0 w-[280px] md:w-[320px] h-[450px] md:h-[500px] relative rounded-lg overflow-hidden snap-start group/card"
+                className="flex-shrink-0 w-[200px] md:w-[240px] h-[339px] relative rounded-[8px] overflow-hidden snap-start group/card"
               >
                 {/* Background Image */}
                 <Image
@@ -105,7 +119,7 @@ const LocationActivations = () => {
                   alt={item.title}
                   fill
                   className="object-cover transition-transform duration-700 group-hover/card:scale-110"
-                  sizes="(max-width: 768px) 280px, 320px"
+                  sizes="(max-width: 768px) 200px, 240px"
                 />
                 
                 {/* Gradient Overlays */}

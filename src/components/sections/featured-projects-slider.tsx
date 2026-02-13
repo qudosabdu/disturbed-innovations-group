@@ -59,7 +59,7 @@ export default function FeaturedProjectsSlider() {
   };
 
   return (
-    <section className="py-[100px] md:py-[140px] bg-background">
+    <section className="py-12 md:py-14 md:px-32 bg-background">
       <div className="container px-6 md:px-12">
         <div className="text-center mb-[60px]">
           <span className="label-caps mb-3 block opacity-60">Featured Work</span>

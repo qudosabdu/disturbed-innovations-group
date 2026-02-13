@@ -44,7 +44,12 @@ const Footer = () => {
   return (
     <footer className="w-full">
       {/* Top Purple Gradient Section */}
-      <section className="bg-gradient-to-b from-white to-[#E9E4F5] pt-24 pb-20 px-6 md:px-12 lg:px-24">
+      <section 
+        className="py-24 px-6 md:px-12 lg:px-32"
+        style={{
+          background: 'linear-gradient(113.56deg, #D6C4D9 0%, #C9BCD7 25%, #CBCBDC 50%, #C8C0D8 75%, #FFFFFF 100%)'
+        }}
+      >
         <div className="max-w-7xl mx-auto">
           {/* Navigation with Arrow Links */}
           <div className="grid md:grid-cols-3 gap-12 mb-16">
@@ -63,7 +68,7 @@ const Footer = () => {
           </div>
 
           {/* Hire Us Call to Action Card */}
-          <div className="glass-card bg-white/40 backdrop-blur-md rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/60 shadow-sm">
+          <div className="glass-card backdrop-blur-md rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/60 shadow-sm" style={{ background: 'linear-gradient(96.68deg, #E0D7EA 0%, #D5CFE3 100%)' }}>
             <div>
               <h2 className="text-2xl md:text-3xl font-normal text-[#141414] mb-2 tracking-tight">Ready to Collaborate?</h2>
               <p className="text-[#141414B2] text-lg font-light">We&apos;re ready when you are.</p>
@@ -140,40 +145,40 @@ const Footer = () => {
             </div> */}
 
             {/* Company Column */}
-            <div className="flex flex-col gap-4">
-              <h5 className="font-medium text-white mb-2">Company</h5>
+            <div className="flex flex-col gap-3">
+              <h5 className="font-medium text-base text-white mb-4">Company</h5>
               {companyLinks.map((link) => (
-                <a key={link.label} href={link.href} className="text-white/40 hover:text-white transition-colors font-light">
+                <a key={link.label} href={link.href} className="text-white/60 hover:text-white transition-colors text-sm font-normal">
                   {link.label}
                 </a>
               ))}
             </div>
 
             {/* Work Column */}
-            <div className="flex flex-col gap-4">
-              <h5 className="font-medium text-white mb-2">Work</h5>
+            <div className="flex flex-col gap-3">
+              <h5 className="font-medium text-base text-white mb-4">Work</h5>
               {workLinks.map((link) => (
-                <a key={link.label} href={link.href} className="text-white/40 hover:text-white transition-colors font-light">
+                <a key={link.label} href={link.href} className="text-white/60 hover:text-white transition-colors text-sm font-normal">
                   {link.label}
                 </a>
               ))}
             </div>
 
             {/* Services Column */}
-            <div className="flex flex-col gap-4">
-              <h5 className="font-medium text-white mb-2">Services</h5>
+            <div className="flex flex-col gap-3">
+              <h5 className="font-medium text-base text-white mb-4">Services</h5>
               {servicesLinks.map((link) => (
-                <a key={link.label} href={link.href} className="text-white/40 hover:text-white transition-colors font-light">
+                <a key={link.label} href={link.href} className="text-white/60 hover:text-white transition-colors text-sm font-normal">
                   {link.label}
                 </a>
               ))}
             </div>
 
             {/* Social Column */}
-            <div className="flex flex-col gap-4">
-              <h5 className="font-medium text-white mb-2">Social</h5>
+            <div className="flex flex-col gap-3">
+              <h5 className="font-medium text-base text-white mb-4">Social</h5>
               {socialLinks.map((link) => (
-                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white transition-colors font-light">
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors text-sm font-normal">
                   {link.label}
                 </a>
               ))}
@@ -181,12 +186,12 @@ const Footer = () => {
           </div>
 
           {/* Copyright Bottom Bar */}
-          <div className="border-t border-white/5 pt-10 flex flex-col md:flex-row justify-between items-center text-[12px] text-white/30 font-light gap-4">
-            <p>© {currentYear} Disturbed Innovations Group. All rights reserved.</p>
-            <div className="flex items-center gap-6">
+          <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row justify-center  items-center text-sm text-white/40 font-normal gap-4">
+            <p className='items-center'>© {currentYear} Disturbed Innovations Group. All rights reserved.</p>
+            {/* <div className="flex items-center gap-6">
               <a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a>
               <a href="/terms" className="hover:text-white transition-colors">Terms of Service</a>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>

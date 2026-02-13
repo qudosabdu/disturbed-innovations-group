@@ -292,11 +292,17 @@ export default function ProjectDetailPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <Header />
+      <Header forceWhiteBg={true} />
 
       {/* Hero Section */}
-      <section className="pt-28 pb-16 px-6 md:px-12 lg:px-24 bg-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="pt-28 pb-16 px-6 md:px-12 lg:px-24 relative">
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "radial-gradient(circle at top left, rgba(233,213,255,0.8) 0%, transparent 50%), radial-gradient(circle at top center, rgba(221,214,254,0.7) 0%, transparent 50%), radial-gradient(circle at top right, rgba(252,231,243,0.6) 0%, transparent 50%), radial-gradient(circle at bottom right, rgba(252,231,243,0.5) 0%, transparent 50%), radial-gradient(circle at bottom center, rgba(221,214,254,0.6) 0%, transparent 50%)"
+          }}
+        ></div>
+        <div className="max-w-7xl mx-auto relative z-10">
           <a
             href="/work"
             className="inline-flex items-center gap-2 text-sm text-[#71717A] hover:text-[#0A0A0A] transition-colors mb-10"
@@ -307,26 +313,26 @@ export default function ProjectDetailPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: Text */}
             <div>
-              <span className="inline-block px-3 py-1.5 text-[11px] font-semibold tracking-[0.15em] text-[#FF7E33] bg-[#FFF3EB] rounded-full mb-6">
+              <span className="inline-block px-3 py-1.5 text-[11px] font-semibold tracking-[0.15em] text-[#141414] bg-[#1414141A]/10 rounded-full mb-6">
                 {project.category}
               </span>
               <h1 className="text-4xl md:text-5xl font-normal tracking-tight text-[#0A0A0A] leading-[1.1] mb-4">
                 {project.title}
               </h1>
-              <p className="text-[#71717A] text-base font-light leading-relaxed mb-8 max-w-md">
+              <p className="text-[#737373] text-lg font-normal leading-relaxed mb-8 max-w-md">
                 {project.tagline}
               </p>
               <div className="flex flex-wrap items-center gap-6 text-sm text-[#71717A]">
                 <span className="flex items-center gap-2">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-round-icon lucide-users-round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
                   {project.client}
                 </span>
                 <span className="flex items-center gap-2">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-icon lucide-calendar"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
                   {project.year}
                 </span>
                 <span className="flex items-center gap-2">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin-icon lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                   {project.location}
                 </span>
               </div>
@@ -347,11 +353,11 @@ export default function ProjectDetailPage() {
       {/* Video Section */}
       <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#0F0F0F] text-white">
         <div className="max-w-4xl mx-auto text-center mb-10">
-          <p className="label-caps text-[#A78BFA] mb-4 tracking-[0.2em]">PROJECT VIDEO</p>
-          <h2 className="text-3xl md:text-4xl font-normal tracking-tight mb-4">
+          <p className="label-caps text-[#FFFFFFB2]/70 text-xs font-normal mb-2 tracking-[0.2em]">PROJECT VIDEO</p>
+          <h2 className="text-3xl md:text-5xl font-normal tracking-tight mb-4">
             Watch the Experience
           </h2>
-          <p className="text-[#A1A1AA] text-sm font-light max-w-lg mx-auto leading-relaxed">
+          <p className="text-[#A1A1AA] text-lg font-light max-w-lg mx-auto leading-relaxed">
             See how we brought this campaign to life. Watch the full video to experience the incredible results we achieved for {project.client}.
           </p>
         </div>
@@ -376,8 +382,8 @@ export default function ProjectDetailPage() {
         <div className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center">
           {project.stats.map((stat, i) => (
             <div key={i}>
-              <p className="text-3xl md:text-4xl font-normal tracking-tight text-[#0A0A0A]">{stat.value}</p>
-              <p className="text-sm text-[#71717A] font-light mt-1">{stat.label}</p>
+              <p className="text-3xl md:text-4xl font-normal tracking-tight text-[#141414]">{stat.value}</p>
+              <p className="text-sm text-[#737373] font-normal mt-1">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -388,25 +394,25 @@ export default function ProjectDetailPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-16">
           {/* Left: Content */}
           <div>
-            <h3 className="text-xl font-medium text-[#0A0A0A] mb-4">Overview</h3>
-            <p className="text-[#52525B] text-sm font-light leading-relaxed mb-10">
+            <h3 className="text-2xl font-normal text-[#141414] mb-4">Overview</h3>
+            <p className="text-[#737373] text-lg font-normal leading-relaxed mb-10">
               {project.overview}
             </p>
 
-            <h4 className="text-base font-semibold text-[#0A0A0A] mb-3">The Challenge</h4>
-            <p className="text-[#52525B] text-sm font-light leading-relaxed mb-8">
+            <h4 className="text-xl font-normal text-[#141414] mb-3">The Challenge</h4>
+            <p className="text-[#737373] text-lg font-noraml leading-relaxed mb-8">
               {project.challenge}
             </p>
 
-            <h4 className="text-base font-semibold text-[#0A0A0A] mb-3">Our Solution</h4>
-            <p className="text-[#52525B] text-sm font-light leading-relaxed mb-8">
+            <h4 className="text-xl font-normal text-[#141414] mb-3">Our Solution</h4>
+            <p className="text-[#737373] text-lg font-normal leading-relaxed mb-8">
               {project.solution}
             </p>
 
-            <h4 className="text-base font-semibold text-[#0A0A0A] mb-3">Key Results</h4>
+            <h4 className="text-xl font-normal text-[#141414] mb-3">Key Results</h4>
             <ul className="space-y-2 mb-4">
               {project.keyResults.map((result, i) => (
-                <li key={i} className="flex items-start gap-2 text-sm text-[#52525B] font-light">
+                <li key={i} className="flex items-start gap-2 text-base text-[#141414] font-normal">
                   <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0A0A0A] flex-shrink-0" />
                   {result}
                 </li>
@@ -442,7 +448,7 @@ export default function ProjectDetailPage() {
       {/* Gallery */}
       <section className="py-16 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
         <div className="max-w-7xl mx-auto">
-          <h3 className="text-xl font-medium text-[#0A0A0A] mb-8">Gallery</h3>
+          <h3 className="text-2xl font-normal text-[#141414] mb-8">Gallery</h3>
           <div
             ref={galleryRef}
             className="flex gap-4 overflow-x-auto scrollbar-hide pb-4 -mx-2 px-2"
@@ -469,23 +475,23 @@ export default function ProjectDetailPage() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <a
             href={`/work/${project.prevProject.slug}`}
-            className="group flex items-center gap-3 text-sm text-[#71717A] hover:text-[#0A0A0A] transition-colors"
+            className="group flex items-center gap-3 text-xs text-[#737373] hover:text-[#0A0A0A] transition-colors"
           >
-            <span className="text-lg">&larr;</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA] mb-0.5">Previous</p>
-              <p className="font-medium text-[#0A0A0A] group-hover:text-[#0A0A0A]">{project.prevProject.title}</p>
+              <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Previous</p>
+              <p className="font-normal text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.prevProject.title}</p>
             </div>
           </a>
           <a
             href={`/work/${project.nextProject.slug}`}
-            className="group flex items-center gap-3 text-sm text-[#71717A] hover:text-[#0A0A0A] transition-colors text-right"
+            className="group flex items-center gap-3 text-xs font-normal text-[#737373] hover:text-[#0A0A0A] transition-colors text-right"
           >
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-[#A1A1AA] mb-0.5">Next</p>
-              <p className="font-medium text-[#0A0A0A] group-hover:text-[#0A0A0A]">{project.nextProject.title}</p>
+              <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Next</p>
+              <p className="font-normal text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.nextProject.title}</p>
             </div>
-            <span className="text-lg">&rarr;</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
       </section>
@@ -493,22 +499,22 @@ export default function ProjectDetailPage() {
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#FAFAFA] border-t border-black/5">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-2xl md:text-3xl font-normal tracking-tight text-[#0A0A0A] mb-3">
+          <h2 className="text-2xl md:text-4xl font-normal tracking-tight text-[#141414] mb-3">
             Want similar results for your brand?
           </h2>
-          <p className="text-[#71717A] text-sm font-light mb-8">
+          <p className="text-[#737373] text-lg font-normal mb-8">
             Let&apos;s create an unforgettable experience together
           </p>
           <div className="flex items-center justify-center gap-4">
             <a
               href="#"
-              className="px-6 py-3 rounded-full bg-[#0A0A0A] text-white text-sm font-medium hover:bg-[#1A1A1A] transition-colors"
+              className="px-6 py-3 rounded-full border border-[#141414]/10 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
             >
               Start Your Project
             </a>
             <a
               href="/work"
-              className="px-6 py-3 rounded-full border border-[#0A0A0A] text-sm font-medium text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-all"
+              className="px-6 py-3 rounded-full border border-[#141414]/10 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
             >
               View More Projects
             </a>

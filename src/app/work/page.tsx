@@ -101,11 +101,32 @@ export default function WorkPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <Header />
+      <Header forceWhiteBg={true} />
 
       {/* Hero Section */}
-      <section className="pt-40 pb-20 px-6 md:px-12 lg:px-24 bg-gradient-to-b from-[#F8F6FF] to-white text-center">
-        <div className="max-w-4xl mx-auto">
+      <section className="pt-40 pb-20 px-6 md:px-12 lg:px-24 bg-gradient-to-b from-[#F8F6FF] to-white text-center relative overflow-hidden">
+        {/* Overlay from Top Left */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse at top left, rgba(233, 213, 255, 0.6) 0%, transparent 70%)'
+          }}
+        />
+        {/* Overlay from Center Right */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse at center right, rgba(221, 214, 254, 0.5) 0%, transparent 70%)'
+          }}
+        />
+        {/* Overlay from Bottom Center */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            background: 'radial-gradient(ellipse at bottom center, rgba(252, 231, 243, 0.4) 0%, transparent 70%)'
+          }}
+        />
+        <div className="max-w-4xl mx-auto relative z-10">
           <p className="label-caps text-[#71717A]  mb-6 tracking-[0.2em]">PORTFOLIO</p>
           <h1 className="text-4xl md:text-5xl lg:text-[56px] font-normal tracking-tight text-[#0A0A0A] leading-[1.1] mb-5">
             Projects that make an impact
