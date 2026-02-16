@@ -130,7 +130,7 @@ export default function AboutPage() {
               {approachSteps.map((step) => (
                 <div
                   key={step}
-                  className="py-5 border-t border-black/10 text-lg text-[#141414]"
+                  className="pb-8 pt-6 border-b border-[#141414]/10 text-3xl text-[#141414]"
                 >
                   {step}
                 </div>
@@ -145,7 +145,7 @@ export default function AboutPage() {
                 </p>
                 <a
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-[#141414] text-sm font-medium hover:opacity-70 transition-opacity"
+                  className="inline-flex border border-[#141414]/10 rounded-full px-4 py-2 items-center gap-2 text-[#141414] text-[15px] font-normal hover:opacity-70 transition-opacity"
                 >
                   Work with us <ArrowRight className="w-4 h-4" />
                 </a>

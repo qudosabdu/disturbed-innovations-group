@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowRight, ArrowUpRight, Play, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { ArrowRight, ArrowUpRight, Play, Check, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import Assets from "@/lib/assests";
 import Image from "next/image";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const assets = {
   hero: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920&q=80",
@@ -54,6 +55,38 @@ const applications = [
 export default function HyperGramPage() {
   const [activeApp, setActiveApp] = useState(0);
   const [galleryIndex, setGalleryIndex] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const modalVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      video.play();
+      const timer = setTimeout(() => {
+        video.pause();
+        setIsModalOpen(true);
+      }, 15000);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isModalOpen && modalVideoRef.current) {
+      modalVideoRef.current.play();
+    } else if (!isModalOpen && modalVideoRef.current) {
+      modalVideoRef.current.pause();
+      modalVideoRef.current.currentTime = 0;
+    }
+  }, [isModalOpen]);
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
 
   return (
     <main className="bg-white text-[#0A0A0A]">
@@ -61,9 +94,11 @@ export default function HyperGramPage() {
 
       {/* Hero Section */}
       <section className="relative w-full h-[85vh] min-h-[600px] overflow-hidden">
-        <img
-          src={assets.hero}
-          alt="HyperGram holographic display"
+        <video
+          ref={videoRef}
+          src="/assets/videos/Hypertouch_2022.mp4"
+          autoPlay
+          muted={isMuted}
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
@@ -77,19 +112,31 @@ export default function HyperGramPage() {
               <p className="text-white/70 text-sm font-normal  leading-relaxed mb-3 max-w-md font-light">
                 Revolutionary 3D experiences with holographic content — no screens required.
               </p>
-              <a
-                href="#showreel"
-                className="inline-flex items-center gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-5 py-2.5 rounded-full text-sm font-medium transition-colors hover:bg-white/10"
-              >
-                <Play size={14} fill="white" />
-                Watch Showreel
-              </a>
+              <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+                <DialogTrigger asChild>
+                  <button className="inline-flex items-center gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-5 py-2.5 rounded-full text-sm font-medium transition-colors hover:bg-white/10">
+                    <Play size={14} fill="white" />
+                    Watch Showreel
+                  </button>
+                </DialogTrigger>
+                <DialogContent className="max-w-4xl w-full p-0 bg-black">
+                  <DialogHeader className="sr-only">
+                    <DialogTitle>HyperGram Showreel</DialogTitle>
+                  </DialogHeader>
+                  <video
+                    ref={modalVideoRef}
+                    src="/assets/videos/Hypertouch_2022.mp4"
+                    controls
+                    className="w-full h-auto"
+                  />
+                </DialogContent>
+              </Dialog>
             </div>
           </div>
         </div>
-        {/* Expand Icon */}
-        <button className="absolute bottom-6 right-6 md:bottom-12 md:right-12 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-all">
-          <ArrowUpRight size={16} />
+        {/* speaker mute icon */}
+        <button onClick={toggleMute} className="absolute bottom-6 right-6 md:bottom-12 md:right-12 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-all">
+          {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
         </button>
       </section>
 

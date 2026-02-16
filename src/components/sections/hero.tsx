@@ -1,5 +1,7 @@
-import React from 'react';
-import { MapPin, Mail, Play } from 'lucide-react';
+"use client";
+import React, { useState, useRef, useEffect } from 'react';
+import { MapPin, Mail, Play, Volume2, VolumeX } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 /**
  * Hero Section Component
@@ -13,15 +15,48 @@ import { MapPin, Mail, Play } from 'lucide-react';
  */
 const HeroSection: React.FC = () => {
   // Using the specific asset URL provided in the assets list
-  const videoSrc = "https://disrubedmedia3.lovable.app/assets/showreel-C91xvaLi.mp4";
+  const videoSrc = "/assets/videos/Hypertouch_2022.mp4";
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const modalVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video) {
+      video.play();
+      const timer = setTimeout(() => {
+        video.pause();
+        setIsModalOpen(true);
+      }, 15000);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isModalOpen && modalVideoRef.current) {
+      modalVideoRef.current.play();
+    } else if (!isModalOpen && modalVideoRef.current) {
+      modalVideoRef.current.pause();
+      modalVideoRef.current.currentTime = 0;
+    }
+  }, [isModalOpen]);
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
       {/* Background Video */}
       <video
+        ref={videoRef}
         autoPlay
-        muted
-        loop
+        muted={isMuted}
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
       >
@@ -55,17 +90,37 @@ const HeroSection: React.FC = () => {
         </div> */}
       </div>
 
-      {/* Bottom Right Watch Reel Button */}
-      <button 
-        type="button"
-        className="absolute bottom-8 right-8 md:bottom-12 md:right-12 z-20 flex items-center gap-4 text-white group cursor-pointer"
-      >
-        <span className="text-sm font-medium opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-          Watch Reel
-        </span>
-        <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500 ease-out transform group-hover:scale-105">
-          <Play size={16} fill="currentColor" strokeWidth={0} className="ml-0.5" />
-        </div>
+      {/* Bottom Left Watch Reel Button */}
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <DialogTrigger asChild>
+          <button 
+            type="button"
+            className="absolute bottom-8 left-8 md:bottom-12 md:left-12 z-20 flex items-center gap-4 text-white group cursor-pointer"
+          >
+            <div className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500 ease-out transform group-hover:scale-105">
+              <Play size={16} fill="currentColor" strokeWidth={0} className="ml-0.5" />
+            </div>
+            <span className="text-sm font-medium opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+              Watch Reel
+            </span>
+          </button>
+        </DialogTrigger>
+        <DialogContent className="max-w-4xl w-full p-0 bg-black">
+          <DialogHeader className="sr-only">
+            <DialogTitle>Showreel</DialogTitle>
+          </DialogHeader>
+          <video
+            ref={modalVideoRef}
+            src="/assets/videos/Hypertouch_2022.mp4"
+            controls
+            className="w-full h-auto"
+          />
+        </DialogContent>
+      </Dialog>
+
+      {/* Bottom Right Speaker Button */}
+      <button onClick={toggleMute} className="absolute bottom-8 right-8 md:bottom-12 md:right-12 w-12 h-12 rounded-full border border-white/40 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-all z-20">
+        {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
       </button>
 
       {/* Center Bottom Scroll Indicator */}
