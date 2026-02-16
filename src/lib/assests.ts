@@ -70,6 +70,24 @@ import universal_w from "@/assets/images/gallery/universal_w.png";
 import red_bull_w from "@/assets/images/gallery/red_bull_w.png";
 
 
+import studio_1 from "@/assets/images/studio/studio_1.png";
+import studio_2 from "@/assets/images/studio/studio_2.png";
+import studio_3 from "@/assets/images/studio/studio_3.png";
+import studio_service from "@/assets/images/studio/studio_service.png";
+
+// import music_events from "@/assets/images/about/music_events.png";
+import our_approach from "@/assets/images/about/our_approach.png";
+import sports_events from "@/assets/images/about/sports_events.png";
+import shoping_mall from "@/assets/images/about/shoping_mall.png";
+// import train_station from "@/assets/images/about/train_station.png";
+import vogue_salon from "@/assets/images/about/vogue_salon.png";
+
+
+import arrow_one from "@/assets/images/arrow_one.svg";
+import arrow_two from "@/assets/images/arrow_two.svg";
+import arrow_three from "@/assets/images/arrow_three.svg";
+
+
 const Assets = {
   uefaImage: uefaImage,
   amazonImage: amazonImage,
@@ -138,6 +156,21 @@ const Assets = {
   NestleW: nestle_w,
   UniversalW: universal_w,
   RedBullW: red_bull_w,
+
+  Studio1: studio_1,
+  Studio2: studio_2,
+  Studio3: studio_3,
+  StudioService: studio_service,
+
+
+  OurApproach: our_approach,
+  SportsEvents: sports_events,
+  ShopingMall: shoping_mall,
+  VogueSalon: vogue_salon,
+
+  ArrowOne: arrow_one,
+  ArrowTwo: arrow_two,
+  ArrowThree: arrow_three,
 
 };
 

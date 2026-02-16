@@ -84,7 +84,7 @@ const Footer = () => {
       </section>
 
       {/* Dark Main Footer Body */}
-      <section className="bg-[#0F0F0F] text-white pt-24 pb-8 px-6 md:px-12 lg:px-24 text-[14px]">
+      <section className="bg-[#0F0F0F] text-white pt-24 pb-8 px-6 md:px-12 lg:px-32 text-[14px]">
         <div className="max-w-7xl mx-auto">
           
           {/* Tagline and Contact Boxes */}

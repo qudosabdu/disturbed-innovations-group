@@ -37,9 +37,34 @@ const projects = [
   },
 ];
 
+const locations = [
+  {
+    title: "Shopping Malls",
+    description: "High-traffic retail environments",
+    image: Assets.ShoppingMall.src,
+  },
+  {
+    title: "Train Stations",
+    description: "Commuter touchpoints",
+    image: Assets.TrainStation.src,
+  },
+  {
+    title: "Music Events",
+    description: "Festival & concert activations",
+    image: Assets.MusicEvents.src,
+  },
+  {
+    title: "Sports Arenas",
+    description: "High-energy fan engagement",
+    image: Assets.SportArena.src,
+  },
+];
+
 export default function Home() {
+  const mainBg = "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)";
+
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen" style={{ background: mainBg }}>
       <Header />
       <HeroSection />
       <MarqueeBanner />
@@ -48,7 +73,7 @@ export default function Home() {
       <BrandGrid />
       <Philosophy />
        <BrandServicesSection />
-      <LocationActivations />
+      <LocationActivations locations={locations} />
       <FeaturedProjectsSlider />
       <Footer />
     </main>

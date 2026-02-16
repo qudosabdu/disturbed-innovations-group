@@ -4,6 +4,8 @@ import React, { useState, useRef } from "react";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import Assets from "@/lib/assests";
+import LocationActivationsAbout from "@/components/sections/LocationActivationsAbout";
 
 const stats = [
   { value: "35+", label: "Years Experience" },
@@ -23,22 +25,22 @@ const locations = [
   {
     title: "Shopping Malls",
     subtitle: "High-traffic retail environments",
-    image: "https://images.unsplash.com/photo-1567449303078-57ad995bd329?w=400&h=300&fit=crop",
+    image: Assets.ShopingMall.src,
   },
   {
     title: "Train Stations",
     subtitle: "Commuter touchpoints",
-    image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=400&h=300&fit=crop",
+    image: Assets.TrainStation.src,
   },
   {
     title: "Music Events",
     subtitle: "Festival & concert activations",
-    image: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=400&h=300&fit=crop",
+    image: Assets.MusicEvents.src,
   },
   {
     title: "Sports Arenas",
     subtitle: "High-energy fan engagement",
-    image: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=400&h=300&fit=crop",
+    image: Assets.SportArena.src,
   },
 ];
 
@@ -62,24 +64,28 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-gradient-to-b from-[#F5F0FF] to-white text-center px-6">
         <div className="max-w-3xl mx-auto">
-          <span className="label-caps text-[#71717A] mb-4 block tracking-[0.2em]">OUR STORY</span>
-          <h1 className="text-[#0A0A0A] mb-6">
+          <span className="label-caps text-[#737373] mb-4 block tracking-[0.2em]">OUR STORY</span>
+          <h1 className="text-[#141414] mb-6">
             We help brands create unforgettable experiences
           </h1>
-          <p className="text-[#71717A] text-base md:text-lg font-light max-w-md mx-auto leading-relaxed">
+          <p className="text-[#737373] text-base md:text-lg font-light max-w-md mx-auto leading-relaxed">
             Strategise. Design. Execute.
           </p>
         </div>
       </section>
 
       {/* Our Story + Stats */}
-      <section className="py-24 px-6 md:px-12 lg:px-24 bg-[#0F0F0F] text-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="relative py-24 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white overflow-hidden">
+        {/* Gradient overlays */}
+        <div className="absolute top-0 left-0 w-1/3 h-full bg-[#6E0CC366] blur-3xl opacity-70"></div>
+        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full"></div>
+
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-16 items-start">
             {/* Copy */}
             <div>
-              <h2 className="text-white text-3xl md:text-4xl mb-8">Our Story</h2>
-              <div className="space-y-5 text-white/60 text-[15px] font-light leading-relaxed">
+              <h2 className="text-white font-light text-3xl md:text-6xl mb-6">Our Story</h2>
+              <div className="space-y-5 text-white font-normal text-base leading-relaxed">
                 <p>
                   Disturbed Media Group is a sister company of Ingage Media, a full-service marketing and media agency. Combining over 35 years of experience creating the most effective, engaging, and disruptive campaigns by utilising an expansive network of outdoor, digital, and experiential solutions.
                 </p>
@@ -97,12 +103,12 @@ export default function AboutPage() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="bg-[#1A1A1A] border border-white/5 rounded-xl p-8 text-center"
+                  className="bg-[#F5F5F5] border border-[#E6E6E6] rounded-xl p-8 text-center"
                 >
-                  <div className="text-3xl md:text-4xl font-light text-white mb-2 tracking-tight">
+                  <div className="text-3xl md:text-4xl font-light text-[#141414] mb-2 tracking-tight">
                     {stat.value}
                   </div>
-                  <div className="text-white/50 text-sm font-light">{stat.label}</div>
+                  <div className="text-[#141414] text-sm font-normal">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -111,11 +117,11 @@ export default function AboutPage() {
       </section>
 
       {/* How We Work */}
-      <section className="py-24 px-6 md:px-12 lg:px-24">
+      <section className="py-24 px-6 md:px-12 lg:px-32" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <span className="label-caps text-[#71717A] mb-4 block tracking-[0.2em]">OUR APPROACH</span>
-            <h2 className="text-[#0A0A0A]">How We Work</h2>
+            <span className="label-caps text-[#737373] font-medium text-[13px] mb-4 block tracking-[0.2em]">OUR APPROACH</span>
+            <h2 className="text-[#141414] font-light text-6xl">How We Work</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-16 items-start">
@@ -124,7 +130,7 @@ export default function AboutPage() {
               {approachSteps.map((step) => (
                 <div
                   key={step}
-                  className="py-5 border-t border-black/10 text-lg text-[#0A0A0A]"
+                  className="py-5 border-t border-black/10 text-lg text-[#141414]"
                 >
                   {step}
                 </div>
@@ -133,13 +139,13 @@ export default function AboutPage() {
 
             {/* Right side content */}
             <div className="space-y-8">
-              <div className="bg-[#FAFAFA] border border-black/5 rounded-xl p-8">
-                <p className="text-[#0A0A0A] text-[15px] leading-relaxed font-light mb-6">
+              <div className="bg-[#ffffff]/50 border border-white/20 rounded-xl p-8">
+                <p className="text-[#141414] text-[15px] leading-relaxed font-light mb-6">
                   If the ideal creative team for building your brand does not work at Disturbed, they likely work with Disturbed. Our extended, full-house team includes 10,000+ curated creative freelancers from 100+ countries.
                 </p>
                 <a
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-[#0A0A0A] text-sm font-medium hover:opacity-70 transition-opacity"
+                  className="inline-flex items-center gap-2 text-[#141414] text-sm font-medium hover:opacity-70 transition-opacity"
                 >
                   Work with us <ArrowRight className="w-4 h-4" />
                 </a>
@@ -147,7 +153,7 @@ export default function AboutPage() {
 
               <div className="rounded-2xl overflow-hidden">
                 <img
-                  src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=300&fit=crop"
+                  src={Assets.OurApproach.src}
                   alt="Team collaboration"
                   className="w-full h-[240px] object-cover"
                 />
@@ -158,59 +164,10 @@ export default function AboutPage() {
       </section>
 
       {/* Where We Activate */}
-      <section className="py-24 px-6 md:px-12 lg:px-24 bg-[#FAFAFA]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="label-caps text-[#71717A] mb-4 block tracking-[0.2em]">GLOBAL REACH</span>
-            <h2 className="text-[#0A0A0A] mb-4">Where We Activate</h2>
-            <p className="text-[#71717A] text-base font-light">
-              Explore where our brand experiences connect with audiences.
-            </p>
-          </div>
 
-          {/* Scrollable locations */}
-          <div className="relative">
-            <div
-              ref={scrollRef}
-              className="flex gap-5 overflow-x-auto scrollbar-hide pb-4 snap-x snap-mandatory"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {locations.map((loc) => (
-                <div
-                  key={loc.title}
-                  className="min-w-[280px] md:min-w-[300px] snap-start group relative rounded-2xl overflow-hidden aspect-[4/3] flex-shrink-0"
-                >
-                  <img
-                    src={loc.image}
-                    alt={loc.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                  <div className="absolute bottom-5 left-5">
-                    <p className="text-white text-sm font-medium">{loc.title}</p>
-                    <p className="text-white/60 text-xs font-light">{loc.subtitle}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
 
-            {/* Navigation arrows */}
-            <button
-              onClick={() => scroll("left")}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4 text-[#0A0A0A]" />
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors"
-            >
-              <ArrowRight className="w-4 h-4 text-[#0A0A0A]" />
-            </button>
-          </div>
-        </div>
-      </section>
-
+      {/* Where We Activate */}
+    <LocationActivationsAbout />
       <Footer />
     </main>
   );

@@ -7,17 +7,17 @@ import BrandServicesSection from './brand-services-section';
 const Philosophy = () => {
   const approachCards = [
     {
-      icon: <Image src={Assets.ArrowIcon} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
+      icon: <Image src={Assets.ArrowOne} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
       title: "Top global creative talent",
       description: "Access world-class designers, technologists, and strategists.",
     },
     {
-      icon: <Image src={Assets.ArrowIcon} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
+      icon: <Image src={Assets.ArrowTwo} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
       title: "Ultra-fast turnaround times",
       description: "Rapid execution without compromising on quality.",
     },
     {
-      icon: <Image src={Assets.ArrowIcon} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
+      icon: <Image src={Assets.ArrowThree} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
       title: "Flexible partnership models",
       description: "Scalable solutions that adapt to your brand's needs.",
     },
