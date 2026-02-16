@@ -23,10 +23,13 @@ const assets = {
     "https://images.unsplash.com/photo-1559223607-a43c990c692c?w=600&q=80",
   ],
   brands: [
-    Assets.Pepsi,
-    Assets.WWE,
-    Assets.Samsung,
-    Assets.Google,
+    Assets.PepsiW,
+        Assets.WWEW,
+        Assets.SamsungW,
+        Assets.VodafoneW,
+        Assets.NestleW,
+        Assets.UniversalW,
+        Assets.RedBullW,
   ],
 };
 

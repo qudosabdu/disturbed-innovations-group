@@ -50,6 +50,25 @@ import terry_chocolate_orange from "@/assets/images/feature-work/terry_chocolate
 import VOXI_by_vodafone from "@/assets/images/feature-work/VOXI_by_vodafone.png";
 import womens_euros from "@/assets/images/feature-work/womens_euros.png";
 
+//hyper touch
+import hyper_touch_bg from "@/assets/images/hyper-touch/hyper_touch_bg.png";
+import hyper_touch_1 from "@/assets/images/hyper-touch/hyper_touch_1.jpg";
+import hyper_touch_2 from "@/assets/images/hyper-touch/hyper_touch_2.jpg";
+import hyper_touch_3 from "@/assets/images/hyper-touch/hyper_touch_3.jpg";
+import hyper_touch_technology from "@/assets/images/hyper-touch/hyper_touch_technology.jpg";
+import hypertouch_gallery_1 from "@/assets/images/hyper-touch/hypertouch_gallery_1.png";
+import hypertouch_gallery_2 from "@/assets/images/hyper-touch/hypertouch_gallery_2.png";
+import hypertouch_gallery_3 from "@/assets/images/hyper-touch/hypertouch_gallery_3.png";
+
+
+import pepsi_w from "@/assets/images/gallery/pepsi_w.png";
+import wwe_w from "@/assets/images/gallery/wwe_w.png";
+import samsung_w from "@/assets/images/gallery/samsung_w.png";
+import vodafone_w from "@/assets/images/gallery/vodafone_w.png";
+import nestle_w from "@/assets/images/gallery/nestle_w.png";
+import universal_w from "@/assets/images/gallery/universal_w.png";
+import red_bull_w from "@/assets/images/gallery/red_bull_w.png";
+
 
 const Assets = {
   uefaImage: uefaImage,
@@ -100,7 +119,26 @@ const Assets = {
   PepsiLiveExperience: pepsi_live_experience,
   TerryChocolateOrange: terry_chocolate_orange,
   VOXIByVodafone: VOXI_by_vodafone,
-  WomensEuros: womens_euros
+  WomensEuros: womens_euros,
+
+  HyperTouchBg: hyper_touch_bg,
+  HyperTouch1: hyper_touch_1,
+  HyperTouch2: hyper_touch_2,
+  HyperTouch3: hyper_touch_3,
+  HyperTouchTechnology: hyper_touch_technology,
+  HypertouchGallery1: hypertouch_gallery_1,
+  HypertouchGallery2: hypertouch_gallery_2,
+  HypertouchGallery3: hypertouch_gallery_3,
+
+
+  PepsiW: pepsi_w,
+  WWEW: wwe_w,
+  SamsungW: samsung_w,
+  VodafoneW: vodafone_w,
+  NestleW: nestle_w,
+  UniversalW: universal_w,
+  RedBullW: red_bull_w,
+
 };
 
 export default Assets;
