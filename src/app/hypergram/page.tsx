@@ -96,7 +96,7 @@ export default function HyperGramPage() {
       <section className="relative w-full h-[85vh] min-h-[600px] overflow-hidden">
         <video
           ref={videoRef}
-          src="/assets/videos/Hypertouch_2022.mp4"
+          src="/assets/videos/Hypergram Showreel_2026_Jan.mp4"
           autoPlay
           muted={isMuted}
           className="absolute inset-0 w-full h-full object-cover"
