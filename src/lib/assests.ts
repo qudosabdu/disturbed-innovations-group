@@ -87,6 +87,28 @@ import arrow_one from "@/assets/images/arrow_one.svg";
 import arrow_two from "@/assets/images/arrow_two.svg";
 import arrow_three from "@/assets/images/arrow_three.svg";
 
+import uefa_hypergram from "@/assets/images/projects/uefa_hypergram.png";
+import uefa_1 from "@/assets/images/projects/uefa_1.png";
+import uefa_2 from "@/assets/images/projects/uefa_2.png";
+import uefa_3 from "@/assets/images/projects/uefa_3.png";
+import uefa_4 from "@/assets/images/projects/uefa_4.png";
+import bahamas_hypergram from "@/assets/images/projects/bahamas_hypergram.jpg";
+import bahamas_1 from "@/assets/images/projects/bahamas_1.png";
+import bahamas_2 from "@/assets/images/projects/bahamas_2.jpg";
+import bahamas_3 from "@/assets/images/projects/bahamas_3.jpg";
+import bahamas_4 from "@/assets/images/projects/bahamas_4.jpg";
+import bahamas_5 from "@/assets/images/projects/bahamas_5.jpg";
+import wwe_hypergram from "@/assets/images/projects/wwe_hypergram.png";
+import wwe_1 from "@/assets/images/projects/wwe_1.jpg";
+import wwe_2 from "@/assets/images/projects/wwe_2.png";
+import wwe_3 from "@/assets/images/projects/wwe_3.png";
+import mattel_hypertouch from "@/assets/images/projects/mattel_hypertouch.jpg";
+import xiaomi_hypertouch from "@/assets/images/projects/xiaomi_hypertouch.jpg";
+import ronaldo_hypertouch from "@/assets/images/projects/ronaldo_hypertouch.jpg";
+import fulfil_protein_bars from "@/assets/images/projects/fulfil_protein_bars.jpg";
+import mobile_1 from "@/assets/images/mobile_1.png";
+import mobile_2 from "@/assets/images/mobile_2.png";
+
 
 const Assets = {
   uefaImage: uefaImage,
@@ -171,6 +193,31 @@ const Assets = {
   ArrowOne: arrow_one,
   ArrowTwo: arrow_two,
   ArrowThree: arrow_three,
+
+
+  UefaHypergram: uefa_hypergram,
+  Uefa1: uefa_1,
+  Uefa2: uefa_2,
+  Uefa3: uefa_3,
+  Uefa4: uefa_4,
+  BahamasHypergram: bahamas_hypergram,
+  Bahamas1: bahamas_1,
+  Bahamas2: bahamas_2,
+  Bahamas3: bahamas_3,
+  Bahamas4: bahamas_4,
+  Bahamas5: bahamas_5,
+  WWEHypergram: wwe_hypergram,
+  WWE1: wwe_1,
+  WWE2: wwe_2,
+  WWE3: wwe_3,
+  MattelHypertouch: mattel_hypertouch,
+  XiaomiHypertouch: xiaomi_hypertouch,
+  RonaldoHypertouch: ronaldo_hypertouch,
+  FulfilProteinBars: fulfil_protein_bars,
+
+
+  Mobile1: mobile_1,
+  Mobile2: mobile_2,
 
 };
 

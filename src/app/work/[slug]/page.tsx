@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
+import Assets from "@/lib/assests";
 
 const projectsData: Record<string, {
   title: string;
@@ -31,8 +32,8 @@ const projectsData: Record<string, {
     client: "WWE",
     year: "2024",
     location: "O2 Arena, London",
-    heroImage: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=900&h=500&fit=crop",
-    videoThumbnail: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=1200&h=600&fit=crop",
+    heroImage: Assets.WWE2.src,
+    videoThumbnail: "/assets/videos/www_mitb_london.mp4",
     stats: [
       { value: "50K+", label: "Fan Interactions" },
       { value: "5M+", label: "Social Reach" },
@@ -49,14 +50,81 @@ const projectsData: Record<string, {
     ],
     technologies: ["HyperGram AR", "Real-time Rendering", "Interactive Sensors"],
     gallery: [
-      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=300&fit=crop",
+      Assets.WWE1.src,
+      Assets.WWE2.src,
+      Assets.WWE3.src,
+      Assets.WWEHypergram.src,
     ],
     prevProject: { slug: "sixt-hypergram-experience", title: "SIXT HyperGram Experience" },
     nextProject: { slug: "squishmallows-3d-hologram", title: "Squishmallows 3D Hologram" },
+  },
+  "uefa-womens-euros": {
+    title: "UEFA Women's Euros",
+    category: "CAMPAIGNS",
+    tagline: "Delivering immersive brand activations across 10+ stadiums",
+    client: "UEFA",
+    year: "2023",
+    location: "Multiple Stadiums, UK",
+    heroImage: Assets.UefaHypergram.src,
+    videoThumbnail: "/assets/videos/Uefa.mp4",
+    stats: [
+      { value: "500K+", label: "Attendees Reached" },
+      { value: "20M+", label: "Media Impressions" },
+      { value: "10+", label: "Stadium Activations" },
+    ],
+    overview: "We partnered with UEFA to create immersive fan experiences across 10+ stadiums during the Women's Euros, reaching over 500,000 attendees with cutting-edge technology.",
+    challenge: "UEFA needed to create engaging fan zones that would elevate the Women's Euros experience and drive equal excitement compared to the men's tournament.",
+    solution: "We deployed a fleet of HyperGram units and interactive installations across all tournament venues, creating consistent yet unique fan experiences at each stadium.",
+    keyResults: [
+      "500,000+ attendees engaged across all venues",
+      "Record-breaking social media engagement for the tournament",
+      "20M+ earned media impressions",
+      "Template established for future UEFA tournaments",
+    ],
+    technologies: ["HyperGram AR", "Interactive Fan Zones", "Multi-venue Systems"],
+    gallery: [
+      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
+      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop",
+      Assets.Uefa1.src,
+      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
+    ],
+    prevProject: { slug: "mastercard-priceless", title: "Mastercard Priceless" },
+    nextProject: { slug: "pepsi-live-experience", title: "Pepsi Live Experience" },
+  },
+  "bahamas-tourism-board": {
+    title: "Bahamas Tourism Board",
+    category: "HYPERGRAM",
+    tagline: "Transforming fan experiences with holographic championship displays",
+    client: "Bahamas Tourism",
+    year: "2024",
+    location: "O2 Arena, London",
+    heroImage: Assets.BahamasHypergram.src,
+    videoThumbnail: "/assets/videos/Visit_Bahamas.mp4",
+    stats: [
+      { value: "200K+", label: "Event Attendees" },
+      { value: "12M+", label: "Media Impressions" },
+      { value: "10+", label: "Stadium Events" },
+    ],
+    overview: "Heineken partnered with us to deliver cutting-edge experiential activations across major European stadiums, bringing their brand to life for sports fans.",
+    challenge: "Heineken wanted to create consistent yet locally relevant brand experiences across multiple stadium venues in different European cities.",
+    solution: "We developed a modular activation system using HyperGram and interactive touch technology that could be adapted for each venue while maintaining brand consistency.",
+    keyResults: [
+      "200,000+ attendee interactions across all events",
+      "Consistent 95%+ positive sentiment scores",
+      "12M+ earned media impressions",
+      "Partnership extended for next season",
+    ],
+    technologies: ["HyperGram AR", "HyperTouch", "Modular Display Systems"],
+    gallery: [
+      Assets.BahamasHypergram.src,
+      Assets.Bahamas1.src,
+      Assets.Bahamas2.src,
+      Assets.Bahamas3.src,
+      Assets.Bahamas4.src,
+      Assets.Bahamas5.src,
+    ],
+    prevProject: { slug: "squishmallows-3d-hologram", title: "Squishmallows 3D Hologram" },
+    nextProject: { slug: "mastercard-priceless", title: "Mastercard Priceless" },
   },
   "sixt-hypergram-experience": {
     title: "SIXT HyperGram Experience",
@@ -124,39 +192,7 @@ const projectsData: Record<string, {
     prevProject: { slug: "wwe-money-in-the-bank", title: "WWE Money In The Bank" },
     nextProject: { slug: "heineken-stadium-experience", title: "Heineken Stadium Experience" },
   },
-  "heineken-stadium-experience": {
-    title: "Heineken Stadium Experience",
-    category: "ACTIVATIONS",
-    tagline: "Immersive brand activation at major sporting events",
-    client: "Heineken",
-    year: "2023",
-    location: "Multiple Stadiums, Europe",
-    heroImage: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&h=500&fit=crop",
-    videoThumbnail: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=600&fit=crop",
-    stats: [
-      { value: "200K+", label: "Event Attendees" },
-      { value: "12M+", label: "Media Impressions" },
-      { value: "10+", label: "Stadium Events" },
-    ],
-    overview: "Heineken partnered with us to deliver cutting-edge experiential activations across major European stadiums, bringing their brand to life for sports fans.",
-    challenge: "Heineken wanted to create consistent yet locally relevant brand experiences across multiple stadium venues in different European cities.",
-    solution: "We developed a modular activation system using HyperGram and interactive touch technology that could be adapted for each venue while maintaining brand consistency.",
-    keyResults: [
-      "200,000+ attendee interactions across all events",
-      "Consistent 95%+ positive sentiment scores",
-      "12M+ earned media impressions",
-      "Partnership extended for next season",
-    ],
-    technologies: ["HyperGram AR", "HyperTouch", "Modular Display Systems"],
-    gallery: [
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=300&fit=crop",
-    ],
-    prevProject: { slug: "squishmallows-3d-hologram", title: "Squishmallows 3D Hologram" },
-    nextProject: { slug: "mastercard-priceless", title: "Mastercard Priceless" },
-  },
+  
   "mastercard-priceless": {
     title: "Mastercard Priceless",
     category: "HYPERGRAM",
@@ -190,39 +226,7 @@ const projectsData: Record<string, {
     prevProject: { slug: "heineken-stadium-experience", title: "Heineken Stadium Experience" },
     nextProject: { slug: "uefa-womens-euros", title: "UEFA Women's Euros" },
   },
-  "uefa-womens-euros": {
-    title: "UEFA Women's Euros",
-    category: "CAMPAIGNS",
-    tagline: "Delivering immersive brand activations across 10+ stadiums",
-    client: "UEFA",
-    year: "2023",
-    location: "Multiple Stadiums, UK",
-    heroImage: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=900&h=500&fit=crop",
-    videoThumbnail: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=600&fit=crop",
-    stats: [
-      { value: "500K+", label: "Attendees Reached" },
-      { value: "20M+", label: "Media Impressions" },
-      { value: "10+", label: "Stadium Activations" },
-    ],
-    overview: "We partnered with UEFA to create immersive fan experiences across 10+ stadiums during the Women's Euros, reaching over 500,000 attendees with cutting-edge technology.",
-    challenge: "UEFA needed to create engaging fan zones that would elevate the Women's Euros experience and drive equal excitement compared to the men's tournament.",
-    solution: "We deployed a fleet of HyperGram units and interactive installations across all tournament venues, creating consistent yet unique fan experiences at each stadium.",
-    keyResults: [
-      "500,000+ attendees engaged across all venues",
-      "Record-breaking social media engagement for the tournament",
-      "20M+ earned media impressions",
-      "Template established for future UEFA tournaments",
-    ],
-    technologies: ["HyperGram AR", "Interactive Fan Zones", "Multi-venue Systems"],
-    gallery: [
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
-    ],
-    prevProject: { slug: "mastercard-priceless", title: "Mastercard Priceless" },
-    nextProject: { slug: "pepsi-live-experience", title: "Pepsi Live Experience" },
-  },
+  
   "pepsi-live-experience": {
     title: "Pepsi Live Experience",
     category: "CAMPAIGNS",
@@ -262,8 +266,17 @@ export default function ProjectDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
   const galleryRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
   const project = projectsData[slug];
+
+  useEffect(() => {
+    if (isVideoPlaying && videoRef.current) {
+      videoRef.current.play();
+    }
+  }, [isVideoPlaying]);
 
   if (!project) {
     return (
@@ -288,6 +301,10 @@ export default function ProjectDetailPage() {
         behavior: "smooth",
       });
     }
+  };
+
+  const playVideo = () => {
+    setIsVideoPlaying(true);
   };
 
   return (
@@ -324,15 +341,15 @@ export default function ProjectDetailPage() {
               </p>
               <div className="flex flex-wrap items-center gap-6 text-sm text-[#71717A]">
                 <span className="flex items-center gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-round-icon lucide-users-round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users-round-icon lucide-users-round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
                   {project.client}
                 </span>
                 <span className="flex items-center gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-icon lucide-calendar"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar-icon lucide-calendar"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
                   {project.year}
                 </span>
                 <span className="flex items-center gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin-icon lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-map-pin-icon lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                   {project.location}
                 </span>
               </div>
@@ -362,18 +379,34 @@ export default function ProjectDetailPage() {
           </p>
         </div>
         <div className="max-w-4xl mx-auto relative rounded-2xl overflow-hidden aspect-video bg-[#1A1A1A]">
-          <img
-            src={project.videoThumbnail}
-            alt="Video thumbnail"
-            className="w-full h-full object-cover opacity-70"
-          />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <button className="w-16 h-16 rounded-full bg-[#FF7E33] flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-[#FF7E33]/30">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-                <polygon points="8,5 20,12 8,19" />
-              </svg>
-            </button>
-          </div>
+          {isVideoPlaying ? (
+            <video
+              ref={videoRef}
+              src={project.videoThumbnail}
+              className="w-full h-full object-cover"
+              controls
+              muted
+              onEnded={() => setIsVideoPlaying(false)}
+            />
+          ) : (
+            <>
+              <img
+                src={project.heroImage}
+                alt="Video thumbnail"
+                className="w-full h-full object-cover opacity-70"
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <button 
+                  onClick={playVideo}
+                  className="w-16 h-16 rounded-full bg-[#FF7E33] flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-[#FF7E33]/30"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                    <polygon points="8,5 20,12 8,19" />
+                  </svg>
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -477,7 +510,7 @@ export default function ProjectDetailPage() {
             href={`/work/${project.prevProject.slug}`}
             className="group flex items-center gap-3 text-xs text-[#737373] hover:text-[#0A0A0A] transition-colors"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             <div>
               <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Previous</p>
               <p className="font-normal text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.prevProject.title}</p>
@@ -491,7 +524,7 @@ export default function ProjectDetailPage() {
               <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Next</p>
               <p className="font-normal text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.nextProject.title}</p>
             </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
       </section>

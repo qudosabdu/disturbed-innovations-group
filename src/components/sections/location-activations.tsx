@@ -127,11 +127,11 @@ const LocationActivations = () => {
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
                 
                 {/* Content */}
-                <div className="absolute bottom-0 left-0 p-8 w-full">
-                  <h3 className="text-[20px] md:text-[24px] font-normal mb-2 leading-[1.3]">
+                <div className="absolute bottom-0 left-0 p-8 w-full h-20 flex flex-col justify-end">
+                  <h3 className="text-[20px] md:text-[24px] font-normal leading-[1.3]">
                     {item.title}
                   </h3>
-                  <p className="text-white/60 text-[14px] md:text-[15px] font-light leading-relaxed transform translate-y-2 opacity-0 group-hover/card:translate-y-0 group-hover/card:opacity-100 transition-all duration-300">
+                  <p className="text-white/60 text-[14px] md:text-[15px] font-light leading-relaxed opacity-0 group-hover/card:opacity-100 transition-opacity duration-300">
                     {item.description}
                   </p>
                 </div>

@@ -8,20 +8,21 @@ import Assets from "@/lib/assests";
 import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
+
 const assets = {
   hero: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920&q=80",
   hologram: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80",
   gallery: [
-    "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80",
-    "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
-    "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
-    "https://images.unsplash.com/photo-1559223607-a43c990c692c?w=600&q=80",
+    Assets.HyperTouch1.src,
+    Assets.HyperTouch2.src,
+    Assets.HyperTouch3.src,
+    Assets.HyperTouchTechnology.src,
   ],
   applications: [
-    "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=600&q=80",
-    "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
-    "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
-    "https://images.unsplash.com/photo-1559223607-a43c990c692c?w=600&q=80",
+    Assets.Mobile1.src,
+    Assets.Hyper1.src,
+    Assets.Hyper2.src,
+    Assets.Mobile2.src,
   ],
   brands: [
     Assets.PepsiW,
@@ -57,20 +58,29 @@ export default function HyperGramPage() {
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (video) {
       video.play();
-      const timer = setTimeout(() => {
-        video.pause();
-        setIsModalOpen(true);
+      timerRef.current = setTimeout(() => {
+        if (isHeroVisible) {
+          video.pause();
+          setIsModalOpen(true);
+        }
       }, 15000);
-      return () => clearTimeout(timer);
     }
-  }, []);
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, [isHeroVisible]);
 
   useEffect(() => {
     if (isModalOpen && modalVideoRef.current) {
@@ -80,6 +90,34 @@ export default function HyperGramPage() {
       modalVideoRef.current.currentTime = 0;
     }
   }, [isModalOpen]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          setIsHeroVisible(entry.isIntersecting);
+          if (videoRef.current) {
+            if (entry.isIntersecting) {
+              videoRef.current.play();
+            } else {
+              videoRef.current.pause();
+            }
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (heroRef.current) {
+      observer.observe(heroRef.current);
+    }
+
+    return () => {
+      if (heroRef.current) {
+        observer.unobserve(heroRef.current);
+      }
+    };
+  }, []);
 
   const toggleMute = () => {
     if (videoRef.current) {
@@ -93,7 +131,7 @@ export default function HyperGramPage() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative w-full h-[85vh] min-h-[600px] overflow-hidden">
+      <section ref={heroRef} className="relative w-full h-[85vh] min-h-[600px] overflow-hidden">
         <video
           ref={videoRef}
           src="/assets/videos/Hypergram Showreel_2026_Jan.mp4"
@@ -125,9 +163,9 @@ export default function HyperGramPage() {
                   </DialogHeader>
                   <video
                     ref={modalVideoRef}
-                    src="/assets/videos/Hypertouch_2022.mp4"
+                    src="/assets/videos/Hypergram Showreel_2026_Jan.mp4"
                     controls
-                    className="w-full h-auto"
+                    className="w-full h-auto rounded-lg"
                   />
                 </DialogContent>
               </Dialog>
@@ -180,11 +218,14 @@ export default function HyperGramPage() {
             </div>
 
             {/* Hologram Visual */}
-            <div className="bg-[#C4C4C4] rounded-2xl overflow-hidden flex items-center justify-center min-h-[500px]">
-              {/* <div className="w-full h-full bg-gradient-to-br from-[#1A1A1A] via-[#2A1A3A] to-[#1A1A1A] flex items-center justify-center"> */}
-              <div className="w-full h-full bg-[#C4C4C4] flex items-center justify-center">
-                <div className="w-32 h-32 rounded-full bg-[#C4C4C4] blur-3xl" />
-              </div>
+            <div className="rounded-lg overflow-hidden flex items-center justify-center min-h-[500px]">
+              <video
+                src="/assets/videos/Signify_Transperancy.mp4"
+                autoPlay
+                loop
+                muted
+                className="w-full h-full object-cover rounded-lg"
+              />
             </div>
           </div>
         </div>
@@ -261,7 +302,7 @@ export default function HyperGramPage() {
           {/* Gallery Grid */}
           <div className="relative">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {assets.gallery.slice(galleryIndex, galleryIndex + 3).map((img, i) => (
+              {Array.from({ length: 3 }, (_, i) => assets.gallery[(galleryIndex + i) % assets.gallery.length]).map((img, i) => (
                 <div key={i} className="rounded-2xl overflow-hidden aspect-[4/3]">
                   <img
                     src={img}
@@ -272,7 +313,13 @@ export default function HyperGramPage() {
               ))}
             </div>
 
-            {/* Navigation Arrow */}
+            {/* Navigation Arrows */}
+            <button
+              onClick={() => setGalleryIndex((galleryIndex - 1 + assets.gallery.length) % assets.gallery.length)}
+              className="absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg border border-black/5 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white transition-all z-10"
+            >
+              <ChevronLeft size={18} />
+            </button>
             <button
               onClick={() => setGalleryIndex((galleryIndex + 1) % assets.gallery.length)}
               className="absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg border border-black/5 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white transition-all z-10"

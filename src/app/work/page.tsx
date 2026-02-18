@@ -17,17 +17,25 @@ const projects = [
     tags: ["Holographic", "3D Display", "DJ Arena"],
     category: "HyperGram",
   },
+    {
+    title: "UEFA Women's Euros",
+    slug: "uefa-womens-euros",
+    description: "Delivering immersive brand activations across 10+ stadiums, reaching over 500,000 attendees.",
+    image: Assets.UefaHypergram,
+    tags: ["Holographic", "3D Display", "Global Events"],
+    category: "HyperGram",
+  },
   {
-    title: "Heineken Stadium Experience",
-    slug: "heineken-stadium-experience",
-    description: "Creating wow factor with lovable plush characters in 3D",
-    image: Assets.HeinekenStadium,
-    tags: ["Holographic", "3D Display", "UK Retail Locations"],
+    title: "Bahamas Tourism Board",
+    slug: "bahamas-tourism-board",
+    description: "Industry-first HyperGram experience in London",
+    image: Assets.BahamasHypergram,
+    tags: ["Holographic", "3D Display", "London"],
     category: "HyperGram",
   },
   {
     title: "Mastercard Priceless",
-    slug: "mastercard-priceless",
+    // slug: "mastercard-priceless",
     description: "Industry-first HyperGram experience in London",
     image: Assets.MasterCard,
     tags: ["Holographic", "3D Display", "London"],
@@ -35,60 +43,78 @@ const projects = [
   },
   {
     title: "VOXI by Vodafone",
-    slug: "sixt-hypergram-experience",
+    // slug: "sixt-hypergram-experience",
     description: "Innovative 3D hologram experiential in London",
-    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop",
+    image: Assets.VOXIByVodafone,
     tags: ["Holographic", "3D Display", "London"],
-    category: "HyperTouch",
+    category: "HyperGram",
   },
   {
     title: "Nescafe Experience",
-    slug: "squishmallows-3d-hologram",
+    // slug: "squishmallows-3d-hologram",
     description: "Promoting product with stunning 3D holographic displays",
-    image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=400&fit=crop",
+    image: Assets.NescafeExperience,
     tags: ["Holographic", "3D Display", "Product Promotion"],
     category: "HyperGram",
   },
   {
     title: "Terry's Chocolate Orange",
-    slug: "squishmallows-3d-hologram",
+    // slug: "squishmallows-3d-hologram",
     description: "Terry's Product promotion with holographic 3D display",
-    image: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=600&h=400&fit=crop",
+    image: Assets.TerryChocolateOrange,
     tags: ["Holographic", "3D Display", "London"],
-    category: "Activations",
-  },
-  {
-    title: "Peugeot Holographic Display",
-    slug: "sixt-hypergram-experience",
-    description: "Showcasing automotive excellence through holographic technology",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&h=400&fit=crop",
-    tags: ["Holographic", "3D Display", "European Showrooms"],
     category: "HyperGram",
   },
   {
-    title: "UEFA Women's Euros",
-    slug: "uefa-womens-euros",
-    description: "Delivering immersive brand activations across 10+ stadiums, reaching over 500,000 attendees.",
-    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&h=400&fit=crop",
-    tags: ["Holographic", "3D Display", "Global Events"],
-    category: "Campaigns",
+    title: "Peugeot Holographic Display",
+    // slug: "sixt-hypergram-experience",
+    description: "Showcasing automotive excellence through holographic technology",
+    image: Assets.DancingRobot,
+    tags: ["Holographic", "3D Display", "European Showrooms"],
+    category: "HyperGram",
   },
+
   {
-    title: "VOXI by Vodafone",
-    slug: "sixt-hypergram-experience",
-    description: "Innovative 3D hologram experiential activation",
-    image: "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=600&h=400&fit=crop",
-    tags: ["Events", "Experiential", "Zurich"],
-    category: "Activations",
+    title: "Xiaomi",
+    // slug: "xiaomi-hypertouch",
+    description: "We worked with Xiaomi for their European launch of their new ‘Redmi Note 10’ 5G smartphone.",
+    image: Assets.XiaomiHypertouch,
+    tags: ["Technology", "Events",  "Product Launch"],
+    category: "HyperTouch",
   },
   {
     title: "Pepsi Live Experience",
-    slug: "pepsi-live-experience",
+    // slug: "pepsi-live-experience",
     description: "Bringing refreshment to life with 8K holographic displays",
-    image: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600&h=400&fit=crop",
+    image: Assets.PepsiLiveExperience,
     tags: ["Holographic", "3D Display", "Multiple Global Locations"],
-    category: "Campaigns",
+    category: "HyperGram",
   },
+    {
+    title: "Cristiano Ronaldo",
+    // slug: "cristiano-ronaldo-hologram",
+    description: "We created a HyperTouch campaign for Unilever,directly in collaboration with Cristiano Ronaldo.",
+    image: Assets.RonaldoHypertouch,
+    tags: ["Sports", "Holographic", "Events", ],
+    category: "HyperTouch",
+  },
+  {
+   title: "Mattel",
+  //  slug: "mattel-hypertouch",
+   description: "We created a HyperTouch campaign for Mattel, directly in collaboration with their brand.",
+   image: Assets.MattelHypertouch,
+   tags: ["Retail", "AR", "Europe", ],
+   category: "HyperTouch",
+ },
+  {
+   title: "Fulfil Protein Bars",
+  //  slug: "fulfil-protein-bars-hypertouch",
+   description: "Innovative 3D hologram experiential in London",
+   image: Assets.FulfilProteinBars,
+   tags: ["Holographic", "3D Display", "London", ],
+   category: "Activations",
+ },
+  
 ];
 
 export default function WorkPage() {
@@ -138,7 +164,7 @@ export default function WorkPage() {
       </section>
 
       {/* Filter Tabs */}
-      <section className="py-8 px-6 md:px-12 lg:px-24 bg-white border-b border-black/5">
+      <section className="py-8 px-6 md:px-12 lg:px-32 bg-white border-b border-black/5">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3">
           {categories.map((cat) => (
             <button
@@ -161,43 +187,82 @@ export default function WorkPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {filteredProjects.map((project, index) => (
+              project.slug ? (
                 <a
                   key={`${project.title}-${index}`}
                   href={`/work/${project.slug}`}
                   className="group block"
                 >
-                {/* Image */}
-                <div className="relative overflow-hidden rounded-xl mb-4 aspect-[4/3] bg-[#F4F4F5]">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  {/* Image */}
+                  <div className="relative overflow-hidden rounded-xl mb-4 aspect-[4/3] bg-[#F4F4F5]">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-base font-medium text-[#0A0A0A] mb-1 tracking-tight">
+                    {project.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-sm text-[#71717A] font-light leading-relaxed mb-3">
+                    {project.description}
+                  </p>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 text-xs font-normal text-[#737373]/60  bg-[#F4F4F5] rounded-full"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </a>
+              ) : (
+                <div
+                  key={`${project.title}-${index}`}
+                  className="block"
+                >
+                  {/* Image */}
+                  <div className="relative overflow-hidden rounded-xl mb-4 aspect-[4/3] bg-[#F4F4F5]">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-base font-medium text-[#0A0A0A] mb-1 tracking-tight">
+                    {project.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-sm text-[#71717A] font-light leading-relaxed mb-3">
+                    {project.description}
+                  </p>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 text-xs font-normal text-[#737373]/60  bg-[#F4F4F5] rounded-full"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-
-                {/* Title */}
-                <h3 className="text-base font-medium text-[#0A0A0A] mb-1 tracking-tight">
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-sm text-[#71717A] font-light leading-relaxed mb-3">
-                  {project.description}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 text-[11px] font-medium text-[#71717A] bg-[#F4F4F5] rounded-full"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </a>
+              )
             ))}
           </div>
         </div>

@@ -162,10 +162,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      {/* Where We Activate */}
-
-
+      
       {/* Where We Activate */}
     <LocationActivationsAbout />
       <Footer />
