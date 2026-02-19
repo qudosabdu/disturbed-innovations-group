@@ -1,7 +1,10 @@
+"use client";
+
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Assets from '@/lib/assests';
+import { motion } from 'framer-motion';
 
 const BrandServicesSection = () => {
   const serviceCards = [
@@ -46,7 +49,13 @@ const BrandServicesSection = () => {
       <div className="max-w-[1280px] mx-auto relative z-10">
         <div className="flex flex-col lg:flex-row items-start gap-16 lg:gap-24">
           {/* Left Content */}
-          <div className="w-full lg:w-1/2">
+          <motion.div 
+            className="w-full lg:w-1/2"
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
           <p className="text-[13px] font-light text-[#737373] leading-[28px] mt-2 max-w-150 mx-auto">
               The Home of Hypergram and Hypertouch
             </p>
@@ -56,13 +65,26 @@ const BrandServicesSection = () => {
             <p className="text-[16px] font-light text-[#71717A] leading-[1.6] mb-10 max-w-[500px]">
               We design and deliver end-to-end brand experiences by aligning strategy, creativity, and technology into one cohesive system. By combining deep audience insight, clear brand positioning, and cutting-edge digital solutions, we create experiences that are not only visually compelling but strategically effective. Every touchpoint is thoughtfully crafted to engage, resonate, and leave a lasting impression turning interactions into meaningful, memorable moments that drive long-term brand value.
             </p>
-          </div>
+          </motion.div>
 
           {/* Right Cards */}
-          <div className="w-full lg:w-1/2">
+          <motion.div 
+            className="w-full lg:w-1/2"
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
             <div className="grid grid-cols-2 gap-6 relative">
               {/* Hypergram Card */}
-              <div className="relative bg-white border border-black/5 rounded-[10px] p-8 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper1.src})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '266px', height: '244px' }}>
+              <motion.div 
+                className="relative bg-white border border-black/5 rounded-[10px] p-8 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 overflow-hidden" 
+                style={{ backgroundImage: `url(${Assets.Hyper1.src})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '266px', height: '244px' }}
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                viewport={{ once: true }}
+              >
                 <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}></div>
                 <div className="relative z-10 flex flex-col justify-end h-full">
                   <div className="h-6 mb-6 relative">
@@ -78,10 +100,17 @@ const BrandServicesSection = () => {
                     Learn more <ArrowRight className="w-3 h-3" />
                   </a>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Hypertouch Card */}
-              <div className="relative bg-white border border-black/5 rounded-[10px] p-8 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper2.src})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '266px', height: '244px' }}>
+              <motion.div 
+                className="relative bg-white border border-black/5 rounded-[10px] p-8 flex flex-col justify-between hover:shadow-lg transition-shadow duration-300 overflow-hidden" 
+                style={{ backgroundImage: `url(${Assets.Hyper2.src})`, backgroundSize: 'cover', backgroundPosition: 'center', width: '266px', height: '244px' }}
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+                viewport={{ once: true }}
+              >
                 <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}></div>
                 <div className="relative z-10 flex flex-col justify-end h-full">
                   <div className="h-6 mb-6 relative">
@@ -97,10 +126,17 @@ const BrandServicesSection = () => {
                     Learn more <ArrowRight className="w-3 h-3" />
                   </a>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Innovation Card (Dark) */}
-              <div className="col-span-2 bg-[#1A1A1A] rounded-[10px] p-8 flex flex-col justify-between text-white border border-white/5 overflow-hidden" style={{ backgroundImage: `url(${Assets.Hyper3.src})`, backgroundSize: 'cover', backgroundPosition: 'center', position: 'absolute', top: '262.93px', width: '552px', height: '174px' }}>
+              <motion.div 
+                className="col-span-2 bg-[#1A1A1A] rounded-[10px] p-8 flex flex-col justify-between text-white border border-white/5 overflow-hidden" 
+                style={{ backgroundImage: `url(${Assets.Hyper3.src})`, backgroundSize: 'cover', backgroundPosition: 'center', position: 'absolute', top: '262.93px', width: '552px', height: '174px' }}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+                viewport={{ once: true }}
+              >
                 <div className="absolute inset-0 z-0" style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}></div>
                 <div className="relative z-10 flex flex-col justify-end h-full">
                   <p className="text-[10px] font-medium tracking-[0.1em] uppercase text-white mb-3">New Activation</p>
@@ -108,9 +144,9 @@ const BrandServicesSection = () => {
                     Stay Tuned <ArrowRight className="w-3 h-3" />
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

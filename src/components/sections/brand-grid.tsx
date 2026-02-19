@@ -1,6 +1,9 @@
+"use client";
+
 import React from 'react';
 import Image from 'next/image';
 import Assets from '@/lib/assests';
+import { motion } from 'framer-motion';
 
 const brands = [
   { name: 'WWE', logo: Assets.WWE },
@@ -32,7 +35,13 @@ const BrandGrid = () => {
       }}
     >
       <div className="max-w-[1280px] mx-auto relative z-10">
-        <div className="mb-8 md:mb-12 text-center">
+        <motion.div 
+          className="mb-8 md:mb-12 text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
           <h2
             className="text-foreground font-light text-4xl tracking-[-0.01em]"
             style={{
@@ -42,13 +51,17 @@ const BrandGrid = () => {
           >
             We work with <span className="font-bold">200+ brands</span> across the world, including:
           </h2>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-8 gap-y-6 md:gap-y-16 items-center justify-items-center">
           {brands.map((brand, index) => (
-            <div
+            <motion.div
               key={`${brand.name}-${index}`}
               className="group relative flex items-center justify-center w-full h-16 md:h-20 transition-all duration-500 ease-in-out"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: index * 0.05 }}
+              viewport={{ once: true }}
             >
               <div className="relative w-full h-full flex items-center justify-center p-2">
                 <Image
@@ -60,7 +73,7 @@ const BrandGrid = () => {
                   loading="lazy"
                 />
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 

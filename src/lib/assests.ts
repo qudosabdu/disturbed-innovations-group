@@ -109,6 +109,9 @@ import fulfil_protein_bars from "@/assets/images/projects/fulfil_protein_bars.jp
 import mobile_1 from "@/assets/images/mobile_1.png";
 import mobile_2 from "@/assets/images/mobile_2.png";
 
+import united_airlines from "@/assets/images/projects/united_airlines.png";
+import loreal from "@/assets/images/projects/loreal.jpg";
+
 
 const Assets = {
   uefaImage: uefaImage,
@@ -218,6 +221,9 @@ const Assets = {
 
   Mobile1: mobile_1,
   Mobile2: mobile_2,
+
+  UnitedAirlines: united_airlines,
+  Loreal: loreal,
 
 };
 

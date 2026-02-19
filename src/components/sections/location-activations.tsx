@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Assets from '@/lib/assests';
+import { motion } from 'framer-motion';
 
 interface LocationCardProps {
   title: string;
@@ -72,7 +73,13 @@ const LocationActivations = () => {
         }}
       />
       <div className="container px-6 md:px-12 relative z-10">
-        <div className="text-center mb-12">
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
           <p className="label-caps mb-2 text-white/60 tracking-[0.2em] text-[13px] uppercase font-medium">
             Global Reach
           </p>
@@ -82,7 +89,7 @@ const LocationActivations = () => {
           <p className="text-white/60 text-lg font-light max-w-2xl mx-auto ">
             Explore where our brand experiences connect with audiences.
           </p>
-        </div>
+        </motion.div>
 
         <div className="relative group p-[40px] bg-[#141414] rounded-lg">
           {/* Navigation Arrows */}

@@ -1,8 +1,11 @@
+"use client";
+
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Assets from '@/lib/assests';
 import BrandServicesSection from './brand-services-section';
+import { motion } from 'framer-motion';
 
 const Philosophy = () => {
   const approachCards = [
@@ -65,7 +68,13 @@ const Philosophy = () => {
           }}
         />
         <div className="max-w-[1280px] mx-auto relative z-10">
-          <div className="text-center mb-10">
+          <motion.div 
+            className="text-center mb-10"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
             <p className="text-[13px] font-medium tracking-[1.3px] leading-[22.1px] text-muted-foreground mb-2">
               Our Philosophy
             </p>
@@ -75,13 +84,23 @@ const Philosophy = () => {
             <p className="text-[18px] font-light text-white/60 leading-[28px] mt-2 max-w-150 mx-auto">
               The Home of Hypergram and Hypertouch
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
             {approachCards.map((card, index) => (
-              <div 
+              <motion.div 
                 key={index} 
                 className="bg-white/5 backdrop-blur-[12px] border border-white/10 p-10 rounded-[16px] flex flex-col items-start transition-all duration-300 hover:bg-white/10"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
               >
                 <div className="w-[40px] h-[40px] rounded-full bg-white/5 flex items-center justify-center mb-8 border border-white/10">
                   {card.icon}
@@ -92,9 +111,9 @@ const Philosophy = () => {
                 <p className="text-sm font-light text-white/60 leading-[1.6]">
                   {card.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 

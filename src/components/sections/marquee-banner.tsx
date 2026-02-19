@@ -1,4 +1,7 @@
+"use client";
+
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const MarqueeBanner = () => {
   const marqueeItems = [
@@ -9,7 +12,13 @@ const MarqueeBanner = () => {
   ];
 
   return (
-    <section className="bg-[#0A0A0A] py-4 overflow-hidden border-y border-white/10">
+    <motion.section 
+      className="bg-[#0A0A0A] py-4 overflow-hidden border-y border-white/10"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
       <div className="flex justify-center whitespace-nowrap items-center gap-8">
         {marqueeItems.map((item, index) => (
           <React.Fragment key={index}>
@@ -27,7 +36,7 @@ const MarqueeBanner = () => {
           </React.Fragment>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 };
 

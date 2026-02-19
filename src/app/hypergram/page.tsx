@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Play, Check, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { motion } from "framer-motion";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import Assets from "@/lib/assests";
@@ -142,7 +143,13 @@ export default function HyperGramPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
         <div className="absolute bottom-0 left-0 right-0 p-2 md:p-4 lg:p-6">
           <div className="max-w-7xl mx-auto">
-            <div className="glass-card bg-black/40 backdrop-blur-lg rounded-2xl p-8 md:p-10 max-w-xl border border-white/10">
+            <motion.div 
+              className="glass-card bg-black/40 backdrop-blur-lg rounded-2xl p-8 md:p-10 max-w-xl border border-white/10"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <Image src={Assets.HyperGram} alt="HyperGram Logo" width={188} height={32} /> 
               <h1 className="text-xl md:text-2xl font-light text-white leading-[1.15] tracking-tight my-3">
                 The future of holographic technology
@@ -169,7 +176,7 @@ export default function HyperGramPage() {
                   />
                 </DialogContent>
               </Dialog>
-            </div>
+            </motion.div>
           </div>
         </div>
         {/* speaker mute icon */}
@@ -181,8 +188,19 @@ export default function HyperGramPage() {
       {/* Technology Section */}
       <section className="p-24 md:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-13 items-start">
-            <div>
+          <motion.div 
+            className="grid lg:grid-cols-2 gap-13 items-start"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
                 TECHNOLOGY
               </span>
@@ -215,10 +233,16 @@ export default function HyperGramPage() {
               >
                 Contact Us
               </a>
-            </div>
+            </motion.div>
 
             {/* Hologram Visual */}
-            <div className="rounded-lg overflow-hidden flex items-center justify-center min-h-[500px]">
+            <motion.div 
+              className="rounded-lg overflow-hidden flex items-center justify-center min-h-[500px]"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <video
                 src="/assets/videos/Signify_Transperancy.mp4"
                 autoPlay
@@ -226,8 +250,8 @@ export default function HyperGramPage() {
                 muted
                 className="w-full h-full object-cover rounded-lg"
               />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -236,7 +260,13 @@ export default function HyperGramPage() {
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Header */}
-          <div className="text-center mb-16">
+          <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
             <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-4 block">
               APPLICATIONS
             </span>
@@ -247,11 +277,22 @@ export default function HyperGramPage() {
               With no boundaries and unlimited potential for 3D projects, we will transport you
               into new worlds of creative exploration.
             </p>
-          </div>
+          </motion.div>
 
           {/* Applications List + Image */}
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div>
+          <motion.div 
+            className="grid lg:grid-cols-2 gap-12 items-start"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-5 block">
                 ALL APPLICATIONS
               </span>
@@ -270,16 +311,22 @@ export default function HyperGramPage() {
                   </button>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
-            <div className="rounded-2xl overflow-hidden">
+            <motion.div 
+              className="rounded-2xl overflow-hidden"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <img
                 src={assets.applications[activeApp]}
                 alt={applications[activeApp]}
                 className="w-full aspect-[4/3] object-cover transition-all duration-500"
               />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -287,7 +334,13 @@ export default function HyperGramPage() {
       <section className="relative py-24 md:py-32 px-6 md:px-12 lg:px-24">
         <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #F3E8FF 100%)", zIndex: 0 }}></div>
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-12">
+          <motion.div 
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
             <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block">
               GALLERY
             </span>
@@ -297,19 +350,43 @@ export default function HyperGramPage() {
             <p className="text-[#737373] text-lg font-normal max-w-2xl mx-auto leading-relaxed">
               Explore our portfolio of breathtaking holographic installations and experiences.
             </p>
-          </div>
+          </motion.div>
 
           {/* Gallery Grid */}
-          <div className="relative">
+          <motion.div 
+            className="relative"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: {
+                  duration: 0.6,
+                  delay: 0.2,
+                  staggerChildren: 0.1
+                }
+              }
+            }}
+          >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {Array.from({ length: 3 }, (_, i) => assets.gallery[(galleryIndex + i) % assets.gallery.length]).map((img, i) => (
-                <div key={i} className="rounded-2xl overflow-hidden aspect-[4/3]">
+                <motion.div 
+                  key={i} 
+                  className="rounded-2xl overflow-hidden aspect-[4/3]"
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                  }}
+                >
                   <img
                     src={img}
                     alt={`Gallery ${i + 1}`}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                   />
-                </div>
+                </motion.div>
               ))}
             </div>
 
@@ -326,7 +403,7 @@ export default function HyperGramPage() {
             >
               <ChevronRight size={18} />
             </button>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -335,8 +412,19 @@ export default function HyperGramPage() {
         <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid lg:grid-cols-2 gap-16 items-start mb-16">
-            <div>
+          <motion.div 
+            className="grid lg:grid-cols-2 gap-16 items-start mb-16"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <h2 className="text-3xl md:text-5xl text-white font-light leading-[1.15] tracking-tight mb-8">
                 From in-house<br />
                 to full house
@@ -348,9 +436,15 @@ export default function HyperGramPage() {
                 Work with us
                 <ArrowRight size={14} />
               </a>
-            </div>
+            </motion.div>
 
-            <div className="space-y-6">
+            <motion.div 
+              className="space-y-6"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <p className="text-[#71717A] text-[15px] leading-relaxed font-light">
                 If the ideal creative team for building your brand does not work
                 at Disturbed, they likely work with Disturbed. Our extended, full-house
@@ -362,22 +456,46 @@ export default function HyperGramPage() {
                 still get the full package through Disturbed and don&apos;t need to
                 shop around.
               </p>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           {/* Brand Logos */}
-          <div className="flex items-center justify-center gap-12 flex-wrap opacity-60">
+          <motion.div 
+            className="flex items-center justify-center gap-12 flex-wrap opacity-60"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: {
+                  duration: 0.6,
+                  delay: 0.6,
+                  staggerChildren: 0.05
+                }
+              }
+            }}
+          >
             {assets.brands.map((logo, i) => (
-              <Image
+              <motion.div
                 key={i}
-                src={logo}
-                alt="Brand logo"
-                width={32}
-                height={32}
-                className="h-6 md:h-8 w-auto object-contain grayscale"
-              />
+                variants={{
+                  hidden: { opacity: 0, scale: 0.8 },
+                  visible: { opacity: 1, scale: 1, transition: { duration: 0.4 } }
+                }}
+              >
+                <Image
+                  src={logo}
+                  alt="Brand logo"
+                  width={32}
+                  height={32}
+                  className="h-6 md:h-8 w-auto object-contain grayscale"
+                />
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 

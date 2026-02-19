@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { ArrowRight, ArrowLeft } from "lucide-react";
@@ -62,6 +63,89 @@ const processSteps = [
   },
 ];
 
+const heroVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { when: "beforeChildren", staggerChildren: 0.08 },
+  },
+};
+
+const heroChild = {
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+};
+
+const showcaseVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { when: "beforeChildren", staggerChildren: 0.12 } },
+};
+
+const showcaseItem = {
+  hidden: { opacity: 0, y: 80 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: "easeOut" } },
+};
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { when: "beforeChildren", staggerChildren: 0.08, duration: 0.7 },
+  },
+};
+
+const sectionChild = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+};
+
+const sectionGridVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { when: "beforeChildren", staggerChildren: 0.08 } },
+};
+
+const sectionGridChildLeft = {
+  hidden: { opacity: 0, x: -40, y: 10 },
+  visible: { opacity: 1, x: 0, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const sectionGridChildRight = {
+  hidden: { opacity: 0, x: 40, y: 10 },
+  visible: { opacity: 1, x: 0, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const capabilitiesVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { when: "beforeChildren", staggerChildren: 0.08, duration: 0.7 } },
+};
+
+const capabilityItem = {
+  hidden: { opacity: 0, y: 12, scale: 0.98 },
+  visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.45, ease: "easeOut" } },
+};
+
+const processSection = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { when: "beforeChildren", staggerChildren: 0.12, duration: 0.7 } },
+};
+
+const processHeading = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+};
+
+const processGrid = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { when: "beforeChildren", staggerChildren: 0.12 } },
+};
+
+const processItem = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
 export default function StudioPage() {
   const [activeService, setActiveService] = useState(0);
 
@@ -76,37 +160,57 @@ export default function StudioPage() {
         <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-96 h-96 bg-[#FAE8FF66] rounded-full blur-3xl opacity-85"></div>
         <div className="absolute top-1/2 right-0 transform -translate-y-1/2 w-1/2 h-1/2 bg-[#FBCFE880] rounded-full blur-3xl opacity-75"></div>
         
-        <div className="max-w-3xl mx-auto relative z-10">
-          <span className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em]">FULL PRODUCTION SERVICES</span>
-          <h1 className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight">
+        <motion.div
+          className="max-w-3xl mx-auto relative z-10"
+          variants={heroVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.span variants={heroChild} className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em]">FULL PRODUCTION SERVICES</motion.span>
+          <motion.h1 variants={heroChild} className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight">
             Where creativity meets technology
-          </h1>
-          <p className="text-[#737373] text-sm md:text-[17px] font-normal max-w-xl mx-auto mb-4 leading-relaxed">
+          </motion.h1>
+          <motion.p variants={heroChild} className="text-[#737373] text-sm md:text-[17px] font-normal max-w-xl mx-auto mb-4 leading-relaxed">
             From concept to execution, we create stunning 3D content and immersive visual experiences that captivate audiences worldwide.
-          </p>
-          <div className="flex items-center justify-center gap-4">
-            <a
+          </motion.p>
+          <motion.div variants={heroChild} className="flex items-center justify-center gap-4">
+            <motion.a
+              variants={heroChild}
               href="/contact"
               className=" text-[#141414] px-8 py-3.5 border border-[#14141433] rounded-full text-[15px] font-normal hover:bg-[#0A0A0A] hover:text-white transition-colors"
             >
               Start a Project
-            </a>
-            <a
+            </motion.a>
+            <motion.a
+              variants={heroChild}
               href="/work"
               className="border border-[#14141433] text-[#141414] px-8 py-3.5 rounded-full text-[15px] font-normal hover:bg-[#0A0A0A] hover:text-white transition-colors"
             >
               View Portfolio
-            </a>
-          </div>
-        </div>
+            </motion.a>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Showcase Grid */}
       <section className="py-20 px-6 md:px-12 lg:px-32">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-6">
+          <motion.div
+            className="grid md:grid-cols-3 gap-6"
+            variants={showcaseVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+          >
             {showcaseItems.map((item) => (
-              <div key={item.title} className="group relative overflow-hidden" style={{ width: '100%', height: '400px', borderRadius: '16px' }}>
+              <motion.div
+                key={item.title}
+                variants={showcaseItem}
+                whileHover={{ scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 120, damping: 16 }}
+                className="group relative overflow-hidden"
+                style={{ width: '100%', height: '400px', borderRadius: '16px' }}
+              >
                 <img
                   src={item.image}
                   alt={item.title}
@@ -117,26 +221,38 @@ export default function StudioPage() {
                   <span className="text-sm text-[#737373] font-normal block mb-1">{item.subtitle}</span>
                   <p className="text-white text-xl font-medium">{item.title}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Full-Service Creative Production */}
       <section className="py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="label-caps text-[#737373] font-medium text-[13px] mb-4 block tracking-[0.2em]">WHAT WE DO</span>
-            <h2 className="text-[#141414] mb-4 font-light text-6xl">Full-Service Creative Production</h2>
-            <p className="text-[#737373] text-[17px] font-normal max-w-2xl mx-auto">
+          <motion.div
+            className="text-center mb-16"
+            variants={sectionVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <motion.span variants={sectionChild} className="label-caps text-[#737373] font-medium text-[13px] mb-4 block tracking-[0.2em]">WHAT WE DO</motion.span>
+            <motion.h2 variants={sectionChild} className="text-[#141414] mb-4 font-light text-6xl">Full-Service Creative Production</motion.h2>
+            <motion.p variants={sectionChild} className="text-[#737373] text-[17px] font-normal max-w-2xl mx-auto">
               Our in-house creative team brings your vision to life with cutting-edge technology and artistic excellence.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-start">
+          <motion.div
+            className="grid md:grid-cols-2 gap-12 items-start"
+            variants={sectionGridVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
             {/* Services List */}
-            <div>
+            <motion.div variants={sectionGridChildLeft}>
               <span className="label-caps text-[#737373] font-medium text-[13px] mb-8 block tracking-[0.2em]">ALL SERVICES</span>
               <div className="flex flex-col">
                 {services.map((service, i) => (
@@ -153,17 +269,17 @@ export default function StudioPage() {
                   </button>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
             {/* Image */}
-            <div className="rounded-2xl overflow-hidden">
+            <motion.div variants={sectionGridChildRight} className="rounded-2xl overflow-hidden">
               <img
                 src={Assets.StudioService.src}
                 alt="Creative production"
                 className="w-full h-[400px] object-cover"
               />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
@@ -172,20 +288,27 @@ export default function StudioPage() {
         {/* Gradient overlay from left bottom */}
         <div className="absolute bottom-0 left-0 w-1/2 h-1/2 blur-xl opacity-60" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)", borderRadius: "0 100% 0 0" }}></div>
         
-        <div className="max-w-7xl mx-auto relative z-10 text-center">
-          <span className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em]">CAPABILITIES</span>
-          <h2 className="text-[#141414] mb-16 text-6xl font-light">Everything you need, in-house</h2>
+        <motion.div
+          className="max-w-7xl mx-auto relative z-10 text-center"
+          variants={capabilitiesVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <motion.span variants={capabilityItem} className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em]">CAPABILITIES</motion.span>
+          <motion.h2 variants={capabilityItem} className="text-[#141414] mb-16 text-6xl font-light">Everything you need, in-house</motion.h2>
           <div className="flex flex-wrap justify-center gap-4">
             {capabilities.map((cap) => (
-              <span
+              <motion.span
                 key={cap}
+                variants={capabilityItem}
                 className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414] px-6 py-3 rounded-2xl text-sm font-medium flex items-center justify-center min-w-[220px]"
               >
                 {cap}
-              </span>
+              </motion.span>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Process */}
@@ -195,14 +318,14 @@ export default function StudioPage() {
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full"></div>
         
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="text-center mb-16">
-            <span className="label-caps text-white font-medium text-[13px] mb-4 block tracking-[0.2em]">OUR PROCESS</span>
-            <h2 className="text-white font-light text-6xl mb-16">From concept to creation</h2>
-          </div>
+          <motion.div className="text-center mb-16" variants={processSection} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+            <motion.span variants={processHeading} className="label-caps text-white font-medium text-[13px] mb-4 block tracking-[0.2em]">OUR PROCESS</motion.span>
+            <motion.h2 variants={processHeading} className="text-white font-light text-6xl mb-16">From concept to creation</motion.h2>
+          </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <motion.div className="grid grid-cols-2 md:grid-cols-4 gap-8" variants={processGrid} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}>
             {processSteps.map((step, i) => (
-              <div key={step.number} className="relative">
+              <motion.div key={step.number} variants={processItem} className="relative">
                 {i > 0 && (
                   <div className="hidden md:block absolute -left-16 top-6 w-8 h-px bg-[#E6E6E6]" />
                 )}
@@ -213,9 +336,9 @@ export default function StudioPage() {
                 <p className="text-white/50 text-sm font-normal leading-relaxed">
                   {step.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 

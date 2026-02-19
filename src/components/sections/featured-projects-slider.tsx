@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import Assets from "@/lib/assests";
+import { motion } from "framer-motion";
 
 interface Project {
   id: number;
@@ -61,7 +62,13 @@ export default function FeaturedProjectsSlider() {
   return (
     <section className="py-12 md:py-14 md:px-32 bg-background">
       <div className="container px-6 md:px-12">
-        <div className="text-center mb-[60px]">
+        <motion.div 
+          className="text-center mb-[60px]"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
           <span className="label-caps mb-3 block opacity-60">Featured Work</span>
           <h2 className="text-[36px] md:text-[44px] font-normal tracking-[-0.01em] text-foreground mb-4">
             Projects & Activations
@@ -69,7 +76,7 @@ export default function FeaturedProjectsSlider() {
           <p className="text-muted-foreground text-base max-w-2xl mx-auto font-light">
             Explore our portfolio of brand experiences that create lasting impressions.
           </p>
-        </div>
+        </motion.div>
 
         <div className="relative group">
           {/* Slider Navigation Buttons */}
@@ -95,12 +102,19 @@ export default function FeaturedProjectsSlider() {
             className="flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <div
                 key={project.id}
                 className="flex-shrink-0 snap-start w-[85%] md:w-[23%]"
               >
-                <a href={`/projects/${project.id}`} className="block group/card">
+                <motion.a 
+                  href={`/projects/${project.id}`} 
+                  className="block group/card"
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.15 }}
+                  viewport={{ once: true }}
+                >
                   <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-5">
                     <Image
                       src={project.image}
@@ -119,7 +133,7 @@ export default function FeaturedProjectsSlider() {
                   <h3 className="text-lg md:text-[20px] font-semibold text-foreground group-hover/card:text-muted-foreground transition-colors duration-300">
                     {project.title}
                   </h3>
-                </a>
+                </motion.a>
               </div>
             ))}
           </div>

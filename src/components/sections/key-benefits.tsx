@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const benefits = [
   {
@@ -82,18 +83,30 @@ export default function KeyBenefits() {
     <section className="pt-6 pb-6 md:pt-10 md:pb-10 px-4 md:px-8 lg:px-12 bg-background font-display overflow-hidden">
       <div className="max-w-7xl mx-auto rounded-[32px] bg-[#F4F4F5] relative overflow-hidden px-6 md:px-8 lg:px-10 pt-12 md:pt-16 lg:pt-20 pb-0 shadow-sm">
         <div className="relative z-10">
-          <div className="text-center mb-4 md:mb-6">
+          <motion.div 
+            className="text-center mb-4 md:mb-6"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
             <p className="text-[12px] uppercase tracking-[0.2em] font-medium mb-4 text-[#71717A]">
               Key Benefits
             </p>
             <h2 className="text-[36px] md:text-[44px] leading-[1.2] font-normal text-[#0A0A0A]">
               Why Brands Choose Us
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             {/* Left Column: Overlapping iPhones */}
-            <div className="relative flex justify-center lg:justify-start items-end h-[360px] md:h-[450px] lg:h-[500px]">
+            <motion.div 
+              className="relative flex justify-center lg:justify-start items-end h-[360px] md:h-[450px] lg:h-[500px]"
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
               <div className="relative flex items-end translate-y-24 md:translate-y-28 lg:translate-y-32">
                 {/* Back Phone */}
                 <div className="relative z-10 -translate-y-8 md:-translate-y-10 lg:-translate-y-12 transition-transform duration-700 hover:-translate-y-14">
@@ -111,10 +124,16 @@ export default function KeyBenefits() {
                   />
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right Column: Carousel Text */}
-            <div className="pb-16 md:pb-20 lg:pb-32 flex items-center lg:h-full">
+            <motion.div 
+              className="pb-16 md:pb-20 lg:pb-32 flex items-center lg:h-full"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              viewport={{ once: true }}
+            >
               <div className="relative flex flex-col justify-center w-full max-w-lg mx-auto lg:mx-0">
                 <div 
                   ref={containerRef}
@@ -172,7 +191,7 @@ export default function KeyBenefits() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Play, Check, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
+import { motion } from "framer-motion";
 import TopProjects from "@/components/sections/top-projects";
 import Assets from "@/lib/assests";
 import Image from "next/image";
@@ -59,18 +60,61 @@ export default function HypertouchPage() {
     const [isMuted, setIsMuted] = useState(true);
     const videoRef = useRef<HTMLVideoElement>(null);
     const modalVideoRef = useRef<HTMLVideoElement>(null);
+    const heroRef = useRef<HTMLElement | null>(null);
+    const timerRef = useRef<NodeJS.Timeout | null>(null);
+    const isHeroVisibleRef = useRef<boolean>(false);
+    const [isHeroVisible, setIsHeroVisible] = useState(false);
 
+    // Observe hero visibility and control autoplay / modal timer
     useEffect(() => {
-        const video = videoRef.current;
-        if (video) {
-            video.play();
-            const timer = setTimeout(() => {
-                video.pause();
-                setIsModalOpen(true);
-            }, 15000);
-            return () => clearTimeout(timer);
-        }
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    const visible = entry.isIntersecting;
+                    setIsHeroVisible(visible);
+                    isHeroVisibleRef.current = visible;
+
+                    const v = videoRef.current;
+                    if (v) {
+                        if (visible) v.play();
+                        else v.pause();
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        if (heroRef.current) observer.observe(heroRef.current);
+
+        return () => {
+            if (heroRef.current) observer.unobserve(heroRef.current);
+        };
     }, []);
+
+    // Start/clear modal timer only when hero is visible
+    useEffect(() => {
+        // clear any existing timer
+        if (timerRef.current) {
+            clearTimeout(timerRef.current);
+            timerRef.current = null;
+        }
+
+        if (isHeroVisible && !isModalOpen && videoRef.current) {
+            timerRef.current = setTimeout(() => {
+                if (isHeroVisibleRef.current && videoRef.current) {
+                    videoRef.current.pause();
+                    setIsModalOpen(true);
+                }
+            }, 15000);
+        }
+
+        return () => {
+            if (timerRef.current) {
+                clearTimeout(timerRef.current);
+                timerRef.current = null;
+            }
+        };
+    }, [isHeroVisible, isModalOpen]);
 
     const toggleMute = () => {
         if (videoRef.current) {
@@ -97,12 +141,22 @@ export default function HypertouchPage() {
                     <div className="max-w-7xl mx-auto">
                         <div className="glass-card bg-black/40 backdrop-blur-lg rounded-2xl p-8 md:p-10 max-w-xl border border-white/10">
                             <Image src={Assets.HyperTouch} alt="Hypertouch Logo" width={188} height={32} />
-                            <h1 className="text-xl md:text-2xl font-light text-white leading-[1.15] tracking-tight my-3">
+                            <motion.h1 className="text-xl md:text-2xl font-light text-white leading-[1.15] tracking-tight my-3"
+                                initial={{ opacity: 0, y: 8 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: 0.08 }}
+                                viewport={{ once: true, amount: 0.3 }}
+                            >
                                 App-free augmented reality experiences
-                            </h1>
-                            <p className="text-white/70 text-sm font-normal  leading-relaxed mb-3 max-w-md font-light">
+                            </motion.h1>
+                            <motion.p className="text-white/70 text-sm font-normal  leading-relaxed mb-3 max-w-md font-light"
+                                initial={{ opacity: 0, y: 8 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: 0.16 }}
+                                viewport={{ once: true, amount: 0.3 }}
+                            >
                                 Seamless AR directly into consumers hands—noapp downloads required.
-                            </p>
+                            </motion.p>
                             <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
                                 <DialogTrigger asChild>
                                     <button className="inline-flex items-center gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-5 py-2.5 rounded-full text-sm font-medium transition-colors hover:bg-white/10">
@@ -163,30 +217,61 @@ export default function HypertouchPage() {
             {/* Technology Section */}
             <section className="p-24 md:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
                 <div className="max-w-7xl mx-auto">
-                    <div className="grid lg:grid-cols-2 gap-13 items-start">
-                        <div>
-                            <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
+                    <motion.div
+                        className="grid lg:grid-cols-2 gap-13 items-start"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                    >
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.2 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
+                            <motion.span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block"
+                                initial={{ opacity: 0, y: 6 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.45, delay: 0.05 }}
+                                viewport={{ once: true, amount: 0.3 }}
+                            >
                                 TECHNOLOGY
-                            </span>
-                            <h2 className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
+                            </motion.span>
+                            <motion.h2 className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4"
+                                initial={{ opacity: 0, y: 8 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: 0.12 }}
+                                viewport={{ once: true, amount: 0.3 }}
+                            >
                                 Barrier-Free AR<br />
                                 Experiences<br />
 
-                            </h2>
-                            <p className="text-[#737373] text-lg leading-relaxed font-normal mb-4 max-w-md">
+                            </motion.h2>
+                            <motion.p className="text-[#737373] text-lg leading-relaxed font-normal mb-4 max-w-md"
+                                initial={{ opacity: 0, y: 8 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.5, delay: 0.18 }}
+                                viewport={{ once: true, amount: 0.3 }}
+                            >
                                 HyperTouch removes all barriers to AR engagement. No app
                                 downloads, no friction — just seamless augmented reality
                                 experiences that work instantly on any smartphone. Point, scan,
                                 and experience.
-                            </p>
+                            </motion.p>
 
                             {/* Feature Grid */}
                             <div className="grid grid-cols-2 gap-x-8 gap-y-3 mb-10">
                                 {features.map((f, i) => (
-                                    <div key={i} className="flex items-center gap-3 rounded-full ">
+                                    <motion.div key={i} className="flex items-center gap-3 rounded-full "
+                                        initial={{ opacity: 0, x: -6 }}
+                                        whileInView={{ opacity: 1, x: 0 }}
+                                        transition={{ duration: 0.42, delay: 0.18 + i * 0.04 }}
+                                        viewport={{ once: true, amount: 0.2 }}
+                                    >
                                         <Check size={14} className="flex-shrink-0 rounded-full p-1 bg-[#141414]/10 text-[#141414]" strokeWidth={2} />
                                         <span className="text-sm text-[#737373] font-normal">{f.text}</span>
-                                    </div>
+                                    </motion.div>
                                 ))}
                             </div>
 
@@ -196,10 +281,16 @@ export default function HypertouchPage() {
                             >
                                 Request a Demo
                             </a>
-                        </div>
+                        </motion.div>
 
                         {/* Hologram Visual */}
-                        <div className="bg-[#C4C4C4] rounded-2xl overflow-hidden flex items-center justify-center h-[500px]">
+                        <motion.div
+                            className="bg-[#C4C4C4] rounded-2xl overflow-hidden flex items-center justify-center h-[500px]"
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.3 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             <Image
                                 src={Assets.HyperTouchTechnology}
                                 alt="Hypertouch holographic technology"
@@ -207,8 +298,8 @@ export default function HypertouchPage() {
                                 width={600}
                                 height={500}
                             />
-                        </div>
-                    </div>
+                        </motion.div>
+                    </motion.div>
                 </div>
             </section>
 
@@ -217,49 +308,91 @@ export default function HypertouchPage() {
                 <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
                 <div className="max-w-7xl mx-auto relative z-10">
                     {/* Header */}
-                    <div className="text-center mb-16">
-                        <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-4 block">
+                    <motion.div
+                        className="text-center mb-16"
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                    >
+                        <motion.span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-4 block"
+                            initial={{ opacity: 0, y: 6 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.45, delay: 0.04 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             APPLICATIONS
-                        </span>
-                        <h2 className="text-3xl text-white md:text-5xl font-medium leading-[1.15] tracking-tight mb-4">
+                        </motion.span>
+                        <motion.h2 className="text-3xl text-white md:text-5xl font-medium leading-[1.15] tracking-tight mb-4"
+                            initial={{ opacity: 0, y: 8 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.1 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             Unlimited possibilities
-                        </h2>
-                        <p className="text-[#737373] text-[17px] font-normal max-w-lg mx-auto leading-relaxed">
+                        </motion.h2>
+                        <motion.p className="text-[#737373] text-[17px] font-normal max-w-lg mx-auto leading-relaxed"
+                            initial={{ opacity: 0, y: 8 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.16 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             With no boundaries and unlimited potential for 3D projects, we will transport you
                             into new worlds of creative exploration.
-                        </p>
-                    </div>
+                        </motion.p>
+                    </motion.div>
 
                     {/* Applications List + Image */}
-                    <div className="grid lg:grid-cols-2 gap-12 items-start">
-                        <div>
+                    <motion.div
+                        className="grid lg:grid-cols-2 gap-12 items-start"
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                    >
+                        <motion.div
+                            initial={{ opacity: 0, x: -40 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.6, delay: 0.15 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-5 block">
                                 ALL APPLICATIONS
                             </span>
                             <div className="flex flex-col">
                                 {applications.map((app, i) => (
-                                    <button
+                                    <motion.button
                                         key={i}
                                         onClick={() => setActiveApp(i)}
                                         className={`text-left py-5 border-b border-[#E6E6E6] transition-all duration-300 ${activeApp === i
                                                 ? "text-[#FFFFFF] font-medium"
                                                 : "text-[#71717A] hover:text-[#FFFFFF]"
                                             }`}
+                                        initial={{ opacity: 0, x: -8 }}
+                                        whileInView={{ opacity: 1, x: 0 }}
+                                        transition={{ duration: 0.45, delay: 0.12 + i * 0.05 }}
+                                        viewport={{ once: true, amount: 0.2 }}
                                     >
                                         <span className="text-lg">{app}</span>
-                                    </button>
+                                    </motion.button>
                                 ))}
                             </div>
-                        </div>
+                        </motion.div>
 
-                        <div className="rounded-2xl overflow-hidden">
+                        <motion.div
+                            className="rounded-2xl overflow-hidden"
+                            initial={{ opacity: 0, x: 40 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.6, delay: 0.25 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             <img
                                 src={assets.applications[activeApp]}
                                 alt={applications[activeApp]}
                                 className="w-full aspect-[4/3] object-cover transition-all duration-500"
                             />
-                        </div>
-                    </div>
+                        </motion.div>
+                    </motion.div>
                 </div>
             </section>
 
@@ -267,29 +400,66 @@ export default function HypertouchPage() {
             <section className="relative py-24 md:py-32 px-6 md:px-12 lg:px-24">
                 <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #F3E8FF 100%)", zIndex: 0 }}></div>
                 <div className="max-w-7xl mx-auto relative z-10">
-                    <div className="text-center mb-12">
-                        <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block">
+                    <motion.div className="text-center mb-12"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.55 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                    >
+                        <motion.span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block"
+                            initial={{ opacity: 0, y: 6 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.45, delay: 0.03 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             GALLERY
-                        </span>
-                        <h2 className="text-3xl md:text-5xl font-light text-[#141414] leading-[1.15] tracking-tight mb-2">
+                        </motion.span>
+                        <motion.h2 className="text-3xl md:text-5xl font-light text-[#141414] leading-[1.15] tracking-tight mb-2"
+                            initial={{ opacity: 0, y: 8 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.09 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             Our Work in Action
-                        </h2>
-                        <p className="text-[#737373] text-lg font-normal max-w-2xl mx-auto leading-relaxed">
+                        </motion.h2>
+                        <motion.p className="text-[#737373] text-lg font-normal max-w-2xl mx-auto leading-relaxed"
+                            initial={{ opacity: 0, y: 8 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.14 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
                             Explore our portfolio of breathtaking holographic installations and experiences.
-                        </p>
-                    </div>
+                        </motion.p>
+                    </motion.div>
 
                     {/* Gallery Grid */}
-                    <div className="relative">
+                    <motion.div
+                        className="relative"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.25 }}
+                        variants={{
+                            hidden: { opacity: 0, y: 20 },
+                            visible: {
+                                opacity: 1,
+                                y: 0,
+                                transition: { duration: 0.6, staggerChildren: 0.12 }
+                            }
+                        }}
+                    >
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {assets.gallery.slice(galleryIndex, galleryIndex + 3).map((img, i) => (
-                                <div key={i} className="rounded-2xl overflow-hidden aspect-[4/3]">
+                                <motion.div
+                                    key={i}
+                                    className="rounded-2xl overflow-hidden aspect-[4/3]"
+                                    variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }}
+                                >
                                     <img
                                         src={img.src}
                                         alt={`Gallery ${i + 1}`}
                                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                                     />
-                                </div>
+                                </motion.div>
                             ))}
                         </div>
 
@@ -306,7 +476,7 @@ export default function HypertouchPage() {
                         >
                             <ChevronRight size={18} />
                         </button>
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
@@ -315,35 +485,70 @@ export default function HypertouchPage() {
                 <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
                 <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
                 <div className="max-w-7xl mx-auto relative z-10">
-                    <div className="grid lg:grid-cols-2 gap-16 items-start mb-16">
-                        <div>
-                            <h2 className="text-3xl md:text-5xl text-white font-light leading-[1.15] tracking-tight mb-8">
+                    <motion.div
+                        className="grid lg:grid-cols-2 gap-16 items-start mb-16"
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                    >
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.5, delay: 0.08 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
+                            <motion.h2 className="text-3xl md:text-5xl text-white font-light leading-[1.15] tracking-tight mb-8"
+                                initial={{ opacity: 0, y: 8 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.45, delay: 0.12 }}
+                                viewport={{ once: true, amount: 0.3 }}
+                            >
                                 From in-house<br />
                                 to full house
-                            </h2>
-                            <a
+                            </motion.h2>
+                            <motion.a
                                 href="/contact"
                                 className="inline-flex items-center gap-2 text-sm font-medium text-white hover:opacity-70 transition-opacity"
+                                initial={{ opacity: 0, y: 6 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.45, delay: 0.18 }}
+                                viewport={{ once: true, amount: 0.3 }}
                             >
                                 Work with us
                                 <ArrowRight size={14} />
-                            </a>
-                        </div>
+                            </motion.a>
+                        </motion.div>
 
-                        <div className="space-y-6">
-                            <p className="text-[#71717A] text-[15px] leading-relaxed font-light">
+                        <motion.div className="space-y-6"
+                            initial={{ opacity: 0, x: 20 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.5, delay: 0.16 }}
+                            viewport={{ once: true, amount: 0.3 }}
+                        >
+                            <motion.p className="text-[#71717A] text-[15px] leading-relaxed font-light"
+                                initial={{ opacity: 0, y: 8 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.45, delay: 0.2 }}
+                                viewport={{ once: true, amount: 0.2 }}
+                            >
                                 If the ideal creative team for building your brand does not work
                                 at Disturbed, they likely work with Disturbed. Our extended, full-house
                                 team includes 10,000+ curated creative freelancers from 100+ countries.
-                            </p>
-                            <p className="text-[#71717A] text-[15px] leading-relaxed font-light">
+                            </motion.p>
+                            <motion.p className="text-[#71717A] text-[15px] leading-relaxed font-light"
+                                initial={{ opacity: 0, y: 8 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.45, delay: 0.24 }}
+                                viewport={{ once: true, amount: 0.2 }}
+                            >
                                 So when your brief requires very specific creative skills,
                                 knowledge of a rare language, or niche industry expertise, you
                                 still get the full package through Disturbed and don&apos;t need to
                                 shop around.
-                            </p>
-                        </div>
-                    </div>
+                            </motion.p>
+                        </motion.div>
+                    </motion.div>
 
                     {/* Brand Logos */}
                     <div className="flex items-center justify-center gap-12 flex-wrap opacity-60">

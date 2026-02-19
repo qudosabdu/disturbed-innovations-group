@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import { useParams } from "next/navigation";
+import { motion } from "framer-motion";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import Assets from "@/lib/assests";
@@ -327,9 +328,20 @@ export default function ProjectDetailPage() {
             <span>&larr;</span> Back to Projects
           </a>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <motion.div 
+            className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
             {/* Left: Text */}
-            <div>
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <span className="inline-block px-3 py-1.5 text-[11px] font-semibold tracking-[0.15em] text-[#141414] bg-[#1414141A]/10 rounded-full mb-6">
                 {project.category}
               </span>
@@ -353,23 +365,35 @@ export default function ProjectDetailPage() {
                   {project.location}
                 </span>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right: Hero Image */}
-            <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F4F5]">
+            <motion.div 
+              className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F4F5]"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <img
                 src={project.heroImage}
                 alt={project.title}
                 className="w-full h-full object-cover"
               />
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
       {/* Video Section */}
       <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#0F0F0F] text-white">
-        <div className="max-w-4xl mx-auto text-center mb-10">
+        <motion.div 
+          className="max-w-4xl mx-auto text-center mb-10"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }}
+        >
           <p className="label-caps text-[#FFFFFFB2]/70 text-xs font-normal mb-2 tracking-[0.2em]">PROJECT VIDEO</p>
           <h2 className="text-3xl md:text-5xl font-normal tracking-tight mb-4">
             Watch the Experience
@@ -377,8 +401,14 @@ export default function ProjectDetailPage() {
           <p className="text-[#A1A1AA] text-lg font-light max-w-lg mx-auto leading-relaxed">
             See how we brought this campaign to life. Watch the full video to experience the incredible results we achieved for {project.client}.
           </p>
-        </div>
-        <div className="max-w-4xl mx-auto relative rounded-2xl overflow-hidden aspect-video bg-[#1A1A1A]">
+        </motion.div>
+        <motion.div 
+          className="max-w-4xl mx-auto relative rounded-2xl overflow-hidden aspect-video bg-[#1A1A1A]"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true, amount: 0.3 }}
+        >
           {isVideoPlaying ? (
             <video
               ref={videoRef}
@@ -407,26 +437,43 @@ export default function ProjectDetailPage() {
               </div>
             </>
           )}
-        </div>
+        </motion.div>
       </section>
 
       {/* Stats */}
       <section className="py-16 px-6 md:px-12 lg:px-24 bg-white border-b border-black/5">
-        <div className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center">
+        <motion.div 
+          className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }}
+        >
           {project.stats.map((stat, i) => (
-            <div key={i}>
+            <motion.div 
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              viewport={{ once: true, amount: 0.3 }}
+            >
               <p className="text-3xl md:text-4xl font-normal tracking-tight text-[#141414]">{stat.value}</p>
               <p className="text-sm text-[#737373] font-normal mt-1">{stat.label}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* Overview + Sidebar */}
       <section className="py-16 px-6 md:px-12 lg:px-24 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-16">
           {/* Left: Content */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
             <h3 className="text-2xl font-normal text-[#141414] mb-4">Overview</h3>
             <p className="text-[#737373] text-lg font-normal leading-relaxed mb-10">
               {project.overview}
@@ -451,10 +498,15 @@ export default function ProjectDetailPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* Right: Sidebar */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
             <div className="bg-[#FAFAFA] rounded-2xl p-6 border border-black/5">
               <h4 className="text-sm font-semibold text-[#0A0A0A] mb-4">Technologies Used</h4>
               <div className="flex flex-wrap gap-2 mb-6">
@@ -474,38 +526,71 @@ export default function ProjectDetailPage() {
                 Start Your Project
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Gallery */}
       <section className="py-16 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
         <div className="max-w-7xl mx-auto">
-          <h3 className="text-2xl font-normal text-[#141414] mb-8">Gallery</h3>
-          <div
+          <motion.h3 
+            className="text-2xl font-normal text-[#141414] mb-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true, amount: 0.3 }}
+          >
+            Gallery
+          </motion.h3>
+          <motion.div
             ref={galleryRef}
             className="flex gap-4 overflow-x-auto scrollbar-hide pb-4 -mx-2 px-2"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: {
+                  duration: 0.6,
+                  delay: 0.2,
+                  staggerChildren: 0.1
+                }
+              }
+            }}
           >
             {project.gallery.map((img, i) => (
-              <div
+              <motion.div
                 key={i}
                 className="flex-shrink-0 w-[260px] h-[200px] rounded-xl overflow-hidden bg-[#F4F4F5]"
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                }}
               >
                 <img
                   src={img}
                   alt={`Gallery ${i + 1}`}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Prev / Next Navigation */}
       <section className="py-10 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <motion.div 
+          className="max-w-7xl mx-auto flex items-center justify-between"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 0.3 }}
+        >
           <a
             href={`/work/${project.prevProject.slug}`}
             className="group flex items-center gap-3 text-xs text-[#737373] hover:text-[#0A0A0A] transition-colors"
@@ -526,12 +611,18 @@ export default function ProjectDetailPage() {
             </div>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-        </div>
+        </motion.div>
       </section>
 
       {/* CTA Section */}
       <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#FAFAFA] border-t border-black/5">
-        <div className="max-w-2xl mx-auto text-center">
+        <motion.div 
+          className="max-w-2xl mx-auto text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.3 }}
+        >
           <h2 className="text-2xl md:text-4xl font-normal tracking-tight text-[#141414] mb-3">
             Want similar results for your brand?
           </h2>
@@ -552,7 +643,7 @@ export default function ProjectDetailPage() {
               View More Projects
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       <Footer />

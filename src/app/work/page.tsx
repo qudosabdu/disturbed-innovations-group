@@ -5,8 +5,9 @@ import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import Image from "next/image";
 import Assets from "@/lib/assests";
+import { motion } from "framer-motion";
 
-const categories = ["All", "HyperGram", "HyperTouch", "Activations", "Campaigns"];
+const categories = ["All", "HyperGram", "HyperTouch", "Bespoke Creations"];
 
 const projects = [
   {
@@ -112,7 +113,23 @@ const projects = [
    description: "Innovative 3D hologram experiential in London",
    image: Assets.FulfilProteinBars,
    tags: ["Holographic", "3D Display", "London", ],
-   category: "Activations",
+   category: "Bespoke Creations",
+ },
+  {
+   title: "United Airlines",
+  //  slug: "united-airlines-hypertouch",
+   description: "Innovative 3D hologram experiential in London",
+   image: Assets.UnitedAirlines,
+   tags: ["Holographic", "3D Display", "London", ],
+   category: "Bespoke Creations",
+ },
+  {
+   title: "L'Oréal",
+  //  slug: "loreal-hypertouch",
+   description: "Innovative 3D hologram experiential in London",
+   image: Assets.Loreal,
+   tags: ["Holographic", "3D Display", "London", ],
+   category: "Bespoke Creations",
  },
   
 ];
@@ -153,21 +170,38 @@ export default function WorkPage() {
           }}
         />
         <div className="max-w-4xl mx-auto relative z-10">
-          <p className="label-caps text-[#71717A]  mb-6 tracking-[0.2em]">PORTFOLIO</p>
-          <h1 className="text-4xl md:text-5xl lg:text-[56px] font-normal tracking-tight text-[#0A0A0A] leading-[1.1] mb-5">
+          <motion.p 
+            className="label-caps text-[#71717A]  mb-6 tracking-[0.2em]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            PORTFOLIO
+          </motion.p>
+          <motion.h1 
+            className="text-4xl md:text-5xl lg:text-[56px] font-normal tracking-tight text-[#0A0A0A] leading-[1.1] mb-5"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
             Projects that make an impact
-          </h1>
-          <p className="text-[#71717A] text-base md:text-lg font-light max-w-xl mx-auto">
+          </motion.h1>
+          <motion.p 
+            className="text-[#71717A] text-base md:text-lg font-light max-w-xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+          >
             Propel your brand with Disturbed Media Group, where creativity meets productivity
-          </p>
+          </motion.p>
         </div>
       </section>
 
       {/* Filter Tabs */}
       <section className="py-8 px-6 md:px-12 lg:px-32 bg-white border-b border-black/5">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3">
-          {categories.map((cat) => (
-            <button
+          {categories.map((cat, index) => (
+            <motion.button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
@@ -175,9 +209,12 @@ export default function WorkPage() {
                   ? "bg-[#0A0A0A] text-white"
                   : "bg-[#F4F4F5] text-[#71717A] hover:bg-[#E4E4E7] hover:text-[#0A0A0A]"
               }`}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               {cat}
-            </button>
+            </motion.button>
           ))}
         </div>
       </section>
@@ -188,10 +225,14 @@ export default function WorkPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {filteredProjects.map((project, index) => (
               project.slug ? (
-                <a
+                <motion.a
                   key={`${project.title}-${index}`}
                   href={`/work/${project.slug}`}
                   className="group block"
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
                 >
                   {/* Image */}
                   <div className="relative overflow-hidden rounded-xl mb-4 aspect-[4/3] bg-[#F4F4F5]">
@@ -224,11 +265,15 @@ export default function WorkPage() {
                       </span>
                     ))}
                   </div>
-                </a>
+                </motion.a>
               ) : (
-                <div
+                <motion.div
                   key={`${project.title}-${index}`}
                   className="block"
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
                 >
                   {/* Image */}
                   <div className="relative overflow-hidden rounded-xl mb-4 aspect-[4/3] bg-[#F4F4F5]">
@@ -261,7 +306,7 @@ export default function WorkPage() {
                       </span>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               )
             ))}
           </div>
