@@ -18,10 +18,10 @@ interface ProjectCardProps {
 const ProjectCard = ({ title, description, image, tags, href, additionalImages }: ProjectCardProps) => (
   <div className="group">
     <a href={href} className="block group">
-      {additionalImages && additionalImages.length > 0 && (
-        <div className="flex gap-2 mb-3">
-          {additionalImages.map((img, index) => (
-            <div key={index} className="flex items-center justify-center">
+      <div className="flex gap-2 mb-3 justify-center h-[48px] items-center">
+        {additionalImages && additionalImages.length > 0 ? (
+          additionalImages.map((img, index) => (
+            <div key={index} className="w-[281px] h-[48px] flex items-center justify-center flex-shrink-0">
               <Image
                 src={img}
                 alt={`Additional image ${index + 1}`}
@@ -30,10 +30,11 @@ const ProjectCard = ({ title, description, image, tags, href, additionalImages }
                 className="object-contain"
               />
             </div>
-          ))}
-        </div>
-      )}
-      {!additionalImages && <div className="flex gap-2 mb-3"><div className="w-[281px] h-[48px]"></div></div>}
+          ))
+        ) : (
+          <div className="w-[281px] h-[48px]" />
+        )}
+      </div>
       <div className="relative aspect-[4/3] rounded-lg overflow-hidden mb-5">
         <Image
           src={image}
