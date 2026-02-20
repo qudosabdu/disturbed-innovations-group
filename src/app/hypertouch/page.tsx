@@ -9,6 +9,7 @@ import TopProjects from "@/components/sections/top-projects";
 import Assets from "@/lib/assests";
 import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import VideoHero from "@/components/sections/VideoHero";
 
 const assets = {
     hero: Assets.HyperTouchBg,
@@ -47,14 +48,14 @@ const features = [
 ];
 
 const applications = [
-    "Interactive Product Launches",
-    "Touch-Based Brand Activations",
-    "Immersive Event Experiences",
-    "Retail Touch Displays",
+    "No App download needed",
+    "Gamification",
+    "Blend the digital and physical world",
+    "Marketing Campaigns",
 ];
 
 export default function HypertouchPage() {
-    const [activeApp, setActiveApp] = useState(0);
+    
     const [galleryIndex, setGalleryIndex] = useState(0);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isMuted, setIsMuted] = useState(true);
@@ -128,65 +129,19 @@ export default function HypertouchPage() {
             <Header />
 
             {/* Hero Section */}
-            <section className="relative w-full h-[85vh] min-h-[600px] overflow-hidden">
-                <video
-                    ref={videoRef}
-                    src="/assets/videos/Hypertouch_2022.mp4"
-                    autoPlay
-                    muted={isMuted}
-                    className="absolute inset-0 w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
-                <div className="absolute bottom-0 left-0 right-0 p-2 md:p-4 lg:p-6">
-                    <div className="max-w-7xl mx-auto">
-                        <div className="glass-card bg-black/40 backdrop-blur-lg rounded-2xl p-8 md:p-10 max-w-xl border border-white/10">
-                            <Image src={Assets.HyperTouch} alt="Hypertouch Logo" width={188} height={32} />
-                            <motion.h1 className="text-xl md:text-2xl font-light text-white leading-[1.15] tracking-tight my-3"
-                                initial={{ opacity: 0, y: 8 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.5, delay: 0.08 }}
-                                viewport={{ once: true, amount: 0.3 }}
-                            >
-                                App-free augmented reality experiences
-                            </motion.h1>
-                            <motion.p className="text-white/70 text-sm font-normal  leading-relaxed mb-3 max-w-md font-light"
-                                initial={{ opacity: 0, y: 8 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.5, delay: 0.16 }}
-                                viewport={{ once: true, amount: 0.3 }}
-                            >
-                                Seamless AR directly into consumers hands—noapp downloads required.
-                            </motion.p>
-                            <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-                                <DialogTrigger asChild>
-                                    <button className="inline-flex items-center gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-5 py-2.5 rounded-full text-sm font-medium transition-colors hover:bg-white/10">
-                                        <Play size={14} fill="white" />
-                                        Watch Showreel
-                                    </button>
-                                </DialogTrigger>
-                                <DialogContent className="max-w-4xl w-full p-0 bg-black">
-                                    <DialogHeader className="sr-only">
-                                        <DialogTitle>Hypertouch Showreel</DialogTitle>
-                                    </DialogHeader>
-                                    <video
-                                        ref={modalVideoRef}
-                                        src="/assets/videos/Hypertouch_2022.mp4"
-                                        controls
-                                        className="w-full h-auto"
-                                    />
-                                </DialogContent>
-                            </Dialog>
-                        </div>
-                    </div>
-                </div>
-                {/* speaker mute icon */}
-                <button onClick={toggleMute} className="absolute bottom-6 right-6 md:bottom-12 md:right-12 w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-all">
-                    {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-                </button>
-            </section>
+
+            <VideoHero
+                videoSrc="/assets/videos/Hypertouch_2022.mp4"
+                layout="glass-bottom"
+                playVariant="glass"
+                logoSrc={Assets.HyperTouch}
+                autoOpenAfter={15000}
+                title="App-free augmented reality experiences"
+                description="Seamless AR directly into consumers hands—no app downloads required."
+            />
 
             {/* Featured Projects Section */}
-            <TopProjects 
+            <TopProjects
                 projects={[
                     {
                         title: "Cristiano Ronaldo",
@@ -194,7 +149,7 @@ export default function HypertouchPage() {
                         image: Assets.HyperTouch1,
                         tags: ["Sports", "Holographic", "Events"],
                         href: "/projects/uefa-womens-euros",
-                        
+
                     },
                     {
                         title: "Mattel",
@@ -209,7 +164,7 @@ export default function HypertouchPage() {
                         image: Assets.HyperTouch3,
                         tags: ["Beverage", "Events", "Experiential"],
                         href: "/projects/pepsi-campaign",
-                        
+
                     },
                 ]}
             />
@@ -302,7 +257,6 @@ export default function HypertouchPage() {
                     </motion.div>
                 </div>
             </section>
-
             <section className="relative overflow-hidden py-5 md:py-10 px-6 md:px-12 lg:px-32 bg-[#141414]">
                 <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
                 <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
@@ -329,7 +283,7 @@ export default function HypertouchPage() {
                             transition={{ duration: 0.5, delay: 0.1 }}
                             viewport={{ once: true, amount: 0.3 }}
                         >
-                            Unlimited possibilities
+                            AR without boundaries
                         </motion.h2>
                         <motion.p className="text-[#737373] text-[17px] font-normal max-w-lg mx-auto leading-relaxed"
                             initial={{ opacity: 0, y: 8 }}
@@ -337,8 +291,7 @@ export default function HypertouchPage() {
                             transition={{ duration: 0.5, delay: 0.16 }}
                             viewport={{ once: true, amount: 0.3 }}
                         >
-                            With no boundaries and unlimited potential for 3D projects, we will transport you
-                            into new worlds of creative exploration.
+                            From product packaging to large-scale events, HyperTouch brings the power of AR  to every touchpoint.
                         </motion.p>
                     </motion.div>
 
@@ -363,12 +316,8 @@ export default function HypertouchPage() {
                                 {applications.map((app, i) => (
                                     <motion.button
                                         key={i}
-                                        onClick={() => setActiveApp(i)}
-                                        className={`text-left py-5 border-b border-[#E6E6E6] transition-all duration-300 ${activeApp === i
-                                                ? "text-[#FFFFFF] font-medium"
-                                                : "text-[#71717A] hover:text-[#FFFFFF]"
-                                            }`}
-                                        initial={{ opacity: 0, x: -8 }}
+                                        className="text-left py-5 border-b border-[#E6E6E6] transition-all duration-300 text-[#71717A] hover:text-[#FFFFFF]"
+                                        initial={{ opacity: 0, x: -40 }}
                                         whileInView={{ opacity: 1, x: 0 }}
                                         transition={{ duration: 0.45, delay: 0.12 + i * 0.05 }}
                                         viewport={{ once: true, amount: 0.2 }}
@@ -387,8 +336,8 @@ export default function HypertouchPage() {
                             viewport={{ once: true, amount: 0.3 }}
                         >
                             <img
-                                src={assets.applications[activeApp]}
-                                alt={applications[activeApp]}
+                                src={Assets.DancingRobot.src}
+                                alt={applications[0]}
                                 className="w-full aspect-[4/3] object-cover transition-all duration-500"
                             />
                         </motion.div>
@@ -448,7 +397,7 @@ export default function HypertouchPage() {
                         }}
                     >
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            {assets.gallery.slice(galleryIndex, galleryIndex + 3).map((img, i) => (
+                            {Array.from({ length: 3 }, (_, i) => assets.gallery[(galleryIndex + i) % assets.gallery.length]).map((img, i) => (
                                 <motion.div
                                     key={i}
                                     className="rounded-2xl overflow-hidden aspect-[4/3]"

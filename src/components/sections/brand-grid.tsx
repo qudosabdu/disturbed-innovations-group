@@ -43,7 +43,7 @@ const BrandGrid = () => {
           viewport={{ once: true }}
         >
           <h2
-            className="text-foreground font-light text-4xl tracking-[-0.01em]"
+            className="text-[#141414] font-light text-4xl tracking-[-0.01em]"
             style={{
               // fontSize: 'clamp(32px, 4vw, 44px)',
               lineHeight: '1.2'

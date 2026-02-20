@@ -75,13 +75,13 @@ const Philosophy = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <p className="text-[13px] font-medium tracking-[1.3px] leading-[22.1px] text-muted-foreground mb-2">
+            <p className="text-[13px] font-medium tracking-[1.3px] leading-[22.1px] uppercase text-[#FFFFFF99] mb-2">
               Our Philosophy
             </p>
-            <h2 className="text-[36px] md:text-4xl font-normal text-white tracking-[-0.01em]">
+            <h2 className="text-2xl md:text-4xl font-normal text-white tracking-[-0.01em] mb-2">
               The DIG Approach
             </h2>
-            <p className="text-[18px] font-light text-white/60 leading-[28px] mt-2 max-w-150 mx-auto">
+            <p className="text-lg font-light text-[#FFFFFF99] leading-[28px] max-w-150 mx-auto">
               The Home of Hypergram and Hypertouch
             </p>
           </motion.div>
@@ -102,13 +102,13 @@ const Philosophy = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <div className="w-[40px] h-[40px] rounded-full bg-white/5 flex items-center justify-center mb-8 border border-white/10">
+                <div className="w-[40px] h-[40px] rounded-full bg-[#383838] flex items-center justify-center mb-8 border border-white/10">
                   {card.icon}
                 </div>
                 <h3 className="text-lg font-normal text-white mb-3">
                   {card.title}
                 </h3>
-                <p className="text-sm font-light text-white/60 leading-[1.6]">
+                <p className="text-sm font-light text-[#FFFFFF99] leading-[1.6]">
                   {card.description}
                 </p>
               </motion.div>

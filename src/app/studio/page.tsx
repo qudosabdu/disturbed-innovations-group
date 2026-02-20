@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import Assets from "@/lib/assests";
 import { sub } from "date-fns";
+import VideoHero from "@/components/sections/VideoHero";
 
 const showcaseItems = [
   {
@@ -147,7 +148,6 @@ const processItem = {
 };
 
 export default function StudioPage() {
-  const [activeService, setActiveService] = useState(0);
 
   return (
     <main className="min-h-screen bg-white">
@@ -191,6 +191,29 @@ export default function StudioPage() {
           </motion.div>
         </motion.div>
       </section>
+
+      {/* 3D Video Section  */}
+        <section className="">
+          <div className="">
+            <div className="relative w-full " style={{ paddingTop: '56.25%' }}>
+              <img
+                src={Assets.Studio1?.src ?? Assets.Studio1}
+                alt="Studio video thumbnail"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+
+              <button
+                type="button"
+                aria-label="Play video"
+                className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#E86500] text-white rounded-full w-16 h-16 md:w-20 md:h-20 flex items-center justify-center shadow-md hover:scale-105 transition-transform"
+              >
+                <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="ml-[2px]">
+                  <path d="M2 1.99998V20.0001L16 11.0001L2 1.99998Z" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
 
       {/* Showcase Grid */}
       <section className="py-20 px-6 md:px-12 lg:px-32">
@@ -255,15 +278,10 @@ export default function StudioPage() {
             <motion.div variants={sectionGridChildLeft}>
               <span className="label-caps text-[#737373] font-medium text-[13px] mb-8 block tracking-[0.2em]">ALL SERVICES</span>
               <div className="flex flex-col">
-                {services.map((service, i) => (
+                {services.map((service) => (
                   <button
                     key={service}
-                    onClick={() => setActiveService(i)}
-                    className={`text-left py-5 border-t border-[#141414]/10 text-3xl transition-colors ${
-                      activeService === i
-                        ? "text-[#141414] font-normal"
-                        : "text-[#737373] hover:text-[#141414] font-light"
-                    }`}
+                    className="text-left py-5 border-t border-[#141414]/10 text-3xl text-[#737373] hover:text-[#141414] font-light"
                   >
                     {service}
                   </button>

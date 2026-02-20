@@ -15,10 +15,26 @@ const stats = [
 ];
 
 const approachSteps = [
-  "Strategise",
-  "Design",
-  "Execute",
-  "Measure",
+  {
+    title: "Strategise",
+    description:
+      "We develop comprehensive strategies that align with your brand goals and market position.",
+  },
+  {
+    title: "Design",
+    description:
+      "Our creative team designs innovative experiences that captivate and engage your audience.",
+  },
+  {
+    title: "Execute",
+    description:
+      "From concept to completion, we deliver flawless execution of every campaign.",
+  },
+  {
+    title: "Measure",
+    description:
+      "We track and analyze results to optimize performance and demonstrate ROI.",
+  },
 ];
 
 const locations = [
@@ -46,6 +62,7 @@ const locations = [
 
 export default function AboutPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [hoveredStep, setHoveredStep] = useState<string | null>(null);
 
   const scroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
@@ -126,13 +143,29 @@ export default function AboutPage() {
 
           <div className="grid md:grid-cols-2 gap-16 items-start">
             {/* Steps */}
-            <div className="flex flex-col">
+            <div className="flex flex-col relative">
               {approachSteps.map((step) => (
                 <div
-                  key={step}
-                  className="pb-8 pt-6 border-b border-[#141414]/10 text-3xl text-[#141414]"
+                  key={step.title}
+                  onMouseEnter={() => setHoveredStep(step.title)}
+                  onMouseLeave={() => setHoveredStep(null)}
+                  onFocus={() => setHoveredStep(step.title)}
+                  onBlur={() => setHoveredStep(null)}
+                  tabIndex={0}
+                  className="pb-8 pt-6 border-b border-[#141414]/10 text-3xl text-[#141414] relative"
                 >
-                  {step}
+                  {step.title}
+
+                  <div
+                    className={`mt-4 text-[#141414] text-sm font-light overflow-hidden transition-all duration-300 ease-out ${
+                      hoveredStep === step.title
+                        ? "max-h-40 opacity-100 translate-y-0"
+                        : "max-h-0 opacity-0 -translate-y-2"
+                    }`}
+                    style={{ willChange: "max-height, opacity, transform" }}
+                  >
+                    <div className="py-1">{step.description}</div>
+                  </div>
                 </div>
               ))}
             </div>

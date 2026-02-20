@@ -3,11 +3,19 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Menu } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 import Assets from "@/lib/assests";
 import Link from "next/link";
 
 const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -89,9 +97,39 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
         </div>
 
         {/* Mobile Menu Button */}
-        <button className={`lg:hidden p-2 ${forceWhiteBg || isScrolled ? "text-black" : "text-white"}`}>
-          <Menu size={24} />
-        </button>
+        <>
+          <button
+            className={`lg:hidden p-2 ${forceWhiteBg || isScrolled ? "text-black" : "text-white"}`}
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open menu"
+          >
+            <Menu size={24} />
+          </button>
+
+          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
+            <SheetContent side="left" className="p-6">
+              <SheetHeader>
+                <SheetTitle>Menu</SheetTitle>
+                <SheetDescription>Navigate through the site</SheetDescription>
+              </SheetHeader>
+
+              <nav className="flex flex-col gap-4 mt-4">
+                {navLinks.map((link) => (
+                  <Link key={link.label} href={link.href} onClick={() => setMobileOpen(false)} className="text-xl font-medium">
+                    {link.label}
+                  </Link>
+                ))}
+
+                <a href="/contact" className="mt-4 inline-flex items-center gap-3">
+                  <span>Contact</span>
+                  <span className={`w-8 h-8 rounded-full border flex items-center justify-center ${forceWhiteBg || isScrolled ? "border-black/30" : "border-white/30"}`}>
+                    <ArrowUpRight strokeWidth={1.5} size={14} />
+                  </span>
+                </a>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </>
       </div>
 
       <style jsx global>{`
