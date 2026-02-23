@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { motion } from "framer-motion";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -60,6 +61,97 @@ const locations = [
   },
 ];
 
+type CountUpProps = {
+  value: string;
+  duration?: number;
+  className?: string;
+};
+
+function CountUp({ value, duration = 1400, className }: CountUpProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [display, setDisplay] = useState<string>(String(value));
+
+  useEffect(() => {
+    const match = String(value).match(/^(\d+)(\+)?$/);
+    if (!match) {
+      setDisplay(String(value));
+      return;
+    }
+
+    const end = parseInt(match[1], 10);
+    const suffix = match[2] || "";
+
+    let raf = 0;
+    let started = false;
+    let startTime: number | null = null;
+
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - (startTime || 0);
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(eased * end);
+      setDisplay(`${current}${suffix}`);
+      if (progress < 1) raf = requestAnimationFrame(step);
+      else setDisplay(`${end}${suffix}`);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !started) {
+          started = true;
+          requestAnimationFrame(step);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.6 }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+
+    return () => {
+      observer.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [value, duration]);
+
+  return (
+    <div ref={ref} className={className}>
+      {display}
+    </div>
+  );
+}
+
+  const heroContainer = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.12 } },
+  };
+
+  const heroItem = {
+    hidden: { opacity: 0, y: 12 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  };
+
+  const statsContainer = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.12 } },
+  };
+
+  const statsItem = {
+    hidden: { opacity: 0, y: 16 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+  };
+
+  const workContainer = {
+    hidden: {},
+    show: { transition: { staggerChildren: 0.08 } },
+  };
+
+  const workItem = {
+    hidden: { opacity: 0, y: 14 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
+  };
+
 export default function AboutPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [hoveredStep, setHoveredStep] = useState<string | null>(null);
@@ -80,27 +172,43 @@ export default function AboutPage() {
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-gradient-to-b from-[#F5F0FF] to-white text-center px-6">
-        <div className="max-w-3xl mx-auto">
-          <span className="label-caps text-[#737373] mb-4 block tracking-[0.2em]">OUR STORY</span>
-          <h1 className="text-[#141414] mb-6">
+        <motion.div
+          className="max-w-3xl mx-auto"
+          variants={heroContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <motion.span variants={heroItem} className="label-caps text-[#737373] mb-4 block tracking-[0.2em]">
+            OUR STORY
+          </motion.span>
+
+          <motion.h1 variants={heroItem} className="text-[#141414] mb-6">
             We help brands create unforgettable experiences
-          </h1>
-          <p className="text-[#737373] text-base md:text-lg font-light max-w-md mx-auto leading-relaxed">
+          </motion.h1>
+
+          <motion.p variants={heroItem} className="text-[#737373] text-base md:text-lg font-light max-w-md mx-auto leading-relaxed">
             Strategise. Design. Execute.
-          </p>
-        </div>
+          </motion.p>
+        </motion.div>
       </section>
 
       {/* Our Story + Stats */}
       <section className="relative py-24 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white overflow-hidden">
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-0 w-1/3 h-full bg-[#6E0CC366] blur-3xl opacity-70"></div>
-        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full"></div>
+        <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
+        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
 
-        <div className="max-w-7xl mx-auto relative z-10">
+        <motion.div
+          className="max-w-7xl mx-auto relative z-10"
+          variants={statsContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+        >
           <div className="grid md:grid-cols-2 gap-16 items-start">
             {/* Copy */}
-            <div>
+            <motion.div variants={statsItem}>
               <h2 className="text-white font-light text-3xl md:text-6xl mb-6">Our Story</h2>
               <div className="space-y-5 text-white font-normal text-base leading-relaxed">
                 <p>
@@ -113,40 +221,49 @@ export default function AboutPage() {
                   From 8K Ultra-HD holographic displays to app-free AR experiences, we push the boundaries of what&apos;s possible in modern advertising and experiential marketing.
                 </p>
               </div>
-            </div>
+            </motion.div>
 
             {/* Stats Grid */}
             <div className="grid grid-cols-2 gap-4">
               {stats.map((stat) => (
-                <div
+                <motion.div
                   key={stat.label}
+                  variants={statsItem}
                   className="bg-[#F5F5F5] border border-[#E6E6E6] rounded-xl p-8 text-center"
                 >
-                  <div className="text-3xl md:text-4xl font-light text-[#141414] mb-2 tracking-tight">
-                    {stat.value}
-                  </div>
+                      <CountUp
+                        value={stat.value}
+                        className="text-3xl md:text-4xl font-light text-[#141414] mb-2 tracking-tight"
+                      />
                   <div className="text-[#141414] text-sm font-normal">{stat.label}</div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* How We Work */}
       <section className="py-24 px-6 md:px-12 lg:px-32" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
+        <motion.div
+          className="max-w-7xl mx-auto"
+          variants={workContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+        >
+          <motion.div variants={workItem} className="text-center mb-16">
             <span className="label-caps text-[#737373] font-medium text-[13px] mb-4 block tracking-[0.2em]">OUR APPROACH</span>
             <h2 className="text-[#141414] font-light text-6xl">How We Work</h2>
-          </div>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 gap-16 items-start">
             {/* Steps */}
             <div className="flex flex-col relative">
               {approachSteps.map((step) => (
-                <div
+                <motion.div
                   key={step.title}
+                  variants={workItem}
                   onMouseEnter={() => setHoveredStep(step.title)}
                   onMouseLeave={() => setHoveredStep(null)}
                   onFocus={() => setHoveredStep(step.title)}
@@ -166,13 +283,13 @@ export default function AboutPage() {
                   >
                     <div className="py-1">{step.description}</div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
 
             {/* Right side content */}
-            <div className="space-y-8">
-              <div className="bg-[#ffffff]/50 border border-white/20 rounded-xl p-8">
+            <div className="grid gap-6">
+              <motion.div variants={workItem} className="bg-[#ffffff]/50 border border-white/20 rounded-xl p-8">
                 <p className="text-[#141414] text-[15px] leading-relaxed font-light mb-6">
                   If the ideal creative team for building your brand does not work at Disturbed, they likely work with Disturbed. Our extended, full-house team includes 10,000+ curated creative freelancers from 100+ countries.
                 </p>
@@ -182,18 +299,18 @@ export default function AboutPage() {
                 >
                   Work with us <ArrowRight className="w-4 h-4" />
                 </a>
-              </div>
+              </motion.div>
 
-              <div className="rounded-2xl overflow-hidden">
+              <motion.div variants={workItem} className="rounded-2xl overflow-hidden">
                 <img
                   src={Assets.OurApproach.src}
                   alt="Team collaboration"
                   className="w-full h-[240px] object-cover"
                 />
-              </div>
+              </motion.div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
       
       {/* Where We Activate */}

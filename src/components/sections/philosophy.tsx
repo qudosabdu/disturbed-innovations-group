@@ -52,21 +52,18 @@ const Philosophy = () => {
   return (
     <div className="w-full">
       {/* DIG Approach Section - Dark Theme */}
-      <section className="bg-[#0F0F0F] py-14 md:py-24 px-6 md:px-12 relative overflow-hidden">
-        {/* Overlay from Top Left */}
+      <section className="bg-[#0F0F0F] py-14 md:py-24 px-6 md:px-12 relative overflow-hidden" style={{ perspective: '300px' }}>
+        {/* Spotlight Animation Box */}
         <div 
-          className="absolute inset-0"
+          className="absolute top-0 left-0 w-[400px] h-[400px] rounded-[40%_60%_70%_30%/40%_50%_60%_50%] animate-spotlight pointer-events-none"
           style={{
-            background: 'radial-gradient(ellipse at top left, rgba(110, 12, 195, 0.4) 0%, transparent 40%)'
+            background: '#6E0CC366',
+            filter: 'blur(120px)',
+            zIndex: 0,
+            animationDuration: '45s'
           }}
         />
-        {/* Overlay from Bottom Right */}
-        <div 
-          className="absolute inset-0"
-          style={{
-            background: 'radial-gradient(ellipse at bottom right, rgba(110, 12, 195, 0.4) 0%, transparent 40%)'
-          }}
-        />
+        
         <div className="max-w-[1280px] mx-auto relative z-10">
           <motion.div 
             className="text-center mb-10"

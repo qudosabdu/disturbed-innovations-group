@@ -615,7 +615,7 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#FAFAFA] border-t border-black/5">
+      <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#F5F3FF] border-t border-black/5">
         <motion.div 
           className="max-w-2xl mx-auto text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -632,13 +632,13 @@ export default function ProjectDetailPage() {
           <div className="flex items-center justify-center gap-4">
             <a
               href="#"
-              className="px-6 py-3 rounded-full border border-[#141414]/10 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
+              className="px-6 py-3 rounded-full border border-[#141414]/20 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
             >
               Start Your Project
             </a>
             <a
               href="/work"
-              className="px-6 py-3 rounded-full border border-[#141414]/10 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
+              className="px-6 py-3 rounded-full border border-[#141414]/20 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
             >
               View More Projects
             </a>
@@ -646,7 +646,7 @@ export default function ProjectDetailPage() {
         </motion.div>
       </section>
 
-      <Footer />
+      <Footer gradientOff={true} />
     </main>
   );
 }

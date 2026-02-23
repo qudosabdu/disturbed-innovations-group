@@ -36,8 +36,8 @@ export default function ContactPage() {
       {/* Hero */}
       <section className="relative pt-32 pb-20 text-center px-6 overflow-hidden" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         {/* Color Overlays */}
-        <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-[#E9D5FF99] rounded-full blur-3xl opacity-90"></div>
-        <div className="absolute top-1/2 right-0 transform -translate-y-1/2 w-1/2 h-1/2 bg-[#E9D5FF99] rounded-full blur-3xl opacity-90"></div>
+        <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-[#E9D5FF99] rounded-full blur-3xl opacity-90 animate-blob"></div>
+        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#E9D5FF99] rounded-full blur-3xl opacity-90 animate-blob" style={{ animationDelay: '2s' }}></div>
         
         <div className="max-w-3xl mx-auto relative z-10">
           <span className="label-caps text-[#737373] mb-4 block tracking-[0.2em]">GET IN TOUCH</span>
@@ -53,8 +53,8 @@ export default function ContactPage() {
       {/* Form + Contact Info */}
       <section className="relative py-24 px-6 md:px-12 lg:px-24 bg-[#141414] overflow-hidden">
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-0 w-1/3 h-full bg-[#6E0CC366] blur-3xl opacity-70"></div>
-        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full"></div>
+        <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
+        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid lg:grid-cols-2 gap-16">

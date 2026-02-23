@@ -22,14 +22,14 @@ const projects = [
     additionalImages: [Assets.HyperGram],
   },
   {
-    title: "Amazon Retail Experience",
+    title: "Amazon",
     description: "Interactive AR experiences transforming retail spaces globally.",
     image: Assets.amazonImage,
     tags: ["Retail", "AR", "Global"],
     href: "/projects/amazon-retail",
   },
   {
-    title: "Pepsi Campaign",
+    title: "Pepsi",
     description: "Engaging brand activations at major events worldwide.",
     image: Assets.pepsiImage,
     tags: ["Beverage", "Events", "Experiential"],

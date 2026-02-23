@@ -156,9 +156,8 @@ export default function StudioPage() {
       {/* Hero */}
       <section className="relative pt-32 pb-20  text-center px-6 overflow-hidden">
         {/* Color Overlays */}
-        <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-[#FECDD399] rounded-full blur-3xl opacity-90"></div>
-        <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-96 h-96 bg-[#FAE8FF66] rounded-full blur-3xl opacity-85"></div>
-        <div className="absolute top-1/2 right-0 transform -translate-y-1/2 w-1/2 h-1/2 bg-[#FBCFE880] rounded-full blur-3xl opacity-75"></div>
+        <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-[#FECDD399] rounded-full blur-3xl opacity-90 animate-blob"></div>
+        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#FBCFE880] rounded-full blur-3xl opacity-75 animate-blob" style={{ animationDelay: '2s' }}></div>
         
         <motion.div
           className="max-w-3xl mx-auto relative z-10"
@@ -332,8 +331,8 @@ export default function StudioPage() {
       {/* Process */}
       <section className="py-24 px-6 md:px-12 lg:px-32 bg-[#141414] text-white relative overflow-hidden">
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-0 w-1/3 h-full bg-[#6E0CC366] blur-3xl opacity-70"></div>
-        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full"></div>
+        <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
+        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
         
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div className="text-center mb-16" variants={processSection} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>

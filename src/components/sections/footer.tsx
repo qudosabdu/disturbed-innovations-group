@@ -3,7 +3,11 @@ import Image from 'next/image';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import Assets from '@/lib/assests';
 
-const Footer = () => {
+type FooterProps = {
+  gradientOff?: boolean;
+};
+
+const Footer = ({ gradientOff = false }: FooterProps) => {
   const currentYear = new Date().getFullYear();
 
   const footerAssets = {
@@ -44,13 +48,13 @@ const Footer = () => {
   return (
     <footer className="w-full">
       {/* Top Purple Gradient Section */}
-      <section 
-        className="py-24 px-6 md:px-12 lg:px-32"
-        style={{
-          background: 'linear-gradient(113.56deg, #D6C4D9 0%, #C9BCD7 25%, #CBCBDC 50%, #C8C0D8 75%, #FFFFFF 100%)'
-        }}
-      >
-        <div className="max-w-7xl mx-auto">
+      {!gradientOff && (
+        <section className="py-24 px-6 md:px-12 lg:px-32"
+          style={{
+            background: 'linear-gradient(113.56deg, #D6C4D9 0%, #C9BCD7 25%, #CBCBDC 50%, #C8C0D8 75%, #FFFFFF 100%)'
+          }}
+        >
+          <div className="max-w-7xl mx-auto">
           {/* Navigation with Arrow Links */}
           <div className="grid md:grid-cols-3 gap-12 mb-16">
             {navLinks.map((link) => (
@@ -80,8 +84,9 @@ const Footer = () => {
               Hire us
             </a>
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       {/* Dark Main Footer Body */}
       <section className="bg-[#0F0F0F] text-white pt-24 pb-8 px-6 md:px-12 lg:px-32 text-[14px]">
@@ -131,19 +136,6 @@ const Footer = () => {
 
           {/* Sitemap Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-8 mb-24">
-            {/* Logo Column */}
-            {/* <div className="col-span-2 md:col-span-1">
-              <div className="mb-6">
-                <Image 
-                  src={footerAssets.logoWhite} 
-                  alt="DIG Logo" 
-                  width={300} 
-                  height={80} 
-                  className="object-contain h-12 w-auto opacity-90"
-                />
-              </div>
-            </div> */}
-
             {/* Company Column */}
             <div className="flex flex-col gap-3">
               <h5 className="font-medium text-base text-white mb-4">Company</h5>

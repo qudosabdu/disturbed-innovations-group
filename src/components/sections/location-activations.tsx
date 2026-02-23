@@ -92,7 +92,7 @@ const LocationActivations = () => {
         </motion.div>
 
         {/* Slider wrapper — buttons sit outside the dark box */}
-        <div className="relative px-[48px]">
+        <div className="relative px-8">
 
           {/* Left Button — always visible */}
           <button
@@ -116,7 +116,7 @@ const LocationActivations = () => {
           <div className="bg-[#141414] rounded-[12px] p-5 overflow-hidden">
             <div
               ref={scrollRef}
-              className="flex gap-3 overflow-x-auto snap-x snap-mandatory"
+              className="flex gap-3 overflow-x-auto overflow-y-hidden snap-x snap-mandatory no-scrollbar"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {locations.map((item, index) => (
