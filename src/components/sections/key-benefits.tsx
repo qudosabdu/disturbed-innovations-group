@@ -26,8 +26,8 @@ const benefits = [
 
 const IPhoneMockup = ({ src, alt, className = "" }: { src: string; alt: string; className?: string }) => (
   <div className={`relative flex-shrink-0 ${className}`}>
-    <div className="relative rounded-[40px] p-[2.5px] bg-[#2a2a2c]/10 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_20px_50px_rgba(0,0,0,0.1)]">
-      <div className="bg-black rounded-[38px] p-[7px]">
+    <div className="relative rounded-[40px]  bg-[#2a2a2c]/10 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_20px_50px_rgba(0,0,0,0.1)]">
+      <div className="bg-black rounded-[38px] p-2">
         <div className="relative rounded-[32px] overflow-hidden bg-black w-[130px] h-[280px] sm:w-[160px] sm:h-[340px] md:w-[200px] md:h-[420px] lg:w-[224px] lg:h-[480px]">
           {/* Dynamic Island */}
           <div className="absolute top-2 left-1/2 -translate-x-1/2 z-30">
@@ -70,30 +70,29 @@ export default function KeyBenefits() {
   }, [activeIndex]);
 
   return (
-    <section className="pt-6 pb-6 md:pt-10 md:pb-10 px-4 md:px-8 lg:px-12 bg-background overflow-hidden">
+    <section className="pt-4 pb-4 md:pt-6 md:pb-6 px-4 md:px-8 lg:px-12 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto rounded-2xl bg-[#EBEBEB] relative overflow-hidden shadow-sm">
 
-        {/* Inner padding — top for header, sides */}
-        <div className="px-5 sm:px-8 md:px-10 pt-10 sm:pt-14 md:pt-20 relative z-10">
+        <div className="px-5 sm:px-8 md:px-10 pt-6 sm:pt-8 md:pt-10 relative z-10">
 
           {/* Header */}
           <motion.div
-            className="text-center mb-6 md:mb-10"
+            className="text-center"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <p className="text-[11px] uppercase tracking-[0.2em] font-medium mb-3 text-[#14141480]">
+            <p className="text-xs uppercase tracking-[0.2em] font-medium mb-1 text-[#737373]">
               Key Benefits
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-[44px] leading-[1.2] font-normal text-[#0A0A0A]">
+            <h2 className="text-3xl sm:text-4xl md:text-[44px] leading-[1.2] font-normal text-[#141414]">
               Why Brands Choose Us
             </h2>
           </motion.div>
 
-          {/* Body: stacked on mobile, side-by-side on desktop */}
-          <div className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-16 items-end">
+          {/* Body */}
+          <div className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-8 items-end">
 
             {/* ── Phones ── */}
             <motion.div
@@ -103,28 +102,34 @@ export default function KeyBenefits() {
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              {/* Phones sit flush at the bottom of this container */}
-              <div className="relative flex items-end translate-y-6 sm:translate-y-10 md:translate-y-14 lg:translate-y-16">
-                {/* Back phone */}
-                <div className="relative z-10 -translate-y-6 sm:-translate-y-8 md:-translate-y-10 lg:-translate-y-12 transition-transform duration-700 hover:-translate-y-14">
-                  <IPhoneMockup
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-santa-stand-C5s6VnBA-5.jpg"
-                    alt="Santa hologram activation at Kings Cross"
-                  />
-                </div>
-                {/* Front phone */}
-                <div className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-700 hover:-translate-y-4">
-                  <IPhoneMockup
-                    src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-luxe-watch-BrGmnyPJ-6.jpg"
-                    alt="Luxury watch hologram display"
-                  />
+              {/*
+                On mobile/tablet: fixed height container so phones never
+                bleed into the text below. On desktop (lg+): auto height
+                so the original bleed-off-bottom effect is preserved.
+              */}
+              <div className="h-[300px] sm:h-[380px] lg:h-auto w-full flex justify-center items-end overflow-hidden lg:overflow-visible">
+                <div className="relative flex items-end">
+                  {/* Back phone */}
+                  <div className="relative z-10 translate-y-8 sm:translate-y-12 md:translate-y-16 lg:translate-y-20">
+                    <IPhoneMockup
+                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-santa-stand-C5s6VnBA-5.jpg"
+                      alt="Santa hologram activation at Kings Cross"
+                    />
+                  </div>
+                  {/* Front phone */}
+                  <div className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-300 translate-y-20 sm:translate-y-24 md:translate-y-28 lg:translate-y-32">
+                    <IPhoneMockup
+                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-luxe-watch-BrGmnyPJ-6.jpg"
+                      alt="Luxury watch hologram display"
+                    />
+                  </div>
                 </div>
               </div>
             </motion.div>
 
             {/* ── Text carousel ── */}
             <motion.div
-              className="w-full pb-8 sm:pb-12 md:pb-16 lg:pb-24 pt-8 lg:pt-0"
+              className="w-full pb-4 sm:pb-6 md:pb-8 lg:pb-12 pt-2 lg:pt-0"
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -140,10 +145,10 @@ export default function KeyBenefits() {
                   {benefits.map((benefit, index) => (
                     <div
                       key={index}
-                      className="flex-shrink-0 w-full snap-center flex flex-col items-start transition-opacity duration-500 pb-2"
+                      className="flex-shrink-0 w-full snap-center flex flex-col items-start transition-opacity duration-500 pb-1"
                       style={{ opacity: activeIndex === index ? 1 : 0.3 }}
                     >
-                      <h3 className="text-lg sm:text-xl font-normal text-[#141414] mb-3">
+                      <h3 className="text-lg sm:text-xl font-normal text-[#141414] mb-2">
                         {benefit.title}
                       </h3>
                       <p className="text-[14px] sm:text-[16px] leading-[1.6] text-[#14141480] font-light">

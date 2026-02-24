@@ -50,8 +50,9 @@ const LocationActivations = () => {
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
-      const { scrollLeft } = scrollRef.current;
-      const cardWidth = 240 + 12; // card width + gap
+      const { scrollLeft, clientWidth } = scrollRef.current;
+      // Scroll by roughly one card width (1/4 of container)
+      const cardWidth = clientWidth / 4;
       const scrollTo = direction === 'left' ? scrollLeft - cardWidth : scrollLeft + cardWidth;
       scrollRef.current.scrollTo({ left: scrollTo, behavior: 'smooth' });
     }
@@ -91,10 +92,10 @@ const LocationActivations = () => {
           </p>
         </motion.div>
 
-        {/* Slider wrapper — buttons sit outside the dark box */}
+        {/* Slider wrapper */}
         <div className="relative px-8">
 
-          {/* Left Button — always visible */}
+          {/* Left Button */}
           <button
             onClick={() => scroll('left')}
             className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-white hover:bg-white hover:text-black transition-all duration-300"
@@ -103,7 +104,7 @@ const LocationActivations = () => {
             <ChevronLeft size={18} strokeWidth={1.5} />
           </button>
 
-          {/* Right Button — always visible */}
+          {/* Right Button */}
           <button
             onClick={() => scroll('right')}
             className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-white hover:bg-white hover:text-black transition-all duration-300"
@@ -122,7 +123,9 @@ const LocationActivations = () => {
               {locations.map((item, index) => (
                 <motion.div
                   key={index}
-                  className="flex-shrink-0 snap-start w-[200px] md:w-[240px] h-[320px] relative rounded-[8px] overflow-hidden group/card cursor-pointer"
+                  className="flex-shrink-0 snap-start h-[320px] relative rounded-[8px] overflow-hidden group/card cursor-pointer"
+                  // calc: (100% of container - 3 gaps of 12px) / 4 cards
+                  style={{ width: 'calc((100% - 36px) / 4)' }}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
@@ -134,17 +137,20 @@ const LocationActivations = () => {
                     alt={item.title}
                     fill
                     className="object-cover transition-transform duration-700 group-hover/card:scale-105"
-                    sizes="(max-width: 768px) 200px, 240px"
+                    sizes="25vw"
                   />
 
-                  {/* Gradient — always present so text is readable */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  {/* Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
                   {/* Hover tint */}
                   <div className="absolute inset-0 bg-black/20 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
 
-                  {/* Content — always visible */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                  {/* Content — fixed height, top-aligned so all cards start text at same Y */}
+                  <div
+                    className="absolute left-0 right-0 bottom-0 p-5 flex flex-col justify-start"
+                    style={{ height: '110px' }}
+                  >
                     <h3 className="text-[17px] md:text-[19px] font-normal leading-[1.3] text-white mb-1">
                       {item.title}
                     </h3>
