@@ -9,6 +9,7 @@ import Assets from "@/lib/assests";
 import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import VideoHero from "@/components/sections/VideoHero";
+import GradientBackground from "@/components/GradientBackground";
 
 
 const assets = {
@@ -145,6 +146,7 @@ export default function HyperGramPage() {
       />
       {/* Technology Section */}
       <section className="p-24 md:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+        
         <div className="max-w-7xl mx-auto">
           <motion.div
             className="grid lg:grid-cols-2 gap-13 items-start"
@@ -214,6 +216,7 @@ export default function HyperGramPage() {
       </section>
 
       <section className="relative overflow-hidden py-5 md:py-10 px-6 md:px-12 lg:px-32 bg-[#141414]">
+        <GradientBackground />
         <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
         <div className="max-w-7xl mx-auto relative z-10">
@@ -362,6 +365,7 @@ export default function HyperGramPage() {
 
       {/* From In-House to Full House Section */}
       <section className="relative overflow-hidden py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-[#141414]">
+        <GradientBackground />
         <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
         <div className="max-w-7xl mx-auto relative z-10">

@@ -71,6 +71,7 @@ export default function KeyBenefits() {
 
   return (
     <section className="pt-4 pb-4 md:pt-6 md:pb-6 px-4 md:px-8 lg:px-12 bg-background overflow-hidden">
+      
       <div className="max-w-7xl mx-auto rounded-2xl bg-[#EBEBEB] relative overflow-hidden shadow-sm">
 
         <div className="px-5 sm:px-8 md:px-10 pt-6 sm:pt-8 md:pt-8 relative z-10">

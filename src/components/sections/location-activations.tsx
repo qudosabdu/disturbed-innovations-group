@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Assets from '@/lib/assests';
 import { motion } from 'framer-motion';
+import GradientBackground from '../GradientBackground';
 
 interface LocationCardProps {
   title: string;
@@ -60,6 +61,7 @@ const LocationActivations = () => {
 
   return (
     <section className="bg-dark-section py-12 md:py-24 overflow-hidden text-white relative">
+      <GradientBackground />
       {/* Overlay from Top Right */}
       <div
         className="absolute inset-0 pointer-events-none"
