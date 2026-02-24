@@ -8,6 +8,7 @@ import { ArrowRight, ArrowLeft } from "lucide-react";
 import Assets from "@/lib/assests";
 import { sub } from "date-fns";
 import VideoHero from "@/components/sections/VideoHero";
+import GradientBackground from "@/components/GradientBackground";
 
 const showcaseItems = [
   {
@@ -333,7 +334,7 @@ export default function StudioPage() {
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
-        
+        <GradientBackground />
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div className="text-center mb-16" variants={processSection} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
             <motion.span variants={processHeading} className="label-caps text-white font-medium text-[13px] mb-4 block tracking-[0.2em]">OUR PROCESS</motion.span>

@@ -7,6 +7,7 @@ import Footer from "@/components/sections/footer";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Assets from "@/lib/assests";
 import LocationActivationsAbout from "@/components/sections/LocationActivationsAbout";
+import GradientBackground from "@/components/GradientBackground";
 
 const stats = [
   { value: "35+", label: "Years Experience" },
@@ -198,7 +199,7 @@ export default function AboutPage() {
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
-
+        <GradientBackground />
         <motion.div
           className="max-w-7xl mx-auto relative z-10"
           variants={statsContainer}
