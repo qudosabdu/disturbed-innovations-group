@@ -73,7 +73,7 @@ export default function KeyBenefits() {
     <section className="pt-4 pb-4 md:pt-6 md:pb-6 px-4 md:px-8 lg:px-12 bg-background overflow-hidden">
       <div className="max-w-7xl mx-auto rounded-2xl bg-[#EBEBEB] relative overflow-hidden shadow-sm">
 
-        <div className="px-5 sm:px-8 md:px-10 pt-6 sm:pt-8 md:pt-10 relative z-10">
+        <div className="px-5 sm:px-8 md:px-10 pt-6 sm:pt-8 md:pt-8 relative z-10">
 
           {/* Header */}
           <motion.div
@@ -110,14 +110,14 @@ export default function KeyBenefits() {
               <div className="h-[300px] sm:h-[380px] lg:h-auto w-full flex justify-center items-end overflow-hidden lg:overflow-visible">
                 <div className="relative flex items-end">
                   {/* Back phone */}
-                  <div className="relative z-10 translate-y-8 sm:translate-y-12 md:translate-y-16 lg:translate-y-20">
+                  <div className="relative z-10 translate-y-8 sm:translate-y-12 md:translate-y-16 lg:translate-y-24">
                     <IPhoneMockup
                       src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-santa-stand-C5s6VnBA-5.jpg"
                       alt="Santa hologram activation at Kings Cross"
                     />
                   </div>
                   {/* Front phone */}
-                  <div className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-300 translate-y-20 sm:translate-y-24 md:translate-y-28 lg:translate-y-32">
+                  <div className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-300 translate-y-20 sm:translate-y-24 md:translate-y-28 lg:translate-y-36">
                     <IPhoneMockup
                       src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-luxe-watch-BrGmnyPJ-6.jpg"
                       alt="Luxury watch hologram display"
