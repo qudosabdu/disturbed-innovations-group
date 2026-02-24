@@ -7,6 +7,7 @@ import Assets from '@/lib/assests';
 import BrandServicesSection from './brand-services-section';
 import FloatingSpotlight from '../FloatingSpotlight';
 import { motion } from 'framer-motion';
+import GradientBackground from '../GradientBackground';
 
 const Philosophy = () => {
   const approachCards = [
@@ -58,7 +59,7 @@ const Philosophy = () => {
         className="bg-[#0F0F0F] py-14 md:py-24 px-6 md:px-12 relative overflow-hidden" 
         style={{ perspective: '300px' }}
       >
-        <FloatingSpotlight 
+        {/* <FloatingSpotlight 
           color1="#00D9FF" 
           color2="#00D9FF99"
           duration1={45}
@@ -66,7 +67,9 @@ const Philosophy = () => {
           size1={400}
           size2={450}
           blur={40}
-        />
+        /> */}
+
+        <GradientBackground />
 
         <div className="max-w-[1280px] mx-auto relative z-10">
           <motion.div
