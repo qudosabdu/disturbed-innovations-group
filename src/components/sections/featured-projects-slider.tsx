@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import Image, { StaticImageData } from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import Assets from "@/lib/assests";
@@ -48,6 +48,20 @@ const projects: Project[] = [
 
 export default function FeaturedProjectsSlider() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [isTablet, setIsTablet] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 768px) and (max-width: 1280px)');
+    const onChange = (e: MediaQueryListEvent | MediaQueryList) => setIsTablet('matches' in e ? e.matches : mq.matches);
+    setIsTablet(mq.matches);
+    if ('addEventListener' in mq) mq.addEventListener('change', onChange as any);
+    else mq.addListener(onChange as any);
+    return () => {
+      if ('removeEventListener' in mq) mq.removeEventListener('change', onChange as any);
+      else mq.removeListener(onChange as any);
+    };
+  }, []);
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -112,7 +126,7 @@ export default function FeaturedProjectsSlider() {
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}
-                className="flex-shrink-0 snap-start w-[80%] md:w-[calc(25%-15px)]"
+                className="flex-shrink-0 snap-start w-full md:w-[calc(25%-15px)]"
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -126,19 +140,22 @@ export default function FeaturedProjectsSlider() {
                       alt={project.title}
                       fill
                       className="object-cover transition-transform duration-700 ease-in-out group-hover/card:scale-105"
-                      sizes="(max-width: 768px) 80vw, 25vw"
+                      sizes="(max-width: 768px) 100vw, 25vw"
                     />
                     {/* Dark gradient at bottom */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent pointer-events-none" />
                     {/* Tag pill */}
                     <div className="absolute top-4 left-4 z-10">
-                      <span className="px-3 py-1.5 text-[11px] font-medium rounded-full bg-white/90 backdrop-blur-sm text-[#141414] shadow-sm">
+                      <span
+                        className="px-3 py-1.5 text-[11px] font-medium rounded-full bg-white/90 backdrop-blur-sm text-[#141414] shadow-sm"
+                        style={{ fontSize: isTablet ? '8px' : undefined }}
+                      >
                         {project.tag}
                       </span>
                     </div>
                   </div>
                   {/* Title */}
-                  <h3 className="text-[15px] md:text-[17px] font-semibold text-[#141414] group-hover/card:text-[#737373] transition-colors duration-300 leading-snug">
+                  <h3 className="text-[15px] md:text-sm lg:text-[17px] font-semibold text-[#141414] group-hover/card:text-[#737373] transition-colors duration-300 leading-snug">
                     {project.title}
                   </h3>
                 </a>

@@ -21,18 +21,18 @@ const ProjectCard = ({ title, description, image, tags, href, additionalImages }
       <div className="flex gap-2 mb-3 justify-center h-[48px] items-center">
         {additionalImages && additionalImages.length > 0 ? (
           additionalImages.map((img, index) => (
-            <div key={index} className="w-[281px] h-[48px] flex items-center justify-center flex-shrink-0">
+            <div key={index} className="w-[281px] sm:w-[281px] md:w-[200px] lg:w-[281px] h-[36px] sm:h-[40px] md:h-[48px] flex items-center justify-center flex-shrink-0">
               <Image
                 src={img}
                 alt={`Additional image ${index + 1}`}
                 width={281}
                 height={48}
-                className="object-contain"
+                className="object-contain w-full h-full"
               />
             </div>
           ))
         ) : (
-          <div className="w-[281px] h-[48px]" />
+          <div className="w-[140px] sm:w-[180px] md:w-[220px] lg:w-[281px] h-[36px] sm:h-[40px] md:h-[48px]" />
         )}
       </div>
       <div className="relative aspect-[4/3] rounded-lg overflow-hidden mb-5">

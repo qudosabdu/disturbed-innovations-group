@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import Assets from "@/lib/assests";
+import GradientBackground from "@/components/GradientBackground";
 
 const projectsData: Record<string, {
   title: string;
@@ -323,7 +324,7 @@ export default function ProjectDetailPage() {
         <div className="max-w-7xl mx-auto relative z-10">
           <a
             href="/work"
-            className="inline-flex items-center gap-2 text-sm text-[#71717A] hover:text-[#0A0A0A] transition-colors mb-10"
+            className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-10"
           >
             <span>&larr;</span> Back to Projects
           </a>
@@ -342,16 +343,16 @@ export default function ProjectDetailPage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true, amount: 0.3 }}
             >
-              <span className="inline-block px-3 py-1.5 text-[11px] font-semibold tracking-[0.15em] text-[#141414] bg-[#1414141A]/10 rounded-full mb-6">
+              <span className="inline-block px-3 py-1.5 text-sm font-normal tracking-[0.1em] text-[#141414] bg-[#141414]/10 rounded-full mb-6">
                 {project.category}
               </span>
-              <h1 className="text-4xl md:text-5xl font-normal tracking-tight text-[#0A0A0A] leading-[1.1] mb-4">
+              <h1 className="text-3xl md:text-4xl font-normal tracking-tight text-[#141414] leading-[1.1] mb-4">
                 {project.title}
               </h1>
-              <p className="text-[#737373] text-lg font-normal leading-relaxed mb-8 max-w-md">
+              <p className="text-[#737373] text-sm md:text-xl font-normal leading-relaxed mb-8 max-w-md">
                 {project.tagline}
               </p>
-              <div className="flex flex-wrap items-center gap-6 text-sm text-[#71717A]">
+              <div className="flex flex-wrap items-center gap-6 text-xs md:text-sm text-[#737373]">
                 <span className="flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users-round-icon lucide-users-round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
                   {project.client}
@@ -387,6 +388,7 @@ export default function ProjectDetailPage() {
 
       {/* Video Section */}
       <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#0F0F0F] text-white">
+        {/* <GradientBackground /> */}
         <motion.div 
           className="max-w-4xl mx-auto text-center mb-10"
           initial={{ opacity: 0, y: 30 }}
@@ -394,11 +396,11 @@ export default function ProjectDetailPage() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <p className="label-caps text-[#FFFFFFB2]/70 text-xs font-normal mb-2 tracking-[0.2em]">PROJECT VIDEO</p>
+          <p className="label-caps text-[#FFFFFF]/70 text-xs font-normal mb-2 tracking-[0.2em]">PROJECT VIDEO</p>
           <h2 className="text-3xl md:text-5xl font-normal tracking-tight mb-4">
             Watch the Experience
           </h2>
-          <p className="text-[#A1A1AA] text-lg font-light max-w-lg mx-auto leading-relaxed">
+          <p className="text-[#FFFFFF]/70 text-base md:text-lg font-light max-w-lg mx-auto leading-relaxed">
             See how we brought this campaign to life. Watch the full video to experience the incredible results we achieved for {project.client}.
           </p>
         </motion.div>
@@ -441,7 +443,7 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Stats */}
-      <section className="py-16 px-6 md:px-12 lg:px-24 bg-white border-b border-black/5">
+      <section className="py-6 md:py-16 px-6 md:px-12 lg:px-24 bg-white border-b border-black/5">
         <motion.div 
           className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -457,15 +459,15 @@ export default function ProjectDetailPage() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               viewport={{ once: true, amount: 0.3 }}
             >
-              <p className="text-3xl md:text-4xl font-normal tracking-tight text-[#141414]">{stat.value}</p>
-              <p className="text-sm text-[#737373] font-normal mt-1">{stat.label}</p>
+              <p className="text-xl md:text-4xl font-normal tracking-tight text-[#141414]">{stat.value}</p>
+              <p className="text-xs md:text-sm text-[#737373] font-normal mt-1">{stat.label}</p>
             </motion.div>
           ))}
         </motion.div>
       </section>
 
       {/* Overview + Sidebar */}
-      <section className="py-16 px-6 md:px-12 lg:px-24 bg-white">
+      <section className="py-6 md:py-16 px-6 md:px-12 lg:px-24 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-16">
           {/* Left: Content */}
           <motion.div
@@ -474,13 +476,13 @@ export default function ProjectDetailPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true, amount: 0.3 }}
           >
-            <h3 className="text-2xl font-normal text-[#141414] mb-4">Overview</h3>
+            <h3 className="text-xl md:text-2xl font-normal text-[#141414] mb-4">Overview</h3>
             <p className="text-[#737373] text-lg font-normal leading-relaxed mb-10">
               {project.overview}
             </p>
 
             <h4 className="text-xl font-normal text-[#141414] mb-3">The Challenge</h4>
-            <p className="text-[#737373] text-lg font-noraml leading-relaxed mb-8">
+            <p className="text-[#737373] text-base md:text-lg font-noraml leading-relaxed mb-8">
               {project.challenge}
             </p>
 
@@ -507,13 +509,13 @@ export default function ProjectDetailPage() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true, amount: 0.3 }}
           >
-            <div className="bg-[#FAFAFA] rounded-2xl p-6 border border-black/5">
-              <h4 className="text-sm font-semibold text-[#0A0A0A] mb-4">Technologies Used</h4>
-              <div className="flex flex-wrap gap-2 mb-6">
+            <div className=" rounded-2xl p-6 border border-black/5">
+              <h4 className="text-sm font-semibold text-[#141414] mb-4">Technologies Used</h4>
+              <div className="flex  flex-wrap gap-2 mb-6">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 text-[12px] font-medium text-[#52525B] bg-white border border-black/10 rounded-full"
+                    className="px-3 py-1.5 text-[12px] font-medium text-[#141414] bg-[#141414]/10 border border-[#FFFFFF]/80 rounded-full"
                   >
                     {tech}
                   </span>
@@ -583,7 +585,7 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Prev / Next Navigation */}
-      <section className="py-10 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
+      <section className="py-6 md:py-10 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
         <motion.div 
           className="max-w-7xl mx-auto flex items-center justify-between"
           initial={{ opacity: 0, y: 20 }}
@@ -598,7 +600,7 @@ export default function ProjectDetailPage() {
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             <div>
               <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Previous</p>
-              <p className="font-normal text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.prevProject.title}</p>
+              <p className="font-normal text-sm md:text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.prevProject.title}</p>
             </div>
           </a>
           <a
@@ -607,7 +609,7 @@ export default function ProjectDetailPage() {
           >
             <div>
               <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Next</p>
-              <p className="font-normal text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.nextProject.title}</p>
+              <p className="font-normal text-sm md:text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.nextProject.title}</p>
             </div>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
@@ -615,7 +617,7 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#F5F3FF] border-t border-black/5">
+      <section className="py-10 md:py-20 px-6 md:px-12 lg:px-24 bg-[#F5F3FF] border-t border-black/5">
         <motion.div 
           className="max-w-2xl mx-auto text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -623,10 +625,10 @@ export default function ProjectDetailPage() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <h2 className="text-2xl md:text-4xl font-normal tracking-tight text-[#141414] mb-3">
+          <h2 className="text-xl md:text-4xl font-normal tracking-tight text-[#141414] mb-3">
             Want similar results for your brand?
           </h2>
-          <p className="text-[#737373] text-lg font-normal mb-8">
+          <p className="text-[#737373] md:text-lg font-normal mb-8">
             Let&apos;s create an unforgettable experience together
           </p>
           <div className="flex items-center justify-center gap-4">

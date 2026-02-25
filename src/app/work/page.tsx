@@ -171,7 +171,7 @@ export default function WorkPage() {
         />
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.p 
-            className="label-caps text-[#71717A]  mb-6 tracking-[0.2em]"
+            className="label-caps text-[#737373] mb-4 tracking-[0.1em] text-xs lg:text-sm font-normal"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -179,7 +179,7 @@ export default function WorkPage() {
             PORTFOLIO
           </motion.p>
           <motion.h1 
-            className="text-4xl md:text-5xl lg:text-[56px] font-normal tracking-tight text-[#0A0A0A] leading-[1.1] mb-5"
+            className="text-3xl md:text-5xl lg:text-6xl font-light tracking-tight text-[#141414] leading-[1.1] mb-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -187,7 +187,7 @@ export default function WorkPage() {
             Projects that make an impact
           </motion.h1>
           <motion.p 
-            className="text-[#71717A] text-base md:text-lg font-light max-w-xl mx-auto"
+            className="text-[#737373] text-xs md:text-base lg:text-[17px] font-normal max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
@@ -199,15 +199,18 @@ export default function WorkPage() {
 
       {/* Filter Tabs */}
       <section className="py-8 px-6 md:px-12 lg:px-32 bg-white border-b border-black/5">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3">
+        <div
+          className="max-w-7xl mx-auto flex flex-nowrap items-center md:justify-center gap-3 overflow-x-auto touch-pan-x"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+        >
           {categories.map((cat, index) => (
             <motion.button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`flex-shrink-0 whitespace-nowrap px-3 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm rounded-full font-normal transition-all duration-300 ${
                 activeCategory === cat
-                  ? "bg-[#0A0A0A] text-white"
-                  : "bg-[#F4F4F5] text-[#71717A] hover:bg-[#E4E4E7] hover:text-[#0A0A0A]"
+                  ? "bg-[#141414] text-white"
+                  : "bg-[#F4F4F5] text-[#737373] hover:bg-[#E4E4E7] hover:text-[#0A0A0A]"
               }`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -250,7 +253,7 @@ export default function WorkPage() {
                   </h3>
 
                   {/* Description */}
-                  <p className="text-sm text-[#71717A] font-light leading-relaxed mb-3">
+                  <p className="text-sm text-[#737373] font-light leading-relaxed mb-4">
                     {project.description}
                   </p>
 
@@ -259,7 +262,7 @@ export default function WorkPage() {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 text-xs font-normal text-[#737373]/60  bg-[#F4F4F5] rounded-full"
+                        className="px-3 py-1 text-xs font-normal text-[#141414]/70  rounded-full border border-[#E6E6E6]"
                       >
                         {tag}
                       </span>
@@ -286,12 +289,12 @@ export default function WorkPage() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-base font-medium text-[#0A0A0A] mb-1 tracking-tight">
+                  <h3 className="text-base font-medium text-[#141414] mb-1 tracking-tight">
                     {project.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-sm text-[#71717A] font-light leading-relaxed mb-3">
+                  <p className="text-sm text-[#737373] font-light leading-relaxed mb-4">
                     {project.description}
                   </p>
 

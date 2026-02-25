@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Assets from '@/lib/assests';
@@ -52,12 +52,28 @@ const LocationActivations = () => {
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
       const { scrollLeft, clientWidth } = scrollRef.current;
-      // Scroll by roughly one card width (1/4 of container)
-      const cardWidth = clientWidth / 4;
+      // Scroll by one card width: full container on mobile, quarter on desktop
+      const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 767.98px)').matches;
+      const cardWidth = isMobile ? clientWidth : clientWidth / 4;
       const scrollTo = direction === 'left' ? scrollLeft - cardWidth : scrollLeft + cardWidth;
       scrollRef.current.scrollTo({ left: scrollTo, behavior: 'smooth' });
     }
   };
+
+  // optional: track mobile to toggle UI if needed in future
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 767.98px)');
+    const onChange = (e: MediaQueryListEvent | MediaQueryList) => setIsMobile('matches' in e ? e.matches : mq.matches);
+    setIsMobile(mq.matches);
+    if ('addEventListener' in mq) mq.addEventListener('change', onChange as any);
+    else mq.addListener(onChange as any);
+    return () => {
+      if ('removeEventListener' in mq) mq.removeEventListener('change', onChange as any);
+      else mq.removeListener(onChange as any);
+    };
+  }, []);
 
   return (
     <section className="bg-dark-section py-12 md:py-24 overflow-hidden text-white relative">
@@ -125,9 +141,7 @@ const LocationActivations = () => {
               {locations.map((item, index) => (
                 <motion.div
                   key={index}
-                  className="flex-shrink-0 snap-start h-[320px] relative rounded-[8px] overflow-hidden group/card cursor-pointer"
-                  // calc: (100% of container - 3 gaps of 12px) / 4 cards
-                  style={{ width: 'calc((100% - 36px) / 4)' }}
+                  className="flex-shrink-0 snap-start h-[320px] relative rounded-[8px] overflow-hidden group/card cursor-pointer w-full md:w-[calc((100%_-_36px)_/_4)]"
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}

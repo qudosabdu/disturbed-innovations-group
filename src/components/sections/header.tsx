@@ -40,10 +40,10 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
 
   return (
     <header
-      className={`fixed top-0 left-[15.5px] right-[15.5px] z-50 transition-all duration-500 border-b rounded-bl-lg rounded-br-lg ${
+      className={`fixed top-0 left-[15.5px] right-[15.5px] z-50 transition-all duration-500 rounded-bl-lg rounded-br-lg ${
         forceWhiteBg || isScrolled 
-          ? "bg-[#FFFFFFF2] backdrop-blur-md py-4 border-black/5" 
-          : "bg-transparent py-6 border-white/10"
+          ? "bg-[#FFFFFFF2] backdrop-blur-md py-4 border-black/5 header--light" 
+          : "bg-transparent py-6 border-white/10 header--dark"
       }`}
     >
       <div className="section-padding flex items-center justify-between px-6 md:px-32">
@@ -52,8 +52,8 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
           <Image
             src={forceWhiteBg || isScrolled ? Assets.LogoWhite : Assets.logo}
             alt="Logo"
-            width={120}
-            height={40}
+            width={188}
+            height={76}
             className="transition-transform duration-700 group-hover:scale-105"
           />
         </Link>
@@ -65,8 +65,8 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
             <div key={link.label}>
               <a
                 href={link.href}
-                className={`text-[14px] font-normal tracking-normal transition-colors duration-300 relative link-animated ${
-                  forceWhiteBg || isScrolled ? "text-black/70 hover:text-black" : "text-white/70 hover:text-white"
+                className={`text-sm font-normal tracking-normal transition-colors duration-300 relative link-animated ${
+                  forceWhiteBg || isScrolled ? "text-[#141414]/70 hover:text-black" : "text-white/70 hover:text-white"
                 }`}
                 style={{ fontFamily: 'var(--font-body)' }}
               >
@@ -159,8 +159,15 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
           height: 1px;
           bottom: -4px;
           left: 0;
-          background-color: #FFFFFF;
           transition: width 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .header--light .link-animated::after {
+          background-color: #141414;
+        }
+
+        .header--dark .link-animated::after {
+          background-color: #FFFFFF;
         }
 
         .link-animated:hover::after {

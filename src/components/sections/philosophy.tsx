@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Assets from '@/lib/assests';
@@ -51,6 +51,36 @@ const Philosophy = () => {
     },
   ];
 
+  const [isMobile, setIsMobile] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 767.98px)');
+    const onChange = (e: MediaQueryListEvent | MediaQueryList) => setIsMobile('matches' in e ? e.matches : mq.matches);
+    setIsMobile(mq.matches);
+    if ('addEventListener' in mq) mq.addEventListener('change', onChange as any);
+    else mq.addListener(onChange as any);
+    return () => {
+      if ('removeEventListener' in mq) mq.removeEventListener('change', onChange as any);
+      else mq.removeListener(onChange as any);
+    };
+  }, []);
+
+  // scroll to activeIndex when it changes
+  useEffect(() => {
+    if (!containerRef.current) return;
+    containerRef.current.scrollTo({ left: activeIndex * containerRef.current.offsetWidth, behavior: 'smooth' });
+  }, [activeIndex]);
+
+  // auto-advance on mobile every 3s
+  useEffect(() => {
+    if (!isMobile) return;
+    const id = setInterval(() => setActiveIndex((p) => (p + 1) % approachCards.length), 3000);
+    return () => clearInterval(id);
+  }, [isMobile]);
+
   return (
     <div className="w-full">
 
@@ -90,34 +120,65 @@ const Philosophy = () => {
             </p>
           </motion.div>
 
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            {approachCards.map((card, index) => (
-              <motion.div
-                key={index}
-                className="bg-white/5 backdrop-blur-[12px] border border-white/10 p-10 rounded-[16px] flex flex-col items-start transition-all duration-300 hover:bg-white/10"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
+          {isMobile ? (
+            <div className="w-full">
+              <div
+                ref={containerRef}
+                className="flex overflow-hidden w-full snap-x snap-mandatory touch-pan-x"
+                style={{ scrollbarWidth: 'none' }}
               >
-                <div className="w-[40px] h-[40px] rounded-full bg-[#383838] flex items-center justify-center mb-8 border border-white/10">
-                  {card.icon}
-                </div>
-                <h3 className="text-lg font-normal text-white mb-3">
-                  {card.title}
-                </h3>
-                <p className="text-sm font-light text-[#FFFFFF99] leading-[1.6]">
-                  {card.description}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
+                {approachCards.map((card, index) => (
+                  <div key={index} className="flex-shrink-0 w-full snap-center px-6">
+                    <div className="bg-white/5 backdrop-blur-[12px] border border-white/10 p-8 rounded-[16px] flex flex-col items-start">
+                      <div className="w-[40px] h-[40px] rounded-full bg-[#383838] flex items-center justify-center mb-6 border border-white/10">
+                        {card.icon}
+                      </div>
+                      <h3 className="text-lg font-normal text-white mb-2">{card.title}</h3>
+                      <p className="text-sm font-light text-[#FFFFFF99] leading-[1.6]">{card.description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-center gap-2 mt-4">
+                {approachCards.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setActiveIndex(index)}
+                    className={`h-[5px] rounded-full transition-all duration-300 ${
+                      activeIndex === index ? 'bg-[#737373] w-5' : 'bg-[#737373] w-[5px]'
+                    }`}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+          ) : (
+            <motion.div
+              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              {approachCards.map((card, index) => (
+                <motion.div
+                  key={index}
+                  className="bg-white/5 backdrop-blur-[12px] border border-white/10 p-10 rounded-[16px] flex flex-col items-start transition-all duration-300 hover:bg-white/10"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <div className="w-[40px] h-[40px] rounded-full bg-[#383838] flex items-center justify-center mb-8 border border-white/10">
+                    {card.icon}
+                  </div>
+                  <h3 className="text-lg font-normal text-white mb-3">{card.title}</h3>
+                  <p className="text-sm font-light text-[#FFFFFF99] leading-[1.6]">{card.description}</p>
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
         </div>
       </section>
 

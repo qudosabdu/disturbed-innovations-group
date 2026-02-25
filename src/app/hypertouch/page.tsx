@@ -402,7 +402,7 @@ export default function HypertouchPage() {
                             {Array.from({ length: 3 }, (_, i) => assets.gallery[(galleryIndex + i) % assets.gallery.length]).map((img, i) => (
                                 <motion.div
                                     key={i}
-                                    className="rounded-2xl overflow-hidden aspect-[4/3]"
+                                    className={`rounded-2xl overflow-hidden aspect-[4/3] ${i > 0 ? 'hidden sm:block' : ''}`}
                                     variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }}
                                 >
                                     <img

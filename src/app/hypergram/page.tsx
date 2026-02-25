@@ -145,7 +145,7 @@ export default function HyperGramPage() {
         description="Revolutionary 3D experiences with holographic content — no screens required."
       />
       {/* Technology Section */}
-      <section className="p-24 md:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+      <section className="p-10 md:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -165,11 +165,11 @@ export default function HyperGramPage() {
                 TECHNOLOGY
               </span>
               <h2 className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
-                8K Ultra-HD<br />
-                Holographic<br />
+                8K Ultra-HD <br className="hidden md:block"/>
+                Holographic <br className="hidden md:block"/>
                 Displays
               </h2>
-              <p className="text-[#737373] text-lg leading-relaxed font-normal mb-4 max-w-md">
+              <p className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-4 max-w-md">
                 HyperGram is a full 360° experience, utilizing the latest
                 evolvement in holographic technology. Our experiences use
                 ultra-HD 8K picture quality holographic projections that work
@@ -180,16 +180,16 @@ export default function HyperGramPage() {
               {/* Feature Grid */}
               <div className="grid grid-cols-2 gap-x-8 gap-y-3 mb-10">
                 {features.map((f, i) => (
-                  <div key={i} className="flex items-center gap-3 rounded-full ">
-                    <Check size={14} className="flex-shrink-0 rounded-full p-1 bg-[#141414]/10 text-[#141414]" strokeWidth={2} />
-                    <span className="text-sm text-[#737373] font-normal">{f.text}</span>
+                  <div key={i} className="flex items-center gap-1 md:gap-3 rounded-full ">
+                    <Check size={14} className="flex-shrink-0 rounded-full md:p-1 bg-[#141414]/10 text-[#141414]" strokeWidth={2} />
+                    <span className="text-xs md:text-sm text-[#737373] font-normal">{f.text}</span>
                   </div>
                 ))}
               </div>
 
               <a
                 href="/contact"
-                className="btn-primary font-normal text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full font-medium transition-all border-[#1414141A]/10 border-2"
+                className=" font-normal border-[#141414]/10 text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full  transition-all border-2"
               >
                 Contact Us
               </a>
@@ -229,13 +229,13 @@ export default function HyperGramPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true, amount: 0.3 }}
           >
-            <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-4 block">
+            <span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-4 block">
               APPLICATIONS
             </span>
-            <h2 className="text-3xl text-white md:text-5xl font-medium leading-[1.15] tracking-tight mb-4">
+            <h2 className="text-2xl text-white md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
               Unlimited possibilities
             </h2>
-            <p className="text-[#737373] text-[17px] font-normal max-w-lg mx-auto leading-relaxed">
+            <p className="text-[#FFFFFF] text-sm md:text-[17px] font-normal max-w-lg mx-auto leading-relaxed">
               With no boundaries and unlimited potential for 3D projects, we will transport you
               into new worlds of creative exploration.
             </p>
@@ -262,7 +262,7 @@ export default function HyperGramPage() {
                 {applications.map((app, i) => (
                   <button
                     key={i}
-                    className="text-left py-5 border-b border-[#E6E6E6] transition-all duration-300 text-[#71717A] hover:text-[#FFFFFF]"
+                    className="text-left py-5 border-b border-[#E6E6E6] transition-all duration-300 text-[#FFFFFF] hover:text-[#737373]"
                   >
                     <span className="text-lg">{app}</span>
                   </button>
@@ -288,7 +288,7 @@ export default function HyperGramPage() {
       </section>
 
       {/* Gallery Section */}
-      <section className="relative py-24 md:py-32 px-6 md:px-12 lg:px-24">
+      <section className="relative py-10 md:py-32 px-6 md:px-12 lg:px-24">
         <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #F3E8FF 100%)", zIndex: 0 }}></div>
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
@@ -298,13 +298,13 @@ export default function HyperGramPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true, amount: 0.3 }}
           >
-            <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block">
+            <span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block">
               GALLERY
             </span>
-            <h2 className="text-3xl md:text-5xl font-light text-[#141414] leading-[1.15] tracking-tight mb-2">
+            <h2 className="text-2xl md:text-5xl font-light text-[#141414] leading-[1.15] tracking-tight mb-2">
               Our Work in Action
             </h2>
-            <p className="text-[#737373] text-lg font-normal max-w-2xl mx-auto leading-relaxed">
+            <p className="text-[#737373] text-sm md:text-lg font-normal max-w-2xl mx-auto leading-relaxed">
               Explore our portfolio of breathtaking holographic installations and experiences.
             </p>
           </motion.div>
@@ -332,7 +332,7 @@ export default function HyperGramPage() {
               {Array.from({ length: 3 }, (_, i) => assets.gallery[(galleryIndex + i) % assets.gallery.length]).map((img, i) => (
                 <motion.div
                   key={i}
-                  className="rounded-2xl overflow-hidden aspect-[4/3]"
+                  className={`rounded-2xl overflow-hidden aspect-[4/3] ${i > 0 ? 'hidden sm:block' : ''}`}
                   variants={{
                     hidden: { opacity: 0, y: 20 },
                     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
@@ -365,7 +365,7 @@ export default function HyperGramPage() {
       </section>
 
       {/* From In-House to Full House Section */}
-      <section className="relative overflow-hidden py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-[#141414]">
+      <section className="relative overflow-hidden py-10  md:py-32 px-6 md:px-12 lg:px-24 bg-[#141414]">
         
         <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
@@ -385,12 +385,12 @@ export default function HyperGramPage() {
               viewport={{ once: true, amount: 0.3 }}
             >
               <h2 className="text-3xl md:text-5xl text-white font-light leading-[1.15] tracking-tight mb-8">
-                From in-house<br />
+                From in-house<br className="hidden md:block"/>
                 to full house
               </h2>
               <a
                 href="/contact"
-                className="inline-flex items-center gap-2 text-sm font-medium text-white hover:opacity-70 transition-opacity"
+                className="inline-flex items-center gap-2 text-sm font-medium text-white hover:opacity-70 transition-opacity px-6 py-3 rounded-full border border-white/20"
               >
                 Work with us
                 <ArrowRight size={14} />

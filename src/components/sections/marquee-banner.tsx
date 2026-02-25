@@ -13,29 +13,50 @@ const MarqueeBanner = () => {
 
   return (
     <motion.section 
-      className="bg-[#0A0A0A] py-4 overflow-hidden border-y border-white/10"
+      className="bg-[#0A0A0A] py-3 sm:py-4 overflow-hidden border-y border-white/10"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
     >
-      <div className="flex justify-center whitespace-nowrap items-center gap-8">
+      <div className="marquee-scroll px-3 sm:px-4">
         {marqueeItems.map((item, index) => (
           <React.Fragment key={index}>
-            <span 
-              className="text-[#FFFFFF] text-[14px] font-medium tracking-[0.15em] uppercase leading-none"
+           
+            {index < marqueeItems.length && (
+              <span className="marquee-item text-[#FFFFFF] text-[12px] sm:text-[13px] md:text-[14px] font-medium tracking-[0.06em] uppercase leading-none inline-block px-1">
+                ★
+              </span>
+            )}
+
+             <span
+              className="marquee-item text-[#FFFFFF] text-[12px] sm:text-[13px] md:text-[14px] font-medium tracking-[0.06em] uppercase leading-none inline-block px-3"
               style={{ fontFamily: 'var(--font-display)' }}
             >
               {item}
             </span>
-            {index < marqueeItems.length - 1 && (
-              <span className="text-[#FFFFFF] text-[14px] font-medium tracking-[0.15em] uppercase leading-none">
-                ★
-              </span>
-            )}
           </React.Fragment>
         ))}
       </div>
+      <style jsx global>{`
+        .marquee-scroll {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          white-space: nowrap;
+          scrollbar-width: none; /* Firefox */
+        }
+
+        .marquee-scroll::-webkit-scrollbar {
+          display: none; /* Safari and Chrome */
+        }
+
+        .marquee-item {
+          flex: 0 0 auto;
+        }
+      `}</style>
     </motion.section>
   );
 };

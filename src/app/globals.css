@@ -171,7 +171,7 @@
   .dark {
     --background: #0F0F0F;
     --foreground: #FFFFFF;
-    --card: #1A1A1A;
+    --card: #141414;
     --card-foreground: #FFFFFF;
     --popover: #0F0F0F;
     --popover-foreground: #FFFFFF;
@@ -180,7 +180,7 @@
     --secondary: #27272A;
     --secondary-foreground: #FFFFFF;
     --muted: #27272A;
-    --muted-foreground: #A1A1AA;
+    --muted-foreground: #737373;
     --accent: #27272A;
     --accent-foreground: #FFFFFF;
     --destructive: #7F1D1D;

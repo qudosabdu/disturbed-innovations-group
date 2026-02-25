@@ -7,7 +7,7 @@ import { motion } from 'framer-motion';
 
 const benefits = [
   {
-    title: "Drive Brand Awareness",
+    title: "Disrupting Attention. Driving Impact.",
     description: "Disturbed Innovations Group, Also Know Worldwide As Disturbed Media Group, Are A Full Service Marketing And Media Agency. Combining Over 35 Years Of Experience In Creating The Most Effective, Engaging & Disruptive Campaigns By Utilizing An Expansive Network Of Outdoor, Digital And Experiential Solutions. We Are The Go-To Guys When It Comes To Disturbing Consumers In A Competitive Ever-Changing World!"
   },
   {
@@ -87,7 +87,7 @@ export default function KeyBenefits() {
             <p className="text-xs uppercase tracking-[0.2em] font-medium mb-1 text-[#737373]">
               Key Benefits
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-[44px] leading-[1.2] font-normal text-[#141414]">
+            <h2 className="text-2xl md:text-4xl pb-4 lg:text-5xl leading-[1.2] font-normal text-[#141414]">
               Why Brands Choose Us
             </h2>
           </motion.div>
@@ -108,7 +108,7 @@ export default function KeyBenefits() {
                 bleed into the text below. On desktop (lg+): auto height
                 so the original bleed-off-bottom effect is preserved.
               */}
-              <div className="h-[300px] sm:h-[380px] w-full flex justify-center items-center lg:items-end overflow-hidden lg:overflow-visible">
+              <div className="h-[300px] sm:h-[380px] md:h-[440px] md:pb-8 md:pt-8 lg:pt-0 w-full flex justify-center items-center lg:items-end overflow-hidden md:overflow-visible">
                 <div className="relative flex items-end">
                   {/* Back phone */}
                   <div className="relative z-10 lg:translate-y-24">
