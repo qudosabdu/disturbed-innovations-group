@@ -180,22 +180,22 @@ export default function AboutPage() {
           whileInView="show"
           viewport={{ once: true, amount: 0.3 }}
         >
-          <motion.span variants={heroItem} className="label-caps text-[#737373] mb-4 block tracking-[0.2em]">
+          <motion.span variants={heroItem} className="label-caps text-[13px] font-medium text-[#737373] mb-4 block tracking-[0.1em]">
             OUR STORY
           </motion.span>
 
-          <motion.h1 variants={heroItem} className="text-[#141414] mb-6">
+          <motion.h1 variants={heroItem} className="text-[#141414] text-3xl md:text-4xl lg:text-6xl font-light mb-6">
             We help brands create unforgettable experiences
           </motion.h1>
 
-          <motion.p variants={heroItem} className="text-[#737373] text-base md:text-lg font-light max-w-md mx-auto leading-relaxed">
+          <motion.p variants={heroItem} className="text-[#737373] text-sm md:text-[17px] font-normal max-w-md mx-auto leading-relaxed">
             Strategise. Design. Execute.
           </motion.p>
         </motion.div>
       </section>
 
       {/* Our Story + Stats */}
-      <section className="relative py-24 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white overflow-hidden">
+      <section className="relative py-10 md:py-24 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white overflow-hidden">
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
@@ -208,10 +208,10 @@ export default function AboutPage() {
           viewport={{ once: true, amount: 0.25 }}
         >
           <div className="grid md:grid-cols-2 gap-16 items-start">
-            {/* Copy */}
+            
             <motion.div variants={statsItem}>
-              <h2 className="text-white font-light text-3xl md:text-6xl mb-6">Our Story</h2>
-              <div className="space-y-5 text-white font-normal text-base leading-relaxed">
+              <h2 className="text-white font-light text-2xl md:text-4xl lg:text-6xl mb-6">Our Story</h2>
+              <div className="space-y-5 text-white font-light lg:font-normal text-xs md:text-base leading-relaxed">
                 <p>
                   Disturbed Media Group is a sister company of Ingage Media, a full-service marketing and media agency. Combining over 35 years of experience creating the most effective, engaging, and disruptive campaigns by utilising an expansive network of outdoor, digital, and experiential solutions.
                 </p>
@@ -225,18 +225,18 @@ export default function AboutPage() {
             </motion.div>
 
             {/* Stats Grid */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4 md:mt-28">
               {stats.map((stat) => (
                 <motion.div
                   key={stat.label}
                   variants={statsItem}
-                  className="bg-[#F5F5F5] border border-[#E6E6E6] rounded-xl p-8 text-center"
+                  className="bg-[#F5F5F5] border border-[#E6E6E6] rounded-2xl  p-4 md:p-6 text-center"
                 >
                       <CountUp
                         value={stat.value}
-                        className="text-3xl md:text-4xl font-light text-[#141414] mb-2 tracking-tight"
+                        className="text-2xl md:text-4xl font-light text-[#141414] mb-2 tracking-tight"
                       />
-                  <div className="text-[#141414] text-sm font-normal">{stat.label}</div>
+                  <div className="text-[#141414] text-xs md:text-sm font-normal">{stat.label}</div>
                 </motion.div>
               ))}
             </div>
@@ -245,7 +245,7 @@ export default function AboutPage() {
       </section>
 
       {/* How We Work */}
-      <section className="py-24 px-6 md:px-12 lg:px-32" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+      <section className="py-10 md:py-24 px-6 md:px-12 lg:px-32" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         <motion.div
           className="max-w-7xl mx-auto"
           variants={workContainer}
@@ -254,8 +254,8 @@ export default function AboutPage() {
           viewport={{ once: true, amount: 0.25 }}
         >
           <motion.div variants={workItem} className="text-center mb-16">
-            <span className="label-caps text-[#737373] font-medium text-[13px] mb-4 block tracking-[0.2em]">OUR APPROACH</span>
-            <h2 className="text-[#141414] font-light text-6xl">How We Work</h2>
+            <span className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.1em]">OUR APPROACH</span>
+            <h2 className="text-[#141414] font-light text-2xl md:text-4xl lg:text-5xl">How We Work</h2>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-16 items-start">
@@ -270,7 +270,7 @@ export default function AboutPage() {
                   onFocus={() => setHoveredStep(step.title)}
                   onBlur={() => setHoveredStep(null)}
                   tabIndex={0}
-                  className="pb-8 pt-6 border-b border-[#141414]/10 text-3xl text-[#141414] relative"
+                  className="pb-2 pt-4 md:pt-6 border-b border-[#141414]/10 text-lg md:text-3xl text-[#141414] relative"
                 >
                   {step.title}
 

@@ -82,7 +82,7 @@ const LocationActivationsAbout = () => {
   };
 
   return (
-    <section className="bg-white md:px-32 py-12 md:py-24 overflow-hidden text-white relative">
+    <section className="bg-white md:px-10 lg:px-32 py-12 md:py-24 overflow-hidden text-white relative">
       {/* Overlay from Top Right */}
       <div
         className="absolute inset-0"
@@ -92,7 +92,7 @@ const LocationActivationsAbout = () => {
       <div
         className="absolute inset-0"
       />
-      <div className="container px-6 md:px-12 relative z-10">
+      <div className="container px-0 lg:px-12 relative z-10">
         <motion.div
           className="text-center mb-12"
           variants={headingVariants}
@@ -141,9 +141,9 @@ const LocationActivationsAbout = () => {
               {locations.map((item, index) => (
                 <motion.div
                   key={index}
-                  className="flex-shrink-0 snap-start h-[320px] relative rounded-[8px] overflow-hidden group/card cursor-pointer"
+                  className="flex-shrink-0 snap-start h-[320px] relative rounded-[8px] overflow-hidden group/card cursor-pointer location-card"
                   // calc: (100% of container - 3 gaps of 12px) / 4 cards
-                  style={{ width: 'calc((100% - 36px) / 4)' }}
+                  
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
@@ -186,6 +186,19 @@ const LocationActivationsAbout = () => {
       <style jsx global>{`
         .no-scrollbar::-webkit-scrollbar {
           display: none;
+        }
+
+        /* Default: four cards visible (desktop) */
+        .location-card {
+          width: calc((100% - 36px) / 4);
+        }
+
+        /* Mobile: show one card per view */
+        @media (max-width: 767px) {
+          .location-card {
+            width: 100%;
+            min-width: 100%;
+          }
         }
       `}</style>
     </section>

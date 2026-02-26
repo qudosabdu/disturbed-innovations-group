@@ -177,14 +177,14 @@ export default function StudioPage() {
             <motion.a
               variants={heroChild}
               href="/contact"
-              className=" text-[#141414] px-8 py-3.5 border border-[#14141433] rounded-full text-[15px] font-normal hover:bg-[#0A0A0A] hover:text-white transition-colors"
+              className=" text-[#141414] px-6 md:px-8 py-2.5 md:py-3.5 border border-[#14141433] rounded-full text-xs md:text-[15px] font-normal hover:bg-[#141414] hover:text-white transition-colors"
             >
               Start a Project
             </motion.a>
             <motion.a
               variants={heroChild}
               href="/work"
-              className="border border-[#14141433] text-[#141414] px-8 py-3.5 rounded-full text-[15px] font-normal hover:bg-[#0A0A0A] hover:text-white transition-colors"
+              className="border border-[#14141433] text-[#141414] px-6 md:px-8 py-2.5 md:py-3.5 rounded-full text-xs md:text-[15px] font-normal hover:bg-[#0A0A0A] hover:text-white transition-colors"
             >
               View Portfolio
             </motion.a>
@@ -216,7 +216,7 @@ export default function StudioPage() {
         </section>
 
       {/* Showcase Grid */}
-      <section className="py-20 px-6 md:px-12 lg:px-32">
+      <section className="py-10 md:py-20 px-6 md:px-12 lg:px-32">
         <div className="max-w-7xl mx-auto">
           <motion.div
             className="grid md:grid-cols-3 gap-6"
@@ -242,7 +242,7 @@ export default function StudioPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                 <div className="absolute bottom-6 left-6">
                   <span className="text-sm text-[#737373] font-normal block mb-1">{item.subtitle}</span>
-                  <p className="text-white text-xl font-medium">{item.title}</p>
+                  <p className="text-white text-sm md:text-xl font-medium">{item.title}</p>
                 </div>
               </motion.div>
             ))}
@@ -260,9 +260,9 @@ export default function StudioPage() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            <motion.span variants={sectionChild} className="label-caps text-[#737373] font-medium text-[13px] mb-4 block tracking-[0.2em]">WHAT WE DO</motion.span>
-            <motion.h2 variants={sectionChild} className="text-[#141414] mb-4 font-light text-6xl">Full-Service Creative Production</motion.h2>
-            <motion.p variants={sectionChild} className="text-[#737373] text-[17px] font-normal max-w-2xl mx-auto">
+            <motion.span variants={sectionChild} className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">WHAT WE DO</motion.span>
+            <motion.h2 variants={sectionChild} className="text-[#141414] mb-4 font-light text-2xl md:text-5xl lg:text-6xl">Full-Service Creative Production</motion.h2>
+            <motion.p variants={sectionChild} className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">
               Our in-house creative team brings your vision to life with cutting-edge technology and artistic excellence.
             </motion.p>
           </motion.div>
@@ -281,7 +281,7 @@ export default function StudioPage() {
                 {services.map((service) => (
                   <button
                     key={service}
-                    className="text-left py-5 border-t border-[#141414]/10 text-3xl text-[#737373] hover:text-[#141414] font-light"
+                    className="text-left py-4 md:py-5 border-t border-[#141414]/10  text-lg md:text-3xl text-[#737373] hover:text-[#141414] font-light"
                   >
                     {service}
                   </button>
@@ -302,7 +302,7 @@ export default function StudioPage() {
       </section>
 
       {/* Capabilities */}
-      <section className="py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden">
+      <section className="py-10 md:py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden">
         {/* Gradient overlay from left bottom */}
         <div className="absolute bottom-0 left-0 w-1/2 h-1/2 blur-xl opacity-60" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)", borderRadius: "0 100% 0 0" }}></div>
         
@@ -313,14 +313,14 @@ export default function StudioPage() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
         >
-          <motion.span variants={capabilityItem} className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em]">CAPABILITIES</motion.span>
-          <motion.h2 variants={capabilityItem} className="text-[#141414] mb-16 text-6xl font-light">Everything you need, in-house</motion.h2>
+          <motion.span variants={capabilityItem} className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block tracking-[0.2em]">CAPABILITIES</motion.span>
+          <motion.h2 variants={capabilityItem} className="text-[#141414] mb-8 md:mb-16 text-2xl md:text-5xl lg:text-6xl font-light">Everything you need, in-house</motion.h2>
           <div className="flex flex-wrap justify-center gap-4">
             {capabilities.map((cap) => (
               <motion.span
                 key={cap}
                 variants={capabilityItem}
-                className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414] px-6 py-3 rounded-2xl text-sm font-medium flex items-center justify-center min-w-[220px]"
+                className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414] px-4 md:px-6 py-2 md:py-3 rounded-xl md:rounded-2xl text-sm font-normal md:font-medium flex items-center justify-center min-w-[120px] md:min-w-[220px]"
               >
                 {cap}
               </motion.span>
@@ -330,15 +330,15 @@ export default function StudioPage() {
       </section>
 
       {/* Process */}
-      <section className="py-24 px-6 md:px-12 lg:px-32 bg-[#141414] text-white relative overflow-hidden">
+      <section className="py-10 md:py-24 px-6 md:px-12 lg:px-32 bg-[#141414] text-white relative overflow-hidden">
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
         <GradientBackground />
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div className="text-center mb-16" variants={processSection} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-            <motion.span variants={processHeading} className="label-caps text-white font-medium text-[13px] mb-4 block tracking-[0.2em]">OUR PROCESS</motion.span>
-            <motion.h2 variants={processHeading} className="text-white font-light text-6xl mb-16">From concept to creation</motion.h2>
+            <motion.span variants={processHeading} className="label-caps text-white font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">OUR PROCESS</motion.span>
+            <motion.h2 variants={processHeading} className="text-white font-light text-2xl md:text-5xl lg:text-6xl mb-16">From concept to creation</motion.h2>
           </motion.div>
 
           <motion.div className="grid grid-cols-2 md:grid-cols-4 gap-8" variants={processGrid} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}>
@@ -347,11 +347,11 @@ export default function StudioPage() {
                 {i > 0 && (
                   <div className="hidden md:block absolute -left-16 top-6 w-8 h-px bg-[#E6E6E6]" />
                 )}
-                <div className="text-4xl md:text-5xl font-light text-white/50 mb-4 tracking-tight">
+                <div className="text-2xl md:text-5xl font-light text-white/50 mb-4 tracking-tight">
                   {step.number}
                 </div>
-                <h4 className="text-white text-lg font-medium mb-2">{step.title}</h4>
-                <p className="text-white/50 text-sm font-normal leading-relaxed">
+                <h4 className="text-white text-base md:text-lg font-medium mb-2">{step.title}</h4>
+                <p className="text-white/50 text-xs md:text-sm font-normal leading-relaxed">
                   {step.description}
                 </p>
               </motion.div>

@@ -144,12 +144,12 @@ const BrandServicesSection = () => {
 
               {/* Bottom full-width card */}
               <motion.div
-                className="group relative rounded-[10px] overflow-hidden cursor-pointer w-full"
+                className="group relative rounded-[10px] overflow-hidden cursor-pointer w-full pt-12"
                 style={{
                   backgroundImage: `url(${Assets.Hyper3.src})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
-                  minHeight: '130px',
+                  minHeight: '170px',
                 }}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}

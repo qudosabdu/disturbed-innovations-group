@@ -314,7 +314,7 @@ export default function ProjectDetailPage() {
       <Header forceWhiteBg={true} />
 
       {/* Hero Section */}
-      <section className="pt-28 pb-16 px-6 md:px-12 lg:px-24 relative">
+      <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 relative">
         <div
           className="absolute inset-0"
           style={{
@@ -324,7 +324,7 @@ export default function ProjectDetailPage() {
         <div className="max-w-7xl mx-auto relative z-10">
           <a
             href="/work"
-            className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-10"
+            className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-0"
           >
             <span>&larr;</span> Back to Projects
           </a>

@@ -145,7 +145,7 @@ export default function HyperGramPage() {
         description="Revolutionary 3D experiences with holographic content — no screens required."
       />
       {/* Technology Section */}
-      <section className="p-10 md:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+      <section className="p-10 lg:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         
         <div className="max-w-7xl mx-auto">
           <motion.div
@@ -161,12 +161,12 @@ export default function HyperGramPage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true, amount: 0.3 }}
             >
-              <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
+              <span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
                 TECHNOLOGY
               </span>
               <h2 className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
-                8K Ultra-HD <br className="hidden md:block"/>
-                Holographic <br className="hidden md:block"/>
+                8K Ultra-HD <br className="hidden lg:block"/>
+                Holographic <br className="hidden lg:block"/>
                 Displays
               </h2>
               <p className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-4 max-w-md">
@@ -181,7 +181,7 @@ export default function HyperGramPage() {
               <div className="grid grid-cols-2 gap-x-8 gap-y-3 mb-10">
                 {features.map((f, i) => (
                   <div key={i} className="flex items-center gap-1 md:gap-3 rounded-full ">
-                    <Check size={14} className="flex-shrink-0 rounded-full md:p-1 bg-[#141414]/10 text-[#141414]" strokeWidth={2} />
+                    <Check size={14} className="flex-shrink-0 rounded-full p-1 bg-[#141414]/10 text-[#141414]" strokeWidth={2} />
                     <span className="text-xs md:text-sm text-[#737373] font-normal">{f.text}</span>
                   </div>
                 ))}
@@ -189,7 +189,7 @@ export default function HyperGramPage() {
 
               <a
                 href="/contact"
-                className=" font-normal border-[#141414]/10 text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full  transition-all border-2"
+                className=" font-normal border-[#141414]/10 text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full  transition-all border-1"
               >
                 Contact Us
               </a>
@@ -197,7 +197,7 @@ export default function HyperGramPage() {
 
             {/* Hologram Visual */}
             <motion.div
-              className="rounded-lg overflow-hidden flex items-center justify-center min-h-[500px]"
+              className="rounded-lg overflow-hidden flex items-center justify-center md:min-h-[500px]"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
@@ -262,9 +262,9 @@ export default function HyperGramPage() {
                 {applications.map((app, i) => (
                   <button
                     key={i}
-                    className="text-left py-5 border-b border-[#E6E6E6] transition-all duration-300 text-[#FFFFFF] hover:text-[#737373]"
+                    className="text-left py-4 md:py-5 border-b border-[#E6E6E6] transition-all duration-300 text-[#FFFFFF] hover:text-[#737373]"
                   >
-                    <span className="text-lg">{app}</span>
+                    <span className="text-sm md:text-lg">{app}</span>
                   </button>
                 ))}
               </div>
@@ -404,12 +404,12 @@ export default function HyperGramPage() {
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true, amount: 0.3 }}
             >
-              <p className="text-[#71717A] text-[15px] leading-relaxed font-light">
+              <p className="text-[#737373] text-base md:text-lg leading-relaxed font-light md:font-normal">
                 If the ideal creative team for building your brand does not work
                 at Disturbed, they likely work with Disturbed. Our extended, full-house
                 team includes 10,000+ curated creative freelancers from 100+ countries.
               </p>
-              <p className="text-[#71717A] text-[15px] leading-relaxed font-light">
+              <p className="text-[#737373] text-base md:text-lg leading-relaxed font-light md:font-normal">
                 So when your brief requires very specific creative skills,
                 knowledge of a rare language, or niche industry expertise, you
                 still get the full package through Disturbed and don&apos;t need to
@@ -420,7 +420,7 @@ export default function HyperGramPage() {
 
           {/* Brand Logos */}
           <motion.div
-            className="flex items-center justify-center gap-12 flex-wrap opacity-60"
+            className="flex items-center justify-center gap-4 md:gap-12 flex-wrap opacity-60"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}

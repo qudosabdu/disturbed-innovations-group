@@ -56,6 +56,14 @@ const MarqueeBanner = () => {
         .marquee-item {
           flex: 0 0 auto;
         }
+
+        /* Center marquee items on wider (desktop) screens */
+        @media (min-width: 768px) {
+          .marquee-scroll {
+            justify-content: center;
+            overflow-x: visible;
+          }
+        }
       `}</style>
     </motion.section>
   );

@@ -171,7 +171,7 @@ export default function HypertouchPage() {
             />
 
             {/* Technology Section */}
-            <section className="p-24 md:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+            <section className="p-6 md:p-10 lg:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         className="grid lg:grid-cols-2 gap-13 items-start"
@@ -186,7 +186,7 @@ export default function HypertouchPage() {
                             transition={{ duration: 0.6, delay: 0.2 }}
                             viewport={{ once: true, amount: 0.3 }}
                         >
-                            <motion.span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block"
+                            <motion.span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block"
                                 initial={{ opacity: 0, y: 6 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.45, delay: 0.05 }}
@@ -200,11 +200,11 @@ export default function HypertouchPage() {
                                 transition={{ duration: 0.5, delay: 0.12 }}
                                 viewport={{ once: true, amount: 0.3 }}
                             >
-                                Barrier-Free AR<br />
+                                Barrier-Free AR <br className="hidden md:block" />
                                 Experiences<br />
 
                             </motion.h2>
-                            <motion.p className="text-[#737373] text-lg leading-relaxed font-normal mb-4 max-w-md"
+                            <motion.p className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-4 max-w-md"
                                 initial={{ opacity: 0, y: 8 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, delay: 0.18 }}
@@ -219,21 +219,21 @@ export default function HypertouchPage() {
                             {/* Feature Grid */}
                             <div className="grid grid-cols-2 gap-x-8 gap-y-3 mb-10">
                                 {features.map((f, i) => (
-                                    <motion.div key={i} className="flex items-center gap-3 rounded-full "
+                                    <motion.div key={i} className="flex items-center gap-1 md:gap-3 rounded-full "
                                         initial={{ opacity: 0, x: -6 }}
                                         whileInView={{ opacity: 1, x: 0 }}
                                         transition={{ duration: 0.42, delay: 0.18 + i * 0.04 }}
                                         viewport={{ once: true, amount: 0.2 }}
                                     >
                                         <Check size={14} className="flex-shrink-0 rounded-full p-1 bg-[#141414]/10 text-[#141414]" strokeWidth={2} />
-                                        <span className="text-sm text-[#737373] font-normal">{f.text}</span>
+                                        <span className="text-xs md:text-sm text-[#737373] font-normal">{f.text}</span>
                                     </motion.div>
                                 ))}
                             </div>
 
                             <a
                                 href="/contact"
-                                className="btn-primary font-normal text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full font-medium transition-all border-[#1414141A]/10 border-2"
+                                className="font-normal border-[#141414]/10 text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full  transition-all border-1"
                             >
                                 Request a Demo
                             </a>
@@ -258,6 +258,8 @@ export default function HypertouchPage() {
                     </motion.div>
                 </div>
             </section>
+
+
             <section className="relative overflow-hidden py-5 md:py-10 px-6 md:px-12 lg:px-32 bg-[#141414]">
                 <GradientBackground />
                 <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
@@ -271,7 +273,7 @@ export default function HypertouchPage() {
                         transition={{ duration: 0.6 }}
                         viewport={{ once: true, amount: 0.3 }}
                     >
-                        <motion.span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-4 block"
+                        <motion.span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-4 block"
                             initial={{ opacity: 0, y: 6 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.45, delay: 0.04 }}
@@ -279,7 +281,7 @@ export default function HypertouchPage() {
                         >
                             APPLICATIONS
                         </motion.span>
-                        <motion.h2 className="text-3xl text-white md:text-5xl font-medium leading-[1.15] tracking-tight mb-4"
+                        <motion.h2 className="text-2xl text-white md:text-5xl font-light leading-[1.15] tracking-tight mb-4"
                             initial={{ opacity: 0, y: 8 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.1 }}
@@ -287,7 +289,7 @@ export default function HypertouchPage() {
                         >
                             AR without boundaries
                         </motion.h2>
-                        <motion.p className="text-[#737373] text-[17px] font-normal max-w-lg mx-auto leading-relaxed"
+                        <motion.p className="text-[#FFFFFF] text-sm md:text-[17px] font-normal max-w-lg mx-auto leading-relaxed"
                             initial={{ opacity: 0, y: 8 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.16 }}
@@ -318,13 +320,13 @@ export default function HypertouchPage() {
                                 {applications.map((app, i) => (
                                     <motion.button
                                         key={i}
-                                        className="text-left py-5 border-b border-[#E6E6E6] transition-all duration-300 text-[#71717A] hover:text-[#FFFFFF]"
+                                        className="text-left py-4 md:py-5 border-b border-[#E6E6E6] transition-all duration-300 text-[#FFFFFF] hover:text-[#737373]"
                                         initial={{ opacity: 0, x: -40 }}
                                         whileInView={{ opacity: 1, x: 0 }}
                                         transition={{ duration: 0.45, delay: 0.12 + i * 0.05 }}
                                         viewport={{ once: true, amount: 0.2 }}
                                     >
-                                        <span className="text-lg">{app}</span>
+                                        <span className="text-sm md:text-lg">{app}</span>
                                     </motion.button>
                                 ))}
                             </div>
@@ -348,7 +350,7 @@ export default function HypertouchPage() {
             </section>
 
             {/* Gallery Section */}
-            <section className="relative py-24 md:py-32 px-6 md:px-12 lg:px-24">
+            <section className="relative py-10 md:py-32 px-6 md:px-12 lg:px-24">
                 <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #F3E8FF 100%)", zIndex: 0 }}></div>
                 <div className="max-w-7xl mx-auto relative z-10">
                     <motion.div className="text-center mb-12"
@@ -357,7 +359,7 @@ export default function HypertouchPage() {
                         transition={{ duration: 0.55 }}
                         viewport={{ once: true, amount: 0.3 }}
                     >
-                        <motion.span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block"
+                        <motion.span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block"
                             initial={{ opacity: 0, y: 6 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.45, delay: 0.03 }}
@@ -373,7 +375,7 @@ export default function HypertouchPage() {
                         >
                             Our Work in Action
                         </motion.h2>
-                        <motion.p className="text-[#737373] text-lg font-normal max-w-2xl mx-auto leading-relaxed"
+                        <motion.p className="text-[#737373] text-sm md:text-lg font-normal max-w-2xl mx-auto leading-relaxed"
                             initial={{ opacity: 0, y: 8 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5, delay: 0.14 }}
@@ -432,7 +434,7 @@ export default function HypertouchPage() {
             </section>
 
             {/* From In-House to Full House Section */}
-            <section className="relative overflow-hidden py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-[#141414]">
+            <section className="relative overflow-hidden py-10  md:py-32 px-6 md:px-12 lg:px-24 bg-[#141414]">
                 <GradientBackground />
                 <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
                 <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
@@ -456,12 +458,12 @@ export default function HypertouchPage() {
                                 transition={{ duration: 0.45, delay: 0.12 }}
                                 viewport={{ once: true, amount: 0.3 }}
                             >
-                                From in-house<br />
+                                From in-house <br className="hidden md:block"/>
                                 to full house
                             </motion.h2>
                             <motion.a
                                 href="/contact"
-                                className="inline-flex items-center gap-2 text-sm font-medium text-white hover:opacity-70 transition-opacity"
+                                className="inline-flex items-center gap-2 text-sm font-medium text-white hover:opacity-70 transition-opacity px-6 py-3 rounded-full border border-white/20"
                                 initial={{ opacity: 0, y: 6 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.45, delay: 0.18 }}
@@ -478,7 +480,7 @@ export default function HypertouchPage() {
                             transition={{ duration: 0.5, delay: 0.16 }}
                             viewport={{ once: true, amount: 0.3 }}
                         >
-                            <motion.p className="text-[#71717A] text-[15px] leading-relaxed font-light"
+                            <motion.p className="text-[#737373] text-base md:text-lg leading-relaxed font-light md:font-normal"
                                 initial={{ opacity: 0, y: 8 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.45, delay: 0.2 }}
@@ -488,7 +490,7 @@ export default function HypertouchPage() {
                                 at Disturbed, they likely work with Disturbed. Our extended, full-house
                                 team includes 10,000+ curated creative freelancers from 100+ countries.
                             </motion.p>
-                            <motion.p className="text-[#71717A] text-[15px] leading-relaxed font-light"
+                            <motion.p className="text-[#737373] text-base md:text-lg leading-relaxed font-light md:font-normal"
                                 initial={{ opacity: 0, y: 8 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.45, delay: 0.24 }}
@@ -503,7 +505,7 @@ export default function HypertouchPage() {
                     </motion.div>
 
                     {/* Brand Logos */}
-                    <div className="flex items-center justify-center gap-12 flex-wrap opacity-60">
+                    <div className="flex items-center justify-center gap-4 md:gap-12 flex-wrap opacity-60">
                         {assets.brands.map((logo, i) => (
                             <Image
                                 key={i}
