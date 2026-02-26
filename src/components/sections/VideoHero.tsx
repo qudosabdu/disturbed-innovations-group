@@ -162,7 +162,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
         <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-6">
           <div className="max-w-7xl md:mx-auto px-4 sm:px-6">
             <motion.div
-              className="bg-black/40 backdrop-blur-lg rounded-2xl p-3 sm:p-5 md:p-8 max-w-xs sm:max-w-lg md:max-w-xl ml-4 md:ml-0 border border-white/10"
+              className="bg-black/40 backdrop-blur-lg rounded-2xl p-3 sm:p-5 md:p-8 max-w-3xs sm:max-w-lg md:max-w-sm ml-4 md:ml-0 border border-white/10"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -177,7 +177,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
                 />
               )}
               {title && (
-                <h1 className="text-sm sm:text-base md:text-xl lg:text-2xl font-light text-white leading-[1.15] tracking-tight my-2 sm:my-3">
+                <h1 className="text-sm sm:text-base md:text-xl lg:text-2xl font-light text-white leading-[1.1] tracking-tight my-2 sm:my-3">
                   {title}
                 </h1>
               )}
