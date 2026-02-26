@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { Phone, Mail, MapPin, Send } from "lucide-react";
+import GradientBackground from "@/components/GradientBackground";
 
 const quickLinks = [
   { label: "HyperGram", href: "/hypergram" },
@@ -53,8 +54,9 @@ export default function ContactPage() {
       {/* Form + Contact Info */}
       <section className="relative py-10 md:py-24 px-6 md:px-12 lg:px-24 bg-[#141414] overflow-hidden">
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
-        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
+        <GradientBackground />
+        {/* <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
+        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div> */}
         
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid lg:grid-cols-2 gap-16">

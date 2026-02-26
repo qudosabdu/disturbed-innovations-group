@@ -313,34 +313,43 @@
 /* Gradient background animation (Tailwind-friendly) */
 @layer components {
   :root {
-    --gd-color-bg1: rgb(108, 0, 162);
-    --gd-color-bg2: rgb(0, 17, 82);
-    --gd-color-1: 18, 113, 255;
-    --gd-color-2: 221, 74, 255;
-    --gd-color-3: 100, 220, 255;
-    --gd-color-4: 200, 50, 50;
-    --gd-color-5: 100, 220, 255; /* changed from yellow to cyan */
-    --gd-color-interactive: 140, 100, 255;
+    /* All particles unified to #6E0CC3 purple */
+    --gd-purple: 110, 12, 195;
+    --gd-purple-bright: 180, 60, 255;
     --gd-circle-size: 80%;
-    --gd-blending: hard-light;
+    --gd-blending: screen;
   }
 
   @keyframes gd-moveInCircle {
-    0% { transform: rotate(0deg); }
-    50% { transform: rotate(180deg); }
+    0%   { transform: rotate(0deg); }
+    50%  { transform: rotate(180deg); }
     100% { transform: rotate(360deg); }
   }
 
   @keyframes gd-moveVertical {
-    0% { transform: translateY(-50%); }
-    50% { transform: translateY(50%); }
-    100% { transform: translateY(-50%); }
+    0%   { transform: translateY(-40%); }
+    50%  { transform: translateY(40%); }
+    100% { transform: translateY(-40%); }
   }
 
   @keyframes gd-moveHorizontal {
-    0% { transform: translateX(-50%) translateY(-10%); }
-    50% { transform: translateX(50%) translateY(10%); }
-    100% { transform: translateX(-50%) translateY(-10%); }
+    0%   { transform: translateX(-40%) translateY(-8%); }
+    50%  { transform: translateX(40%) translateY(8%); }
+    100% { transform: translateX(-40%) translateY(-8%); }
+  }
+
+  /* Torch pulse: size and brightness breathe together */
+  @keyframes gd-torchPulse {
+    0%   { opacity: 0.35; transform: scale(1); }
+    40%  { opacity: 0.75; transform: scale(1.25); }
+    70%  { opacity: 0.55; transform: scale(1.1); }
+    100% { opacity: 0.35; transform: scale(1); }
+  }
+
+  @keyframes gd-torchPulseSlow {
+    0%   { opacity: 0.3; transform: scale(0.9); }
+    50%  { opacity: 0.7; transform: scale(1.3); }
+    100% { opacity: 0.3; transform: scale(0.9); }
   }
 
   .gradient-bg {
@@ -350,7 +359,8 @@
   .gradient-bg .gradients-container {
     width: 100%;
     height: 100%;
-    filter: blur(40px);
+    /* Softer blur keeps the torch-cone shape visible */
+    filter: blur(60px);
   }
 
   .gradient-bg .g1,
@@ -363,68 +373,90 @@
     mix-blend-mode: var(--gd-blending);
     background-repeat: no-repeat;
     background-size: cover;
+    /* Shared torch-cone gradient: bright hot centre → transparent rim */
+    background: radial-gradient(
+      circle at center,
+      rgba(var(--gd-purple-bright), 0.95) 0%,
+      rgba(var(--gd-purple), 0.65)        18%,
+      rgba(var(--gd-purple), 0.40)        35%,
+      rgba(var(--gd-purple), 0.10)        58%,
+      transparent                          75%
+    );
   }
 
+  /* ── Individual particles: unique size / position / motion / pulse ── */
   .gradient-bg .g1 {
-    background: radial-gradient(circle at center, rgba(var(--gd-color-1), 0.8) 0, rgba(var(--gd-color-1), 0) 50%);
-    width: var(--gd-circle-size);
-    height: var(--gd-circle-size);
-    top: calc(50% - var(--gd-circle-size) / 2);
-    left: calc(50% - var(--gd-circle-size) / 2);
+    width: 70%;
+    height: 70%;
+    top: calc(50% - 35%);
+    left: calc(50% - 35%);
     transform-origin: center center;
-    animation: gd-moveVertical 30s ease infinite;
+    animation:
+      gd-moveVertical 45s ease-in-out infinite,
+      gd-torchPulse 8s ease-in-out infinite;
   }
 
   .gradient-bg .g2 {
-    background: radial-gradient(circle at center, rgba(var(--gd-color-2), 0.8) 0, rgba(var(--gd-color-2), 0) 50%);
-    width: var(--gd-circle-size);
-    height: var(--gd-circle-size);
-    top: calc(50% - var(--gd-circle-size) / 2);
-    left: calc(50% - var(--gd-circle-size) / 2);
-    transform-origin: calc(50% - 400px);
-    animation: gd-moveInCircle 20s reverse infinite;
+    width: 60%;
+    height: 60%;
+    top: calc(50% - 30%);
+    left: calc(50% - 30%);
+    transform-origin: calc(50% - 350px);
+    animation:
+      gd-moveInCircle 55s ease-in-out reverse infinite,
+      gd-torchPulseSlow 11s ease-in-out 2s infinite;
   }
 
   .gradient-bg .g3 {
-    background: radial-gradient(circle at center, rgba(var(--gd-color-3), 0.8) 0, rgba(var(--gd-color-3), 0) 50%);
-    width: var(--gd-circle-size);
-    height: var(--gd-circle-size);
-    top: calc(50% - var(--gd-circle-size) / 2 + 200px);
-    left: calc(50% - var(--gd-circle-size) / 2 - 500px);
+    width: 75%;
+    height: 75%;
+    top: calc(50% - 37.5% + 150px);
+    left: calc(50% - 37.5% - 300px);
     transform-origin: calc(50% + 400px);
-    animation: gd-moveInCircle 40s linear infinite;
+    animation:
+      gd-moveInCircle 65s linear infinite,
+      gd-torchPulse 13s ease-in-out 4s infinite;
   }
 
   .gradient-bg .g4 {
-    background: radial-gradient(circle at center, rgba(var(--gd-color-4), 0.8) 0, rgba(var(--gd-color-4), 0) 50%);
-    width: var(--gd-circle-size);
-    height: var(--gd-circle-size);
-    top: calc(50% - var(--gd-circle-size) / 2);
-    left: calc(50% - var(--gd-circle-size) / 2);
+    width: 55%;
+    height: 55%;
+    top: calc(50% - 27.5%);
+    left: calc(50% - 27.5%);
     transform-origin: calc(50% - 200px);
-    animation: gd-moveHorizontal 40s ease infinite;
-    opacity: 0.7;
+    animation:
+      gd-moveHorizontal 50s ease-in-out infinite,
+      gd-torchPulseSlow 9s ease-in-out 1s infinite;
+    opacity: 0.6;
   }
 
   .gradient-bg .g5 {
-    background: radial-gradient(circle at center, rgba(var(--gd-color-5), 0.8) 0, rgba(var(--gd-color-5), 0) 50%);
-    width: calc(var(--gd-circle-size) * 2);
-    height: calc(var(--gd-circle-size) * 2);
-    top: calc(50% - var(--gd-circle-size));
-    left: calc(50% - var(--gd-circle-size));
-    transform-origin: calc(50% - 800px) calc(50% + 200px);
-    animation: gd-moveInCircle 20s ease infinite;
+    width: 90%;
+    height: 90%;
+    top: calc(50% - 45%);
+    left: calc(50% - 45%);
+    transform-origin: calc(50% - 600px) calc(50% + 180px);
+    animation:
+      gd-moveInCircle 70s ease-in-out infinite,
+      gd-torchPulse 15s ease-in-out 6s infinite;
   }
 
+  /* Interactive (mouse-follow) torch */
   .gradient-bg .interactive {
-    background: radial-gradient(circle at center, rgba(var(--gd-color-interactive), 0.8) 0, rgba(var(--gd-color-interactive), 0) 50%);
+    background: radial-gradient(
+      circle at center,
+      rgba(var(--gd-purple-bright), 1)    0%,
+      rgba(var(--gd-purple), 0.75)        15%,
+      rgba(var(--gd-purple), 0.35)        38%,
+      transparent                          60%
+    );
     mix-blend-mode: var(--gd-blending);
     width: 100%;
     height: 100%;
     top: -50%;
     left: -50%;
-    opacity: 0.7;
-    transition: transform 0.06s linear;
+    opacity: 0.85;
+    transition: transform 0.08s linear;
     will-change: transform;
   }
 }
