@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import { motion } from "framer-motion";
 import Header from "@/components/sections/header";
@@ -286,9 +288,9 @@ export default function ProjectDetailPage() {
         <Header />
         <div className="pt-40 pb-20 text-center">
           <h1 className="text-3xl font-normal text-[#0A0A0A]">Project not found</h1>
-          <a href="/work" className="mt-6 inline-block text-sm text-[#A78BFA] hover:underline">
+          <Link href="/work" className="mt-6 inline-block text-sm text-[#A78BFA] hover:underline">
             &larr; Back to Projects
-          </a>
+          </Link>
         </div>
         <Footer />
       </main>
@@ -322,12 +324,12 @@ export default function ProjectDetailPage() {
           }}
         ></div>
         <div className="max-w-7xl mx-auto relative z-10">
-          <a
+          <Link
             href="/work"
             className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-0"
           >
             <span>&larr;</span> Back to Projects
-          </a>
+          </Link>
 
           <motion.div 
             className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
@@ -376,10 +378,11 @@ export default function ProjectDetailPage() {
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true, amount: 0.3 }}
             >
-              <img
+              <Image
                 src={project.heroImage}
                 alt={project.title}
-                className="w-full h-full object-cover"
+                fill
+                className="object-cover"
               />
             </motion.div>
           </motion.div>
@@ -387,10 +390,10 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Video Section */}
-      <section className="py-20 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white">
-        {/* <GradientBackground /> */}
+      <section className="py-20 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white relative">
+        <GradientBackground />
         <motion.div 
-          className="max-w-4xl mx-auto text-center mb-10"
+          className="max-w-4xl mx-auto text-center mb-10 relative z-10"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -422,15 +425,20 @@ export default function ProjectDetailPage() {
             />
           ) : (
             <>
-              <img
-                src={project.heroImage}
-                alt="Video thumbnail"
-                className="w-full h-full object-cover opacity-70"
-              />
+              <div className="w-full h-full relative">
+                <Image
+                  src={project.heroImage}
+                  alt="Video thumbnail"
+                  fill
+                  className="object-cover opacity-70"
+                />
+              </div>
               <div className="absolute inset-0 flex items-center justify-center">
                 <button 
+                  type="button"
+                  title="play"
                   onClick={playVideo}
-                  className="w-16 h-16 rounded-full bg-[#FF7E33] flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-[#FF7E33]/30"
+                  className="w-16 h-16 rounded-full bg-brand-orange flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-[#FF7E33]/30"
                 >
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
                     <polygon points="8,5 20,12 8,19" />
@@ -477,17 +485,17 @@ export default function ProjectDetailPage() {
             viewport={{ once: true, amount: 0.3 }}
           >
             <h3 className="text-xl md:text-2xl font-normal text-[#141414] mb-4">Overview</h3>
-            <p className="text-[#737373] text-lg font-normal leading-relaxed mb-10">
+            <p className="text-[#737373] text-base md:text-lg font-normal leading-relaxed mb-10">
               {project.overview}
             </p>
 
             <h4 className="text-xl font-normal text-[#141414] mb-3">The Challenge</h4>
-            <p className="text-[#737373] text-base md:text-lg font-noraml leading-relaxed mb-8">
+            <p className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mb-8">
               {project.challenge}
             </p>
 
             <h4 className="text-xl font-normal text-[#141414] mb-3">Our Solution</h4>
-            <p className="text-[#737373] text-lg font-normal leading-relaxed mb-8">
+            <p className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mb-8">
               {project.solution}
             </p>
 
@@ -566,19 +574,22 @@ export default function ProjectDetailPage() {
           >
             {project.gallery.map((img, i) => (
               <motion.div
-                key={i}
-                className="flex-shrink-0 w-[260px] h-[200px] rounded-xl overflow-hidden bg-[#F4F4F5]"
-                variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-                }}
-              >
-                <img
-                  src={img}
-                  alt={`Gallery ${i + 1}`}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                />
-              </motion.div>
+                  key={i}
+                  className="group shrink-0 w-65 h-50 rounded-xl overflow-hidden bg-[#F4F4F5]"
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                  }}
+                >
+                  <div className="w-full h-full relative">
+                    <Image
+                      src={img}
+                      alt={`Gallery ${i + 1}`}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                </motion.div>
             ))}
           </motion.div>
         </div>
@@ -593,7 +604,7 @@ export default function ProjectDetailPage() {
           transition={{ duration: 0.5 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <a
+          <Link
             href={`/work/${project.prevProject.slug}`}
             className="group flex items-center gap-3 text-xs text-[#737373] hover:text-[#0A0A0A] transition-colors"
           >
@@ -602,8 +613,8 @@ export default function ProjectDetailPage() {
               <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Previous</p>
               <p className="font-normal text-sm md:text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.prevProject.title}</p>
             </div>
-          </a>
-          <a
+          </Link>
+          <Link
             href={`/work/${project.nextProject.slug}`}
             className="group flex items-center gap-3 text-xs font-normal text-[#737373] hover:text-[#0A0A0A] transition-colors text-right"
           >
@@ -612,7 +623,7 @@ export default function ProjectDetailPage() {
               <p className="font-normal text-sm md:text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.nextProject.title}</p>
             </div>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
+          </Link>
         </motion.div>
       </section>
 
@@ -638,12 +649,12 @@ export default function ProjectDetailPage() {
             >
               Start Your Project
             </a>
-            <a
+            <Link
               href="/work"
               className="px-6 py-3 rounded-full border border-[#141414]/20 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
             >
               View More Projects
-            </a>
+            </Link>
           </div>
         </motion.div>
       </section>

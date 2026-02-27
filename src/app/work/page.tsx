@@ -11,14 +11,14 @@ const categories = ["All", "HyperGram", "HyperTouch", "Bespoke Creations"];
 
 const projects = [
   {
-    title: "WWE Live Tour",
+    title: "WWE 02 Arena",
     slug: "wwe-money-in-the-bank",
     description: "Transforming fan experiences with holographic championship displays",
     image: Assets.WWE_Live,
-    tags: ["Holographic", "3D Display", "DJ Arena"],
+    tags: ["Holographic", "3D Display", "O2 Arena"],
     category: "HyperGram",
   },
-    {
+  {
     title: "UEFA Women's Euros",
     slug: "uefa-womens-euros",
     description: "Delivering immersive brand activations across 10+ stadiums, reaching over 500,000 attendees.",
@@ -35,20 +35,28 @@ const projects = [
     category: "HyperGram",
   },
   {
-    title: "Mastercard Priceless",
-    // slug: "mastercard-priceless",
-    description: "Industry-first HyperGram experience in London",
-    image: Assets.MasterCard,
-    tags: ["Holographic", "3D Display", "London"],
-    category: "HyperGram",
+    title: "Cristiano Ronaldo",
+    // slug: "cristiano-ronaldo-hologram",
+    description: "We created a HyperTouch campaign for Unilever,directly in collaboration with Cristiano Ronaldo.",
+    image: Assets.RonaldoHypertouch,
+    tags: ["Sports", "Holographic", "Events",],
+    category: "HyperTouch",
   },
   {
-    title: "VOXI by Vodafone",
-    // slug: "sixt-hypergram-experience",
-    description: "Innovative 3D hologram experiential in London",
-    image: Assets.VOXIByVodafone,
-    tags: ["Holographic", "3D Display", "London"],
-    category: "HyperGram",
+    title: "Mattel",
+    //  slug: "mattel-hypertouch",
+    description: "The experience delivered for Mattel, in Europe, was for the iconic ‘Barbie’ brand and their ‘Dreamhouse’ playset.",
+    image: Assets.MattelHypertouch,
+    tags: ["Retail", "AR", "Europe",],
+    category: "HyperTouch",
+  },
+  {
+    title: "Xiaomi",
+    // slug: "xiaomi-hypertouch",
+    description: "We worked with Xiaomi for their European launch of their new ‘Redmi Note 10’ 5G smartphone.",
+    image: Assets.XiaomiHypertouch,
+    tags: ["Technology", "Events", "Product Launch"],
+    category: "HyperTouch",
   },
   {
     title: "Nescafe Experience",
@@ -67,6 +75,14 @@ const projects = [
     category: "HyperGram",
   },
   {
+    title: "Mastercard Priceless",
+    // slug: "mastercard-priceless",
+    description: "Industry-first HyperGram experience in London",
+    image: Assets.MasterCard,
+    tags: ["Holographic", "3D Display", "London"],
+    category: "HyperGram",
+  },
+  {
     title: "Peugeot Holographic Display",
     // slug: "sixt-hypergram-experience",
     description: "Showcasing automotive excellence through holographic technology",
@@ -76,13 +92,14 @@ const projects = [
   },
 
   {
-    title: "Xiaomi",
-    // slug: "xiaomi-hypertouch",
-    description: "We worked with Xiaomi for their European launch of their new ‘Redmi Note 10’ 5G smartphone.",
-    image: Assets.XiaomiHypertouch,
-    tags: ["Technology", "Events",  "Product Launch"],
-    category: "HyperTouch",
+    title: "VOXI by Vodafone",
+    // slug: "sixt-hypergram-experience",
+    description: "Innovative 3D hologram experiential in London",
+    image: Assets.VOXIByVodafone,
+    tags: ["Events", "Experiential", "Zurich"],
+    category: "HyperGram",
   },
+
   {
     title: "Pepsi Live Experience",
     // slug: "pepsi-live-experience",
@@ -91,47 +108,32 @@ const projects = [
     tags: ["Holographic", "3D Display", "Multiple Global Locations"],
     category: "HyperGram",
   },
-    {
-    title: "Cristiano Ronaldo",
-    // slug: "cristiano-ronaldo-hologram",
-    description: "We created a HyperTouch campaign for Unilever,directly in collaboration with Cristiano Ronaldo.",
-    image: Assets.RonaldoHypertouch,
-    tags: ["Sports", "Holographic", "Events", ],
-    category: "HyperTouch",
+
+  {
+    title: "Fulfil Protein Bars",
+    //  slug: "fulfil-protein-bars-hypertouch",
+    description: "Innovative 3D hologram experiential in London",
+    image: Assets.FulfilProteinBars,
+    tags: ["Holographic", "3D Display", "London",],
+    category: "Bespoke Creations",
   },
   {
-   title: "Mattel",
-  //  slug: "mattel-hypertouch",
-   description: "We created a HyperTouch campaign for Mattel, directly in collaboration with their brand.",
-   image: Assets.MattelHypertouch,
-   tags: ["Retail", "AR", "Europe", ],
-   category: "HyperTouch",
- },
+    title: "United Airlines",
+    //  slug: "united-airlines-hypertouch",
+    description: "Innovative 3D hologram experiential in London",
+    image: Assets.UnitedAirlines,
+    tags: ["Holographic", "3D Display", "London",],
+    category: "Bespoke Creations",
+  },
   {
-   title: "Fulfil Protein Bars",
-  //  slug: "fulfil-protein-bars-hypertouch",
-   description: "Innovative 3D hologram experiential in London",
-   image: Assets.FulfilProteinBars,
-   tags: ["Holographic", "3D Display", "London", ],
-   category: "Bespoke Creations",
- },
-  {
-   title: "United Airlines",
-  //  slug: "united-airlines-hypertouch",
-   description: "Innovative 3D hologram experiential in London",
-   image: Assets.UnitedAirlines,
-   tags: ["Holographic", "3D Display", "London", ],
-   category: "Bespoke Creations",
- },
-  {
-   title: "L'Oréal",
-  //  slug: "loreal-hypertouch",
-   description: "Innovative 3D hologram experiential in London",
-   image: Assets.Loreal,
-   tags: ["Holographic", "3D Display", "London", ],
-   category: "Bespoke Creations",
- },
-  
+    title: "Loreal",
+    //  slug: "loreal-hypertouch",
+    description: "Innovative 3D hologram experiential in London",
+    image: Assets.Loreal,
+    tags: ["Holographic", "3D Display", "London",],
+    category: "Bespoke Creations",
+  },
+
 ];
 
 export default function WorkPage() {
@@ -149,28 +151,28 @@ export default function WorkPage() {
       {/* Hero Section */}
       <section className="pt-40 pb-20 px-6 md:px-12 lg:px-32 bg-gradient-to-b from-[#F8F6FF] to-white text-center relative overflow-hidden">
         {/* Overlay from Top Left */}
-        <div 
+        <div
           className="absolute inset-0"
           style={{
             background: 'radial-gradient(ellipse at top left, rgba(233, 213, 255, 0.6) 0%, transparent 70%)'
           }}
         />
         {/* Overlay from Center Right */}
-        <div 
+        <div
           className="absolute inset-0"
           style={{
             background: 'radial-gradient(ellipse at center right, rgba(221, 214, 254, 0.5) 0%, transparent 70%)'
           }}
         />
         {/* Overlay from Bottom Center */}
-        <div 
+        <div
           className="absolute inset-0"
           style={{
             background: 'radial-gradient(ellipse at bottom center, rgba(252, 231, 243, 0.4) 0%, transparent 70%)'
           }}
         />
         <div className="max-w-4xl mx-auto relative z-10">
-          <motion.p 
+          <motion.p
             className="label-caps text-[#737373] mb-4 tracking-[0.1em] text-xs lg:text-sm font-normal"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -178,7 +180,7 @@ export default function WorkPage() {
           >
             PORTFOLIO
           </motion.p>
-          <motion.h1 
+          <motion.h1
             className="text-3xl md:text-5xl lg:text-6xl font-light tracking-tight text-[#141414] leading-[1.1] mb-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -186,7 +188,7 @@ export default function WorkPage() {
           >
             Projects that make an impact
           </motion.h1>
-          <motion.p 
+          <motion.p
             className="text-[#737373] text-xs md:text-base lg:text-[17px] font-normal max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -207,11 +209,10 @@ export default function WorkPage() {
             <motion.button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`flex-shrink-0 whitespace-nowrap px-3 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm rounded-full font-normal transition-all duration-300 ${
-                activeCategory === cat
+              className={`flex-shrink-0 whitespace-nowrap px-3 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm rounded-full font-normal transition-all duration-300 ${activeCategory === cat
                   ? "bg-[#141414] text-white"
                   : "bg-[#F4F4F5] text-[#737373] hover:bg-[#E4E4E7] hover:text-[#0A0A0A]"
-              }`}
+                }`}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}

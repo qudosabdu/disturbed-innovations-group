@@ -37,8 +37,9 @@ export default function ContactPage() {
       {/* Hero */}
       <section className="relative pt-32 pb-20 text-center px-6 overflow-hidden" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         {/* Color Overlays */}
-        <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-[#E9D5FF99] rounded-full blur-3xl opacity-90 animate-blob"></div>
-        <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#E9D5FF99] rounded-full blur-3xl opacity-90 animate-blob" style={{ animationDelay: '2s' }}></div>
+         <div className="absolute top-0 left-0 w-[480px] h-[220px] rounded-2xl blur-xl" style={{ background: "#E9D5FF99" }}></div>
+        <div className="absolute top-1/2 -translate-y-1/2 right-0 w-[360px] h-[160px] rounded-2xl blur-xl" style={{ background: "#E9D5FF99" }}></div>
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[340px] h-[150px] rounded-2xl blur-xl" style={{ background: "#DDD6FE80" }}></div>
         
         <div className="max-w-4xl mx-auto relative z-10">
           <span className="label-caps text-[#737373] mb-4 block tracking-[0.1em] text-xs md:text-[13px] uppercase">GET IN TOUCH</span>

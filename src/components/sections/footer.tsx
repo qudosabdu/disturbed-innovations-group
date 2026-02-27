@@ -93,7 +93,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
         <div className="max-w-7xl mx-auto">
           
           {/* Tagline and Contact Boxes */}
-          <div className="grid lg:grid-cols-2 gap-16 mb-10 md:mb-32 items-end">
+          <div className="grid lg:grid-cols-2 gap-16 mb-10 md:mb-32 items-start">
             <div>
               <h1 className="text-2xl md:text-4xl lg:text-5xl font-medium leading-[1.1] tracking-tight text-white mb-0 max-w-md">
                 Make Your Brand <br />

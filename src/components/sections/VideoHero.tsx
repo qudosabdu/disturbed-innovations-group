@@ -62,14 +62,15 @@ const VideoHero: React.FC<VideoHeroProps> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isInView, setIsInView] = useState(true);
+  const [isVideoPaused, setIsVideoPaused] = useState(true);
 
   /* ============================= */
   /* Intersection Observer */
   /* ============================= */
 
   useEffect(() => {
-    // Observe hero when either pauseWhenOutOfView or autoOpenAfter is enabled
-    if (!pauseWhenOutOfView && !autoOpenAfter) return;
+    // Observe hero when `pauseWhenOutOfView` is enabled
+    if (!pauseWhenOutOfView) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -99,7 +100,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
     if (!isInView) {
       videoRef.current.pause();
     } else {
-      videoRef.current.play().catch(() => {});
+      videoRef.current.play().catch(() => { });
     }
   }, [isInView, pauseWhenOutOfView]);
 
@@ -107,16 +108,69 @@ const VideoHero: React.FC<VideoHeroProps> = ({
   /* Auto Open Modal */
   /* ============================= */
 
+  // Auto-open modal behavior disabled to prevent automatic modal showing.
+
+  /* ============================= */
+  /* Limit Background Playback */
+  /* ============================= */
+
   useEffect(() => {
-    if (!autoOpenAfter || !isInView) return;
+    const v = videoRef.current;
+    if (!v) return;
 
-    const timer = setTimeout(() => {
-      videoRef.current?.pause();
-      setIsModalOpen(true);
-    }, autoOpenAfter);
+    let timer: number | null = null;
 
-    return () => clearTimeout(timer);
-  }, [autoOpenAfter, isInView]);
+    const clearTimer = () => {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    };
+
+    const startTimer = () => {
+      clearTimer();
+      timer = window.setTimeout(() => {
+        v.pause();
+      }, 15000);
+    };
+
+    const onSeeked = () => {
+      if (v.currentTime >= 15) v.pause();
+    };
+
+    const onPlay = () => {
+      setIsVideoPaused(false);
+      startTimer();
+    };
+
+    const onPause = () => {
+      setIsVideoPaused(true);
+      clearTimer();
+    };
+
+    const onEnded = () => {
+      setIsVideoPaused(true);
+      clearTimer();
+    };
+
+    v.addEventListener("play", onPlay);
+    v.addEventListener("pause", onPause);
+    v.addEventListener("ended", onEnded);
+    v.addEventListener("seeked", onSeeked);
+
+    // set initial paused state
+    setIsVideoPaused(!!v.paused);
+
+    if (!v.paused) startTimer();
+
+    return () => {
+      clearTimer();
+      v.removeEventListener("play", onPlay);
+      v.removeEventListener("pause", onPause);
+      v.removeEventListener("ended", onEnded);
+      v.removeEventListener("seeked", onSeeked);
+    };
+  }, []);
 
   /* ============================= */
   /* Toggle Mute */
@@ -135,11 +189,10 @@ const VideoHero: React.FC<VideoHeroProps> = ({
   return (
     <section
       ref={heroRef}
-      className={`relative w-full overflow-hidden bg-black ${
-        layout === "minimal"
-          ? "min-h-screen"
-          : "h-[50vh] sm:h-[55vh] md:h-[70vh] lg:h-[85vh] min-h-80 sm:min-h-90 md:min-h-120 lg:min-h-150"
-      } ${className}`}
+      className={`relative w-full overflow-hidden bg-black ${layout === "minimal"
+        ? "min-h-screen"
+        : "h-[50vh] sm:h-[55vh] md:h-[70vh] lg:h-[85vh] min-h-80 sm:min-h-90 md:min-h-120 lg:min-h-150"
+        } ${className}`}
     >
       {/* Background Video */}
       <video
@@ -159,7 +212,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
       {/* ============================= */}
 
       {layout === "glass-bottom" && (
-        <div className="absolute bottom-0 left-0 lg:left-20 right-0 p-1 sm:p-2 md:p-4">
+        <div className="absolute bottom-0 left-0 lg:left-30 right-0 p-1 sm:p-2 md:p-4">
           <div className="max-w-7xl md:mx-auto px-4 sm:px-6">
             <motion.div
               className="bg-black/40 backdrop-blur-lg rounded-2xl p-3 sm:p-5 md:p-8 max-w-3xs sm:max-w-lg md:max-w-sm ml-1 md:ml-0 border border-white/10"
@@ -192,6 +245,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
                 <GlassPlayButton
                   label={watchLabel}
                   onClick={() => setIsModalOpen(true)}
+                  isPaused={isVideoPaused}
                 />
               )}
             </motion.div>
@@ -207,6 +261,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
         <FloatingPlayButton
           label="Watch Reel"
           onClick={() => setIsModalOpen(true)}
+          isPaused={isVideoPaused}
           className="absolute bottom-4 left-4 md:bottom-8 md:left-8 lg:bottom-12 lg:left-12"
         />
       )}
@@ -253,20 +308,37 @@ export default VideoHero;
 const GlassPlayButton = ({
   label,
   onClick,
+  isPaused = false,
 }: {
   label: string;
   onClick: () => void;
+  isPaused?: boolean;
 }) => (
   <button
     onClick={onClick}
     className="inline-flex items-center gap-1 sm:gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-3 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors hover:bg-white/10 sm:px-5 sm:py-2.5"
   >
-    <span className="sm:hidden">
-      <Play size={12} fill="white" />
-    </span>
-    <span className="hidden sm:inline">
-      <Play size={14} fill="white" />
-    </span>
+    <div className="relative flex items-center">
+      <motion.span
+        aria-hidden
+        className="absolute inset-0 rounded-full bg-white/20"
+        animate={
+          isPaused
+            ? { scale: [0.8, 1.8, 2.6], opacity: [0.5, 0.15, 0] }
+            : { scale: 1, opacity: 0 }
+        }
+        transition={isPaused ? { repeat: Infinity, duration: 1.2, ease: "easeOut" } : { duration: 0.2 }}
+      />
+
+      <motion.span className="sm:hidden" animate={{ scale: isPaused ? 1.05 : 1 }} transition={{ duration: 0.3 }}>
+        <Play size={12} fill="white" />
+      </motion.span>
+
+      <motion.span className="hidden sm:inline" animate={{ scale: isPaused ? 1.05 : 1 }} transition={{ duration: 0.3 }}>
+        <Play size={14} fill="white" />
+      </motion.span>
+    </div>
+
     {label}
   </button>
 );
@@ -279,10 +351,12 @@ const FloatingPlayButton = ({
   label,
   onClick,
   className = "",
+  isPaused = false,
 }: {
   label: string;
   onClick: () => void;
   className?: string;
+  isPaused?: boolean;
 }) => (
   <motion.button
     onClick={onClick}
@@ -291,9 +365,18 @@ const FloatingPlayButton = ({
     animate={{ opacity: 1, x: 0 }}
     transition={{ duration: 0.8, delay: 1 }}
   >
-    <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/40 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500 ease-out transform group-hover:scale-105">
+    <motion.div
+      className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/40 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500 ease-out transform group-hover:scale-105"
+      animate={isPaused ? { scale: [1, 1.06, 1], boxShadow: ["0 0 0 rgba(255,255,255,0.0)", "0 0 12px rgba(255,255,255,0.06)", "0 0 0 rgba(255,255,255,0.0)"] } : { scale: 1 }}
+      transition={isPaused ? { repeat: Infinity, duration: 1.2, ease: "easeOut" } : { duration: 0.2 }}
+    >
+      <motion.span aria-hidden className="absolute inset-0 rounded-full bg-white/20"
+        animate={isPaused ? { scale: [0.9, 1.6, 2.4], opacity: [0.5, 0.12, 0] } : { scale: 1, opacity: 0 }}
+        transition={isPaused ? { repeat: Infinity, duration: 1.2, ease: "easeOut" } : { duration: 0.2 }}
+      />
+
       <Play size={16} fill="currentColor" strokeWidth={0} className="ml-0.5" />
-    </div>
+    </motion.div>
 
     <span className="text-sm font-medium opacity-70 group-hover:opacity-100 transition-opacity duration-300">
       {label}

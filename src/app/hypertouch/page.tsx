@@ -11,6 +11,9 @@ import Image from "next/image";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import VideoHero from "@/components/sections/VideoHero";
 import GradientBackground from "@/components/GradientBackground";
+import ApplicationsSection from "@/components/sections/ApplicationsSection";
+import FullHouseSection from "@/components/sections/FullHouseSection";
+import GallerySection from "@/components/sections/GallerySection";
 
 const assets = {
     hero: Assets.HyperTouchBg,
@@ -260,265 +263,39 @@ export default function HypertouchPage() {
             </section>
 
             {/* APPLICATIONS */}
-            <section className="relative overflow-hidden py-10 px-6 md:px-12 lg:px-32 bg-[#141414]">
-                <GradientBackground />
-                <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
-                <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
-                <div className="max-w-7xl mx-auto relative z-10">
-                    {/* Header */}
-                    <motion.div
-                        className="text-center mb-16"
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                    >
-                        <motion.span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-4 block"
-                            initial={{ opacity: 0, y: 6 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.45, delay: 0.04 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            APPLICATIONS
-                        </motion.span>
-                        <motion.h2 className="text-2xl text-white md:text-5xl font-light leading-[1.15] tracking-tight mb-4"
-                            initial={{ opacity: 0, y: 8 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.1 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            AR without boundaries
-                        </motion.h2>
-                        <motion.p className="text-[#FFFFFF] text-sm md:text-[17px] font-normal max-w-lg mx-auto leading-relaxed"
-                            initial={{ opacity: 0, y: 8 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.16 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            From product packaging to large-scale events, HyperTouch brings the power of AR  to every touchpoint.
-                        </motion.p>
-                    </motion.div>
+            <ApplicationsSection
+                title="AR without boundaries"
+                description="From product packaging to large-scale events, HyperTouch brings the power of AR to every touchpoint."
+                applications={applications}
+                imageSrc={Assets.DancingRobot.src}
+                staggerItems
+            />
 
-                    {/* Applications List + Image */}
-                    <motion.div
-                        className="grid lg:grid-cols-2 gap-12 items-start"
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, x: -40 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.6, delay: 0.15 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-[#FFFFFF] mb-5 block">
-                                ALL APPLICATIONS
-                            </span>
-                            <div className="flex flex-col">
-                                {applications.map((app, i) => (
-                                    <motion.button
-                                        key={i}
-                                        className="text-left py-4 md:py-5 border-b border-[#E6E6E6] transition-all duration-300 text-[#FFFFFF] hover:text-[#737373]"
-                                        initial={{ opacity: 0, x: -40 }}
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        transition={{ duration: 0.45, delay: 0.12 + i * 0.05 }}
-                                        viewport={{ once: true, amount: 0.2 }}
-                                    >
-                                        <span className="text-sm md:text-lg">{app}</span>
-                                    </motion.button>
-                                ))}
-                            </div>
-                        </motion.div>
 
-                        <motion.div
-                            className="rounded-2xl overflow-hidden"
-                            initial={{ opacity: 0, x: 40 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.6, delay: 0.25 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            <img
-                                src={Assets.DancingRobot.src}
-                                alt={applications[0]}
-                                className="w-full aspect-[4/3] object-cover transition-all duration-500"
-                            />
-                        </motion.div>
-                    </motion.div>
-                </div>
-            </section>
+
 
             {/* Gallery Section */}
-            <section className="relative py-10 md:py-32 px-6 md:px-12 lg:px-32">
-                <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #F3E8FF 100%)", zIndex: 0 }}></div>
-                <div className="max-w-7xl mx-auto relative z-10">
-                    <motion.div className="text-center mb-12"
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.55 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                    >
-                        <motion.span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block"
-                            initial={{ opacity: 0, y: 6 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.45, delay: 0.03 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            GALLERY
-                        </motion.span>
-                        <motion.h2 className="text-3xl md:text-5xl font-light text-[#141414] leading-[1.15] tracking-tight mb-2"
-                            initial={{ opacity: 0, y: 8 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.09 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            Our Work in Action
-                        </motion.h2>
-                        <motion.p className="text-[#737373] text-sm md:text-lg font-normal max-w-2xl mx-auto leading-relaxed"
-                            initial={{ opacity: 0, y: 8 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.14 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            Explore our portfolio of breathtaking holographic installations and experiences.
-                        </motion.p>
-                    </motion.div>
-
-                    {/* Gallery Grid */}
-                    <motion.div
-                        className="relative"
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.25 }}
-                        variants={{
-                            hidden: { opacity: 0, y: 20 },
-                            visible: {
-                                opacity: 1,
-                                y: 0,
-                                transition: { duration: 0.6, staggerChildren: 0.12 }
-                            }
-                        }}
-                    >
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            {Array.from({ length: 3 }, (_, i) => assets.gallery[(galleryIndex + i) % assets.gallery.length]).map((img, i) => (
-                                <motion.div
-                                    key={i}
-                                    className={`rounded-2xl overflow-hidden aspect-[4/3] ${i > 0 ? 'hidden sm:block' : ''}`}
-                                    variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }}
-                                >
-                                    <img
-                                        src={img.src}
-                                        alt={`Gallery ${i + 1}`}
-                                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                                    />
-                                </motion.div>
-                            ))}
-                        </div>
-
-                        {/* Navigation Arrows */}
-                        <button
-                            onClick={() => setGalleryIndex((galleryIndex - 1 + assets.gallery.length) % assets.gallery.length)}
-                            className="absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg border border-black/5 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white transition-all z-10"
-                        >
-                            <ChevronLeft size={18} />
-                        </button>
-                        <button
-                            onClick={() => setGalleryIndex((galleryIndex + 1) % assets.gallery.length)}
-                            className="absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg border border-black/5 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white transition-all z-10"
-                        >
-                            <ChevronRight size={18} />
-                        </button>
-                    </motion.div>
-                </div>
-            </section>
+            <GallerySection
+                title="Our Work in Action"
+                description="Explore our portfolio of innovative AR experiences and activations."
+                images={assets.gallery}
+            />
 
             {/* From In-House to Full House Section */}
-            <section className="relative overflow-hidden py-10 md:py-32 px-6 md:px-12 lg:px-32 bg-[#141414]">
-                <GradientBackground />
-                <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
-                <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
-                <div className="max-w-7xl mx-auto relative z-10">
-                    <motion.div
-                        className="grid lg:grid-cols-2 gap-8 md:gap-16 items-start mb-16"
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        viewport={{ once: true, amount: 0.3 }}
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.08 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            <motion.h2 className="text-3xl md:text-5xl text-white font-light leading-[1.15] tracking-tight mb-8"
-                                initial={{ opacity: 0, y: 8 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.45, delay: 0.12 }}
-                                viewport={{ once: true, amount: 0.3 }}
-                            >
-                                From in-house <br className="hidden md:block"/>
-                                to full house
-                            </motion.h2>
-                            <motion.a
-                                href="/contact"
-                                className="inline-flex items-center gap-2 text-sm md:text-lg font-regular text-white hover:opacity-70 transition-opacity px-6 py-3 rounded-full border border-white/20"
-                                initial={{ opacity: 0, y: 6 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.45, delay: 0.18 }}
-                                viewport={{ once: true, amount: 0.3 }}
-                            >
-                                Work with us
-                                <ArrowRight size={14} />
-                            </motion.a>
-                        </motion.div>
-
-                        <motion.div className="space-y-6"
-                            initial={{ opacity: 0, x: 20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.5, delay: 0.16 }}
-                            viewport={{ once: true, amount: 0.3 }}
-                        >
-                            <motion.p className="text-[#737373] text-base md:text-lg leading-relaxed font-light md:font-normal"
-                                initial={{ opacity: 0, y: 8 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.45, delay: 0.2 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                            >
-                                If the ideal creative team for building your brand does not work
-                                at Disturbed, they likely work with Disturbed. Our extended, full-house
-                                team includes 10,000+ curated creative freelancers from 100+ countries.
-                            </motion.p>
-                            <motion.p className="text-[#737373] text-base md:text-lg leading-relaxed font-light md:font-normal"
-                                initial={{ opacity: 0, y: 8 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.45, delay: 0.24 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                            >
-                                So when your brief requires very specific creative skills,
-                                knowledge of a rare language, or niche industry expertise, you
-                                still get the full package through Disturbed and don&apos;t need to
-                                shop around.
-                            </motion.p>
-                        </motion.div>
-                    </motion.div>
-
-                    {/* Brand Logos */}
-                    <div className="flex items-center justify-center gap-4 md:gap-12 flex-wrap opacity-60">
-                        {assets.brands.map((logo, i) => (
-                            <Image
-                                key={i}
-                                src={logo}
-                                alt="Brand logo"
-                                width={32}
-                                height={32}
-                                className="h-6 md:h-8 w-auto object-contain grayscale"
-                            />
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <FullHouseSection
+                title={
+                    <>
+                        From in-house <br className="hidden md:block" />
+                        to full house
+                    </>
+                }
+                paragraphs={[
+                    "If the ideal creative team for building your brand does not work at Disturbed, they likely work with Disturbed. Our extended, full-house team includes 10,000+ curated creative freelancers from 100+ countries.",
+                    "So when your brief requires very specific creative skills, knowledge of a rare language, or niche industry expertise, you still get the full package through Disturbed and don't need to shop around."
+                ]}
+                brands={assets.brands}
+                gapClass="gap-16"
+            />
 
             <Footer />
         </main>

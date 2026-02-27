@@ -172,13 +172,13 @@ export default function AboutPage() {
       <Header forceWhiteBg={true} />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 bg-white text-center px-6">
+      <section className="relative pt-32 pb-20 bg-white text-center px-6 overflow-hidden">
         {/* Gradient overlays */}
-        <div className="absolute right-0 top-1/4 w-1/3 h-1/2 bg-[#FBCFE880] blur-3xl opacity-70 rounded-full"></div>
-        <div className="absolute left-0 top-0 w-1/3 h-1/3 bg-[#FECDD399] blur-3xl opacity-70 rounded-full"></div>
-        <div className="absolute left-1/2 -translate-x-1/2 bottom-0 w-1/3 h-1/3 bg-[#FAE8FF66] blur-3xl opacity-70 rounded-full"></div>
+        <div className="absolute top-0 left-0 w-[480px] h-[220px] rounded-2xl blur-xl" style={{ background: "#FECDD399" }}></div>
+        <div className="absolute top-1/2 -translate-y-1/2 right-0 w-[360px] h-[160px] rounded-2xl blur-xl" style={{ background: "#FBCFE880" }}></div>
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[340px] h-[150px] rounded-2xl blur-xl" style={{ background: "#FAE8FF66" }}></div>
         <motion.div
-          className="max-w-3xl mx-auto"
+          className="max-w-3xl z-999 mx-auto"
           variants={heroContainer}
           initial="hidden"
           whileInView="show"
@@ -188,7 +188,7 @@ export default function AboutPage() {
             OUR STORY
           </motion.span>
 
-          <motion.h1 variants={heroItem} className="text-[#141414] text-3xl md:text-4xl lg:text-6xl font-light mb-4">
+          <motion.h1 variants={heroItem} className="text-[#141414] z-50 text-3xl md:text-4xl lg:text-6xl font-light mb-4">
             We help brands <br className="block md:hidden"/>create unforgettable experiences
           </motion.h1>
 
