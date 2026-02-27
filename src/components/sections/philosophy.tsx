@@ -86,7 +86,7 @@ const Philosophy = () => {
 
       {/* DIG Approach Section - Dark Theme */}
       <section 
-        className="bg-[#0F0F0F] py-14 md:py-24 px-6 md:px-12 relative overflow-hidden" 
+        className="bg-[#0F0F0F] py-14 md:py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden" 
         style={{ perspective: '300px' }}
       >
         {/* <FloatingSpotlight 

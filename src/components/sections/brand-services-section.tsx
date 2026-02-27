@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 
 const BrandServicesSection = () => {
   return (
-    <section className="bg-white py-12 md:py-24 px-6 md:px-12 overflow-hidden relative">
+    <section className="bg-white py-12 md:py-24 px-6 md:px-12 lg:px-32 overflow-hidden relative">
       {/* Overlay from Top Right */}
       <div
         className="absolute inset-0 pointer-events-none"

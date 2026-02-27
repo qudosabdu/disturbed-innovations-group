@@ -135,14 +135,14 @@ const LocationActivationsAbout = () => {
           <div className="bg-[#141414] rounded-[12px] p-5 overflow-hidden">
             <div
               ref={scrollRef}
-              className="flex gap-3 overflow-x-auto overflow-y-hidden snap-x snap-mandatory no-scrollbar"
+              className="flex gap-3 overflow-x-auto overflow-y-hidden snap-x snap-mandatory no-scrollbar "
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {locations.map((item, index) => (
                 <motion.div
                   key={index}
-                  className="flex-shrink-0 snap-start h-[320px] relative rounded-[8px] overflow-hidden group/card cursor-pointer location-card"
-                  // calc: (100% of container - 3 gaps of 12px) / 4 cards
+                  className="shrink-0 snap-start h-80 relative rounded-sm overflow-hidden group/card cursor-pointer w-full md:md:w-[calc((100%-36px)/3)] lg:md:w-[calc((100%-36px)/4)]"
+                  
                   
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}

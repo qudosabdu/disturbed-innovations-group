@@ -74,8 +74,8 @@ export default function FeaturedProjectsSlider() {
   };
 
   return (
-    <section className="py-12 md:py-20 bg-background overflow-hidden">
-      <div className="container px-6 md:px-12 mx-auto">
+    <section className="py-12 px-2 md:px-12 lg:px-16 md:py-20  bg-background overflow-hidden">
+      <div className="container  mx-auto">
 
         {/* Header */}
         <motion.div
@@ -147,8 +147,7 @@ export default function FeaturedProjectsSlider() {
                     {/* Tag pill */}
                     <div className="absolute top-4 left-4 z-10">
                       <span
-                        className="px-3 py-1.5 text-[11px] font-medium rounded-full bg-white/90 backdrop-blur-sm text-[#141414] shadow-sm"
-                        style={{ fontSize: isTablet ? '8px' : undefined }}
+                        className="px-3 py-1.5 text-sm md:text-[8px] lg:text-[12px] font-medium rounded-full bg-white/90 backdrop-blur-sm text-[#141414] shadow-sm"
                       >
                         {project.tag}
                       </span>

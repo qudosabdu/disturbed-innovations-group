@@ -76,7 +76,7 @@ const LocationActivations = () => {
   }, []);
 
   return (
-    <section className="bg-dark-section py-12 md:py-24 overflow-hidden text-white relative">
+    <section className="bg-dark-section py-12 md:py-24 lg:px-12 overflow-hidden text-white relative">
       <GradientBackground />
       {/* Overlay from Top Right */}
       <div
@@ -141,7 +141,7 @@ const LocationActivations = () => {
               {locations.map((item, index) => (
                 <motion.div
                   key={index}
-                  className="flex-shrink-0 snap-start h-[320px] relative rounded-[8px] overflow-hidden group/card cursor-pointer w-full md:w-[calc((100%_-_36px)_/_4)]"
+                  className="shrink-0 snap-start h-80 relative rounded-sm overflow-hidden group/card cursor-pointer w-full md:md:w-[calc((100%-36px)/3)] lg:md:w-[calc((100%-36px)/4)]"
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.08 }}
