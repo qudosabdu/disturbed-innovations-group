@@ -251,7 +251,7 @@ export default function StudioPage() {
       </section>
 
       {/* Full-Service Creative Production */}
-      <section className="py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+      <section className="py-10 md:py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         <div className="max-w-7xl mx-auto">
           <motion.div
             className="text-center mb-16"
@@ -261,7 +261,7 @@ export default function StudioPage() {
             viewport={{ once: true, amount: 0.2 }}
           >
             <motion.span variants={sectionChild} className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">WHAT WE DO</motion.span>
-            <motion.h2 variants={sectionChild} className="text-[#141414] mb-4 font-light text-2xl md:text-5xl lg:text-6xl">Full-Service Creative Production</motion.h2>
+            <motion.h2 variants={sectionChild} className="text-[#141414] mb-4 font-light text-xl md:text-5xl lg:text-6xl">Full-Service Creative Production</motion.h2>
             <motion.p variants={sectionChild} className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">
               Our in-house creative team brings your vision to life with cutting-edge technology and artistic excellence.
             </motion.p>
@@ -281,7 +281,7 @@ export default function StudioPage() {
                 {services.map((service) => (
                   <button
                     key={service}
-                    className="text-left py-4 md:py-5 border-t border-[#141414]/10  text-lg md:text-3xl text-[#737373] hover:text-[#141414] font-light"
+                    className="text-left py-4 md:py-5 border-t border-[#141414]/10 text-base md:text-lg lg:text-3xl text-[#141414] hover:text-[#737373] font-light"
                   >
                     {service}
                   </button>
@@ -320,7 +320,7 @@ export default function StudioPage() {
               <motion.span
                 key={cap}
                 variants={capabilityItem}
-                className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414] px-4 md:px-6 py-2 md:py-3 rounded-xl md:rounded-2xl text-sm font-normal md:font-medium flex items-center justify-center min-w-[120px] md:min-w-[220px]"
+                className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414] px-4 md:px-6 py-2 md:py-3 rounded-xl md:rounded-2xl text-sm font-normal md:font-medium flex items-center justify-center min-w-30 md:min-w-55"
               >
                 {cap}
               </motion.span>
@@ -337,8 +337,8 @@ export default function StudioPage() {
         <GradientBackground />
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div className="text-center mb-16" variants={processSection} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-            <motion.span variants={processHeading} className="label-caps text-white font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">OUR PROCESS</motion.span>
-            <motion.h2 variants={processHeading} className="text-white font-light text-2xl md:text-5xl lg:text-6xl mb-16">From concept to creation</motion.h2>
+            <motion.span variants={processHeading} className="label-caps text-white font-medium text-xs md:text-[13px] mb-4 block tracking-widest">OUR PROCESS</motion.span>
+            <motion.h2 variants={processHeading} className="text-white font-light text-2xl md:text-4xl lg:text-5xl mb-16">From concept to creation</motion.h2>
           </motion.div>
 
           <motion.div className="grid grid-cols-2 md:grid-cols-4 gap-8" variants={processGrid} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}>

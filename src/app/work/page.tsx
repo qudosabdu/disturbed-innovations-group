@@ -147,7 +147,7 @@ export default function WorkPage() {
       <Header forceWhiteBg={true} />
 
       {/* Hero Section */}
-      <section className="pt-40 pb-20 px-6 md:px-12 lg:px-24 bg-gradient-to-b from-[#F8F6FF] to-white text-center relative overflow-hidden">
+      <section className="pt-40 pb-20 px-6 md:px-12 lg:px-32 bg-gradient-to-b from-[#F8F6FF] to-white text-center relative overflow-hidden">
         {/* Overlay from Top Left */}
         <div 
           className="absolute inset-0"
@@ -198,7 +198,7 @@ export default function WorkPage() {
       </section>
 
       {/* Filter Tabs */}
-      <section className="py-8 px-6 md:px-12 lg:px-32 bg-white border-b border-black/5">
+      <section className="py-8 px-6 md:px-12 lg:px-24 bg-white border-b border-black/5">
         <div
           className="max-w-7xl mx-auto flex flex-nowrap items-center md:justify-center gap-3 overflow-x-auto touch-pan-x"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
@@ -223,7 +223,7 @@ export default function WorkPage() {
       </section>
 
       {/* Projects Grid */}
-      <section className="py-16 px-6 md:px-12 lg:px-24 bg-white">
+      <section className="py-16 px-6 md:px-12 lg:px-32 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {filteredProjects.map((project, index) => (

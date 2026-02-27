@@ -171,7 +171,7 @@ export default function HypertouchPage() {
             />
 
             {/* Technology Section */}
-            <section className="p-6 md:p-10 lg:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+            <section className="px-6 md:px-10 py-10 lg:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
                 <div className="max-w-7xl mx-auto">
                     <motion.div
                         className="grid lg:grid-cols-2 gap-13 items-start"
@@ -259,8 +259,8 @@ export default function HypertouchPage() {
                 </div>
             </section>
 
-
-            <section className="relative overflow-hidden py-5 md:py-10 px-6 md:px-12 lg:px-32 bg-[#141414]">
+            {/* APPLICATIONS */}
+            <section className="relative overflow-hidden py-10 px-6 md:px-12 lg:px-32 bg-[#141414]">
                 <GradientBackground />
                 <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
                 <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, #6E0CC3 0%, #141414 50%)", filter: "blur(150px)" }}></div>
@@ -350,7 +350,7 @@ export default function HypertouchPage() {
             </section>
 
             {/* Gallery Section */}
-            <section className="relative py-10 md:py-32 px-6 md:px-12 lg:px-24">
+            <section className="relative py-10 md:py-32 px-6 md:px-12 lg:px-32">
                 <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #F3E8FF 100%)", zIndex: 0 }}></div>
                 <div className="max-w-7xl mx-auto relative z-10">
                     <motion.div className="text-center mb-12"
@@ -434,13 +434,13 @@ export default function HypertouchPage() {
             </section>
 
             {/* From In-House to Full House Section */}
-            <section className="relative overflow-hidden py-10  md:py-32 px-6 md:px-12 lg:px-24 bg-[#141414]">
+            <section className="relative overflow-hidden py-10 md:py-32 px-6 md:px-12 lg:px-32 bg-[#141414]">
                 <GradientBackground />
                 <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
                 <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
                 <div className="max-w-7xl mx-auto relative z-10">
                     <motion.div
-                        className="grid lg:grid-cols-2 gap-16 items-start mb-16"
+                        className="grid lg:grid-cols-2 gap-8 md:gap-16 items-start mb-16"
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
@@ -463,7 +463,7 @@ export default function HypertouchPage() {
                             </motion.h2>
                             <motion.a
                                 href="/contact"
-                                className="inline-flex items-center gap-2 text-sm font-medium text-white hover:opacity-70 transition-opacity px-6 py-3 rounded-full border border-white/20"
+                                className="inline-flex items-center gap-2 text-sm md:text-lg font-regular text-white hover:opacity-70 transition-opacity px-6 py-3 rounded-full border border-white/20"
                                 initial={{ opacity: 0, y: 6 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.45, delay: 0.18 }}

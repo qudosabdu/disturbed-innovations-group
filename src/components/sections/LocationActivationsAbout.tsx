@@ -82,7 +82,7 @@ const LocationActivationsAbout = () => {
   };
 
   return (
-    <section className="bg-white md:px-10 lg:px-32 py-12 md:py-24 overflow-hidden text-white relative">
+    <section className="bg-white px-6 md:px-10 lg:px-32 py-12 md:py-24 overflow-hidden text-white relative">
       {/* Overlay from Top Right */}
       <div
         className="absolute inset-0"
@@ -103,10 +103,10 @@ const LocationActivationsAbout = () => {
           <motion.p variants={headingItem} className="label-caps mb-2 text-[#737373] tracking-[0.2em] text-[13px] uppercase font-medium">
             Global Reach
           </motion.p>
-          <motion.h2 variants={headingItem} className="text-2xl md:text-6xl  text-[#141414] font-normal leading-[1.2] tracking-[-0.01em] mb-4">
+          <motion.h2 variants={headingItem} className="text-2xl md:text-4xl  text-[#141414] font-normal leading-[1.2] tracking-[-0.01em] mb-4">
             Where We Activate
           </motion.h2>
-          <motion.p variants={headingItem} className="text-[#737373] text-lg font-light max-w-2xl mx-auto ">
+          <motion.p variants={headingItem} className="text-[#737373] text-sm md:text-lg font-light max-w-2xl mx-auto ">
             Explore where our brand experiences connect with audiences.
           </motion.p>
         </motion.div>

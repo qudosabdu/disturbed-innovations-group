@@ -42,11 +42,11 @@ export default function ContactPage() {
         
         <div className="max-w-4xl mx-auto relative z-10">
           <span className="label-caps text-[#737373] mb-4 block tracking-[0.1em] text-xs md:text-[13px] uppercase">GET IN TOUCH</span>
-          <h1 className="text-[#141414] mb-6 font-light text-2xl md:text-4xl lg:text-6xl">
+          <h1 className="text-[#141414] mb-6 font-light text-3xl md:text-4xl lg:text-6xl">
             Let&apos;s create something amazing together
           </h1>
           <p className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto leading-relaxed">
-            Fill out the form below & one of our team members will get back to you ASAP
+            Fill out the form below & one of our team members  <br className="block md:hidden"/>will get back to you ASAP
           </p>
         </div>
       </section>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                     value={form.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3.5 rounded-[4px] border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all"
                   />
                 </div>
                 <div>
@@ -88,7 +88,7 @@ export default function ContactPage() {
                     value={form.company}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3.5 rounded-[4px] border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all"
                   />
                 </div>
               </div>
@@ -105,7 +105,7 @@ export default function ContactPage() {
                     value={form.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3.5 rounded-[4px] border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all"
                   />
                 </div>
                 <div>
@@ -119,7 +119,7 @@ export default function ContactPage() {
                     value={form.phone}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all"
+                    className="w-full px-4 py-3.5 rounded-[4px] border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all"
                   />
                 </div>
               </div>
@@ -135,13 +135,13 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3.5 rounded-xl border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#A1A1AA] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all resize-none"
+                  className="w-full px-4 py-3.5 rounded-xl border border-[#E6E6E680] bg-white text-[#141414] text-sm placeholder:text-[#141414] focus:outline-none focus:ring-2 focus:ring-[#141414]/10 focus:border-transparent transition-all resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 bg-white border border-[#141414]/10 text-sm md:text-base text-[#141414] px-8 py-3.5 rounded-full text-sm font-medium hover:bg-[#141414] hover:text-white transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 bg-white border border-[#141414]/10 md:text-base text-[#141414] px-8 py-3.5 rounded-full text-sm font-medium hover:bg-[#141414] hover:text-white transition-colors shadow-sm"
               >
                 <Send className="w-3 md:w-4 h-3 md:h-4" />
                 Send Message

@@ -130,7 +130,7 @@ export default function HyperGramPage() {
   };
 
   return (
-    <main className="bg-white text-[#0A0A0A]">
+    <main className="bg-white text-[#141414]">
       <Header />
 
       {/* Hero Section */}
@@ -288,7 +288,7 @@ export default function HyperGramPage() {
       </section>
 
       {/* Gallery Section */}
-      <section className="relative py-10 md:py-32 px-6 md:px-12 lg:px-24">
+      <section className="relative py-10 md:py-32 px-6 md:px-12 lg:px-32">
         <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 50%, #F3E8FF 100%)", zIndex: 0 }}></div>
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div
@@ -365,7 +365,7 @@ export default function HyperGramPage() {
       </section>
 
       {/* From In-House to Full House Section */}
-      <section className="relative overflow-hidden py-10  md:py-32 px-6 md:px-12 lg:px-24 bg-[#141414]">
+      <section className="relative overflow-hidden py-10  md:py-32 px-6 md:px-12 lg:px-32 bg-[#141414]">
         
         <div className="absolute top-0 left-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 0% 0%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2" style={{ background: "radial-gradient(circle at 100% 100%, rgba(110,12,195,0.4) 0%, transparent 100%)", filter: "blur(150px)", zIndex: 1 }}></div>

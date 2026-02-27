@@ -138,7 +138,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
       className={`relative w-full overflow-hidden bg-black ${
         layout === "minimal"
           ? "min-h-screen"
-          : "h-[50vh] sm:h-[55vh] md:h-[70vh] lg:h-[85vh] min-h-[320px] sm:min-h-[360px] md:min-h-[480px] lg:min-h-[600px]"
+          : "h-[50vh] sm:h-[55vh] md:h-[70vh] lg:h-[85vh] min-h-80 sm:min-h-90 md:min-h-120 lg:min-h-150"
       } ${className}`}
     >
       {/* Background Video */}
@@ -152,17 +152,17 @@ const VideoHero: React.FC<VideoHeroProps> = ({
       />
 
       {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20" />
 
       {/* ============================= */}
       {/* GLASS CARD LAYOUT */}
       {/* ============================= */}
 
       {layout === "glass-bottom" && (
-        <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-6">
+        <div className="absolute bottom-0 left-0 lg:left-20 right-0 p-1 sm:p-2 md:p-4">
           <div className="max-w-7xl md:mx-auto px-4 sm:px-6">
             <motion.div
-              className="bg-black/40 backdrop-blur-lg rounded-2xl p-3 sm:p-5 md:p-8 max-w-3xs sm:max-w-lg md:max-w-sm ml-4 md:ml-0 border border-white/10"
+              className="bg-black/40 backdrop-blur-lg rounded-2xl p-3 sm:p-5 md:p-8 max-w-3xs sm:max-w-lg md:max-w-sm ml-1 md:ml-0 border border-white/10"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}

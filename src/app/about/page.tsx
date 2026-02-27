@@ -172,7 +172,11 @@ export default function AboutPage() {
       <Header forceWhiteBg={true} />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-b from-[#F5F0FF] to-white text-center px-6">
+      <section className="relative pt-32 pb-20 bg-white text-center px-6">
+        {/* Gradient overlays */}
+        <div className="absolute right-0 top-1/4 w-1/3 h-1/2 bg-[#FBCFE880] blur-3xl opacity-70 rounded-full"></div>
+        <div className="absolute left-0 top-0 w-1/3 h-1/3 bg-[#FECDD399] blur-3xl opacity-70 rounded-full"></div>
+        <div className="absolute left-1/2 -translate-x-1/2 bottom-0 w-1/3 h-1/3 bg-[#FAE8FF66] blur-3xl opacity-70 rounded-full"></div>
         <motion.div
           className="max-w-3xl mx-auto"
           variants={heroContainer}
@@ -184,8 +188,8 @@ export default function AboutPage() {
             OUR STORY
           </motion.span>
 
-          <motion.h1 variants={heroItem} className="text-[#141414] text-3xl md:text-4xl lg:text-6xl font-light mb-6">
-            We help brands create unforgettable experiences
+          <motion.h1 variants={heroItem} className="text-[#141414] text-3xl md:text-4xl lg:text-6xl font-light mb-4">
+            We help brands <br className="block md:hidden"/>create unforgettable experiences
           </motion.h1>
 
           <motion.p variants={heroItem} className="text-[#737373] text-sm md:text-[17px] font-normal max-w-md mx-auto leading-relaxed">
@@ -258,7 +262,7 @@ export default function AboutPage() {
             <h2 className="text-[#141414] font-light text-2xl md:text-4xl lg:text-5xl">How We Work</h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-16 items-start">
+          <div className="grid md:grid-cols-2 gap-4 md:gap-16 items-start">
             {/* Steps */}
             <div className="flex flex-col relative">
               {approachSteps.map((step) => (
@@ -289,9 +293,9 @@ export default function AboutPage() {
             </div>
 
             {/* Right side content */}
-            <div className="grid gap-6">
+            <div className="grid gap-4 md:gap-6">
               <motion.div variants={workItem} className="bg-[#ffffff]/50 border border-white/20 rounded-xl p-8">
-                <p className="text-[#141414] text-[15px] leading-relaxed font-light mb-6">
+                <p className="text-[#141414] text-sm md:text-[15px] leading-relaxed font-light mb-6">
                   If the ideal creative team for building your brand does not work at Disturbed, they likely work with Disturbed. Our extended, full-house team includes 10,000+ curated creative freelancers from 100+ countries.
                 </p>
                 <a

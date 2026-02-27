@@ -310,11 +310,11 @@ export default function ProjectDetailPage() {
   };
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background ">
       <Header forceWhiteBg={true} />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-6 md:px-12 lg:px-24 relative">
+      <section className="pt-32 pb-16 px-6 md:px-12 lg:px-32 relative">
         <div
           className="absolute inset-0"
           style={{
@@ -387,7 +387,7 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Video Section */}
-      <section className="py-20 px-6 md:px-12 lg:px-24 bg-[#0F0F0F] text-white">
+      <section className="py-20 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white">
         {/* <GradientBackground /> */}
         <motion.div 
           className="max-w-4xl mx-auto text-center mb-10"
@@ -405,7 +405,7 @@ export default function ProjectDetailPage() {
           </p>
         </motion.div>
         <motion.div 
-          className="max-w-4xl mx-auto relative rounded-2xl overflow-hidden aspect-video bg-[#1A1A1A]"
+          className="max-w-5xl mx-auto relative rounded-2xl overflow-hidden aspect-video bg-[#1A1A1A]"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -442,8 +442,8 @@ export default function ProjectDetailPage() {
         </motion.div>
       </section>
 
-      {/* Stats */}
-      <section className="py-6 md:py-16 px-6 md:px-12 lg:px-24 bg-white border-b border-black/5">
+      {/* Stats */} 
+      <section className="py-6 md:py-16 px-6 md:px-12 lg:px-32 bg-white border-b border-black/5">
         <motion.div 
           className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center"
           initial={{ opacity: 0, y: 30 }}
@@ -467,7 +467,7 @@ export default function ProjectDetailPage() {
       </section>
 
       {/* Overview + Sidebar */}
-      <section className="py-6 md:py-16 px-6 md:px-12 lg:px-24 bg-white">
+      <section className="py-6 md:py-16 px-6 md:px-12 lg:px-32 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-16">
           {/* Left: Content */}
           <motion.div
