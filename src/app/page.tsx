@@ -1,5 +1,5 @@
 import Header from "@/components/sections/header";
-import HeroSection from "@/components/sections/hero";
+// import HeroSection from "@/components/sections/hero";
 import MarqueeBanner from "@/components/sections/marquee-banner";
 import TopProjects from "@/components/sections/top-projects";
 import KeyBenefits from "@/components/sections/key-benefits";
@@ -18,7 +18,7 @@ const projects = [
     description: "Immersive holographic displays across 10+ stadiums reaching 500,000+ attendees.",
     image: Assets.uefaImage,
     tags: ["Sports", "Holographic", "Events"],
-    href: "/projects/uefa-womens-euros",
+    href: "/projects",
     additionalImages: [Assets.HyperGram],
   },
   {
@@ -26,14 +26,14 @@ const projects = [
     description: "Interactive AR experiences transforming retail spaces globally.",
     image: Assets.amazonImage,
     tags: ["Retail", "AR", "Global"],
-    href: "/projects/amazon-retail",
+    href: "/projects",
   },
   {
     title: "Pepsi",
     description: "Engaging brand activations at major events worldwide.",
     image: Assets.pepsiImage,
     tags: ["Beverage", "Events", "Experiential"],
-    href: "/projects/pepsi-campaign",
+    href: "/projects",
     additionalImages: [Assets.HyperTouch],
   },
 ];

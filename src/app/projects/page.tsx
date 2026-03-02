@@ -209,7 +209,7 @@ export default function WorkPage() {
             <motion.button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`flex-shrink-0 whitespace-nowrap px-3 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm rounded-full font-normal transition-all duration-300 ${activeCategory === cat
+              className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm rounded-full font-normal transition-all duration-300 ${activeCategory === cat
                   ? "bg-[#141414] text-white"
                   : "bg-[#F4F4F5] text-[#737373] hover:bg-[#E4E4E7] hover:text-[#0A0A0A]"
                 }`}
@@ -239,7 +239,7 @@ export default function WorkPage() {
                   viewport={{ once: true }}
                 >
                   {/* Image */}
-                  <div className="relative overflow-hidden rounded-xl mb-4 aspect-[4/3] bg-[#F4F4F5]">
+                  <div className="relative overflow-hidden rounded-xl mb-4 aspect-4/3 bg-[#F4F4F5]">
                     <Image
                       src={project.image}
                       alt={project.title}
