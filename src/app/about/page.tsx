@@ -174,9 +174,9 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="relative pt-32 pb-20 bg-white text-center px-6 overflow-hidden">
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-0 w-[480px] h-[220px] rounded-2xl blur-xl" style={{ background: "#FECDD399" }}></div>
-        <div className="absolute top-1/2 -translate-y-1/2 right-0 w-[360px] h-[160px] rounded-2xl blur-xl" style={{ background: "#FBCFE880" }}></div>
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[340px] h-[150px] rounded-2xl blur-xl" style={{ background: "#FAE8FF66" }}></div>
+        <div className="absolute top-0 left-0 w-120 h-55 rounded-2xl blur-xl" style={{ background: "#FECDD399" }}></div>
+        <div className="absolute top-1/2 -translate-y-1/2 right-0 w-90 h-40 rounded-2xl blur-xl" style={{ background: "#FBCFE880" }}></div>
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-85 h-37.5 rounded-2xl blur-xl" style={{ background: "#FAE8FF66" }}></div>
         <motion.div
           className="max-w-3xl z-999 mx-auto"
           variants={heroContainer}

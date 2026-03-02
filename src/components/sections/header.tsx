@@ -31,7 +31,7 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
   }, []);
 
   const navLinks = [
-    { label: "Work", href: "/work" },
+    { label: "Work", href: "/projects" },
     { label: "HyperGram", href: "/hypergram" },
     { label: "HyperTouch", href: "/hypertouch" },
     { label: "Studio", href: "/studio" },

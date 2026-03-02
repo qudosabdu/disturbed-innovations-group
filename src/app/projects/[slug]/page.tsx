@@ -288,7 +288,7 @@ export default function ProjectDetailPage() {
         <Header />
         <div className="pt-40 pb-20 text-center">
           <h1 className="text-3xl font-normal text-[#0A0A0A]">Project not found</h1>
-          <Link href="/work" className="mt-6 inline-block text-sm text-[#A78BFA] hover:underline">
+          <Link href="/projects" className="mt-6 inline-block text-sm text-[#A78BFA] hover:underline">
             &larr; Back to Projects
           </Link>
         </div>
@@ -325,7 +325,7 @@ export default function ProjectDetailPage() {
         ></div>
         <div className="max-w-7xl mx-auto relative z-10">
           <Link
-            href="/work"
+            href="/projects"
             className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-0"
           >
             <span>&larr;</span> Back to Projects
@@ -605,7 +605,7 @@ export default function ProjectDetailPage() {
           viewport={{ once: true, amount: 0.3 }}
         >
           <Link
-            href={`/work/${project.prevProject.slug}`}
+            href={`/projects/${project.prevProject.slug}`}
             className="group flex items-center gap-3 text-xs text-[#737373] hover:text-[#0A0A0A] transition-colors"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
@@ -615,7 +615,7 @@ export default function ProjectDetailPage() {
             </div>
           </Link>
           <Link
-            href={`/work/${project.nextProject.slug}`}
+            href={`/projects/${project.nextProject.slug}`}
             className="group flex items-center gap-3 text-xs font-normal text-[#737373] hover:text-[#0A0A0A] transition-colors text-right"
           >
             <div>
@@ -650,7 +650,7 @@ export default function ProjectDetailPage() {
               Start Your Project
             </a>
             <Link
-              href="/work"
+              href="/projects"
               className="px-6 py-3 rounded-full border border-[#141414]/20 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
             >
               View More Projects

@@ -27,9 +27,9 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
   ];
 
   const workLinks = [
-    { label: "UEFA Women's Euros", href: "/projects/uefa" },
-    { label: "Amazon Prime", href: "/projects/amazon" },
-    { label: "Pepsi Max", href: "/projects/pepsi" },
+    { label: "UEFA Women's Euros", href: "/projects" },
+    { label: "Amazon Prime", href: "/projects" },
+    { label: "Pepsi Max", href: "/projects" },
     { label: "View all work", href: "/projects" },
   ];
 
@@ -41,8 +41,28 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
   ];
 
   const socialLinks = [
-    { label: "Instagram", href: "https://www.instagram.com/disturbedmediagroup/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/disturbedmediagroup/" },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/disturbedmediagroup/",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+          <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+        </svg>
+      ),
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/disturbedmediagroup/",
+      icon: (
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect width="4" height="12" x="2" y="9" />
+          <circle cx="4" cy="4" r="2" />
+        </svg>
+      ),
+    },
   ];
 
   return (
@@ -89,7 +109,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
       )}
 
       {/* Dark Main Footer Body */}
-      <section className="bg-[#0F0F0F] text-white pt-10 md:pt-24 pb-8 px-6 md:px-12 lg:px-32 text-[14px]">
+      <section className="bg-dark-section text-white pt-10 md:pt-24 pb-8 px-6 md:px-12 lg:px-32 text-[14px]">
         <div className="max-w-7xl mx-auto">
           
           {/* Tagline and Contact Boxes */}
@@ -97,7 +117,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
             <div>
               <h1 className="text-2xl md:text-4xl lg:text-5xl font-medium leading-[1.1] tracking-tight text-white mb-0 max-w-md">
                 Make Your Brand <br />
-                <span className="underline decoration-1 underline-offset-[12px]">Stand Out</span>
+                <span className="underline decoration-1 underline-offset-12">Stand Out</span>
               </h1>
             </div>
 
@@ -158,7 +178,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
 
             {/* Services Column */}
             <div className="flex flex-col gap-3">
-              <h5 className="font-medium text-sm md:text-base text-white mb-4">Services</h5>
+              <h5 className="font-medium text-sm md:text-base text-white mb-4">Our Services</h5>
               {servicesLinks.map((link) => (
                 <a key={link.label} href={link.href} className="text-white/60 hover:text-white transition-colors text-xs md:text-sm font-normal">
                   {link.label}
@@ -170,8 +190,9 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
             <div className="flex flex-col gap-3">
               <h5 className="font-medium text-sm md:text-base text-white mb-4">Social</h5>
               {socialLinks.map((link) => (
-                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors text-xs md:text-sm font-normal">
-                  {link.label}
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white transition-colors text-xs md:text-sm font-normal flex text-end gap-2">
+                  {link.icon}
+                  <span>{link.label}</span>
                 </a>
               ))}
             </div>

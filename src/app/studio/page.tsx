@@ -183,7 +183,7 @@ export default function StudioPage() {
             </motion.a>
             <motion.a
               variants={heroChild}
-              href="/work"
+              href="/projects"
               className="border border-[#14141433] text-[#141414] px-6 md:px-8 py-2.5 md:py-3.5 rounded-full text-xs md:text-[15px] font-normal hover:bg-[#0A0A0A] hover:text-white transition-colors"
             >
               View Portfolio

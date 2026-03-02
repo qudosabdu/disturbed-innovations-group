@@ -231,7 +231,7 @@ export default function WorkPage() {
               project.slug ? (
                 <motion.a
                   key={`${project.title}-${index}`}
-                  href={`/work/${project.slug}`}
+                  href={`/projects/${project.slug}`}
                   className="group block"
                   initial={{ opacity: 0, y: 50 }}
                   whileInView={{ opacity: 1, y: 0 }}

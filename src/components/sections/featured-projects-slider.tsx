@@ -40,7 +40,7 @@ const projects: Project[] = [
   },
   {
     id: 5,
-    title: "Europ Sports Activation",
+    title: "Europe Sports Activation",
     image: Assets.WomensEuros,
     tag: "Sports Activation",
   },
