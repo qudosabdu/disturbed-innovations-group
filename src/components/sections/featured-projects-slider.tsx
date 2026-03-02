@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import Image, { StaticImageData } from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import Assets from "@/lib/assests";
+import { projects as sharedProjects } from '@/lib/data';
 import { motion } from "framer-motion";
 
 interface Project {
@@ -13,38 +13,12 @@ interface Project {
   tag: string;
 }
 
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "WWE 02 Arena",
-    image: Assets.WWE_Live,
-    tag: "Sports Entertainment",
-  },
-  {
-    id: 2,
-    title: "Bahamas Tourism Board",
-    image: Assets.BahamasHypergram,
-    tag: "Travel & Tourism",
-  },
-  {
-    id: 3,
-    title: "Mastercard Priceless",
-    image: Assets.MasterCard,
-    tag: "Brand Campaign",
-  },
-  {
-    id: 4,
-    title: "Nescafe Experience",
-    image: Assets.NescafeExperience,
-    tag: "Product Launch",
-  },
-  {
-    id: 5,
-    title: "Europe Sports Activation",
-    image: Assets.WomensEuros,
-    tag: "Sports Activation",
-  },
-];
+const featuredProjects: Project[] = sharedProjects.map((p, i) => ({
+  id: i + 1,
+  title: p.title,
+  image: p.image as any,
+  tag: (p.tags && p.tags.length ? p.tags[0] : p.category) || '',
+}));
 
 export default function FeaturedProjectsSlider() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
@@ -123,7 +97,7 @@ export default function FeaturedProjectsSlider() {
             className="flex gap-[20px] overflow-x-auto overflow-y-hidden snap-x snap-mandatory touch-pan-x no-scrollbar"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" as any }}
           >
-            {projects.map((project, index) => (
+            {featuredProjects.map((project, index) => (
               <motion.div
                 key={project.id}
                 className="flex-shrink-0 snap-start w-full md:w-[calc(25%-15px)]"

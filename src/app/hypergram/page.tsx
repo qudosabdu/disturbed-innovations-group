@@ -211,7 +211,7 @@ export default function HyperGramPage() {
               viewport={{ once: true, amount: 0.3 }}
             >
               <video
-                src="/assets/videos/Nespresso.webm"
+                src="/assets/videos/Signify-transperancy.webm"
                 autoPlay
                 loop
                 muted

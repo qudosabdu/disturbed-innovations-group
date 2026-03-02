@@ -1,6 +1,9 @@
+"use client";
+
 import React from 'react';
 import Image from 'next/image';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 import Assets from '@/lib/assests';
 
 type FooterProps = {
@@ -34,10 +37,10 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
   ];
 
   const servicesLinks = [
-    { label: "Experiential", href: "/services/experiential" },
-    { label: "Brand Activations", href: "/services/activations" },
-    { label: "AR/VR Experiences", href: "/services/ar-vr" },
-    { label: "Holographic Displays", href: "/services/holograms" },
+    { label: "Hyper Gram", href: "/hypergram" },
+    { label: "Hyper Touch", href: "/hypertouch" },
+    { label: "Studio", href: "/studio" },
+    // { label: "Holographic Displays", href: "/services/holograms" },
   ];
 
   const socialLinks = [
@@ -69,14 +72,21 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
     <footer className="w-full">
       {/* Top Purple Gradient Section */}
       {!gradientOff && (
-        <section className="py-10 md:py-24 px-6 md:px-12 lg:px-32"
+        <section
+          className="py-10 md:py-24 px-6 md:px-12 lg:px-32"
           style={{
             background: 'linear-gradient(113.56deg, #D6C4D9 0%, #C9BCD7 25%, #CBCBDC 50%, #C8C0D8 75%, #FFFFFF 100%)'
           }}
         >
           <div className="max-w-7xl mx-auto">
           {/* Navigation with Arrow Links */}
-          <div className="grid md:grid-cols-3 gap-12 mb-16">
+          <motion.div
+            className="grid md:grid-cols-3 gap-12 mb-16"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+          >
             {navLinks.map((link) => (
               <a
                 key={link.label}
@@ -89,10 +99,17 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
                 </span>
               </a>
             ))}
-          </div>
+          </motion.div>
 
           {/* Hire Us Call to Action Card */}
-          <div className="glass-card backdrop-blur-md rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/60 shadow-sm" style={{ background: 'linear-gradient(96.68deg, #E0D7EA 0%, #D5CFE3 100%)' }}>
+          <motion.div
+            className="glass-card backdrop-blur-md rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/60 shadow-sm"
+            style={{ background: 'linear-gradient(96.68deg, #E0D7EA 0%, #D5CFE3 100%)' }}
+            initial={{ opacity: 0, scale: 0.99 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+          >
             <div>
               <h2 className="text-xl md:text-3xl font-normal text-[#141414] mb-2 tracking-tight">Ready to Collaborate?</h2>
               <p className="text-[#141414B2] text-sm md:text-lg font-light">We&apos;re ready when you are.</p>
@@ -103,7 +120,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
             >
               Hire us
             </a>
-          </div>
+          </motion.div>
           </div>
         </section>
       )}
@@ -201,12 +218,12 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
           {/* Copyright Bottom Bar */}
           <div className="border-t border-white/5 md:pt-6 flex flex-col md:flex-row justify-center items-center text-xs md:text-sm text-white/40 font-normal gap-2 md:gap-1">
             <p className="">© {currentYear} Disturbed Innovations Group. All rights reserved.</p>
-              <p className="text-center">
+              {/* <p className="text-center">
                 Developed by{' '}
                 <a href="https://khronix.co/" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white transition-colors">
                   Khronix
                 </a>
-              </p>
+              </p> */}
             {/* <div className="flex items-center gap-6">
               <a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a>
               <a href="/terms" className="hover:text-white transition-colors">Terms of Service</a>

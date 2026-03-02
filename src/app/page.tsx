@@ -16,7 +16,7 @@ const projects = [
   {
     title: "UEFA Women's Euros 2025",
     description: "Immersive holographic displays across 10+ stadiums reaching 500,000+ attendees.",
-    image: Assets.uefaImage,
+    image: Assets.UefaHypergram,
     tags: ["Sports", "Holographic", "Events"],
     href: "/projects",
     additionalImages: [Assets.HyperGram],

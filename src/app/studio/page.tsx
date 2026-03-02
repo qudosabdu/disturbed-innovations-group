@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
@@ -9,61 +9,7 @@ import Assets from "@/lib/assests";
 import { sub } from "date-fns";
 import VideoHero from "@/components/sections/VideoHero";
 import GradientBackground from "@/components/GradientBackground";
-
-const showcaseItems = [
-  {
-    title: "Holographic Product Launch",
-    subtitle:"3D / Motion",
-    image: Assets.Studio1.src,
-  },
-  {
-    title: "Interactive Brand Experience",
-    subtitle:"Immersive",
-    image: Assets.Studio2.src,
-  },
-  {
-    title: "Event Visual Design",
-    subtitle:"Creative Direction",
-    image: Assets.Studio3.src,
-  },
-];
-
-const services = [
-  "3D Content Creation",
-  "Motion Design",
-  "Creative Concepting",
-  "Immersive Experiences",
-];
-
-const capabilities = [
-  "Brand Identity",
-  "VFX & CGI",
-  "Multi-platform Content",
-  "Photography",
-];
-
-const processSteps = [
-  {
-    number: "01",
-    title: "Discovery",
-    description: "We learn about your brand, goals, and vision.",
-  },
-  {
-    number: "02",
-    title: "Concept",
-    description: "Our team develops creative concepts and strategies.",
-  },
-  {
-    number: "03",
-    title: "Production",
-    description: "We bring concepts to life with cutting-edge tech.",
-  },
-  {
-    number: "04",
-    title: "Delivery",
-    description: "Final assets optimised for all platforms.",
-  },
-];
+import { showcaseItems, services, capabilities, processSteps } from '@/lib/data';
 
 const heroVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -150,6 +96,49 @@ const processItem = {
 
 export default function StudioPage() {
 
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
+
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.muted = isMuted;
+  }, [isMuted]);
+
+  function toggleMute() {
+    if (!videoRef.current) return;
+    const newMuted = !isMuted;
+    setIsMuted(newMuted);
+    videoRef.current.muted = newMuted;
+    videoRef.current.volume = 1;
+    if (!newMuted) {
+      const playPromise = videoRef.current.play();
+      if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+    }
+  }
+
+  function SpeakerToggle() {
+    return (
+      <button
+        onClick={toggleMute}
+        aria-pressed={!isMuted}
+        aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+        className="w-11 h-11 rounded-full bg-white/90 flex items-center justify-center shadow-md hover:scale-105 transition-transform"
+      >
+        {isMuted ? (
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5 text-[#141414]">
+            <path d="M9 9v6h4l5 5V4l-5 5H9z" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+            <line x1="1" y1="1" x2="23" y2="23" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        ) : (
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-5 h-5 text-[#141414]">
+            <path d="M9 9v6h4l5 5V4l-5 5H9z" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M15 9a4 4 0 0 1 0 6" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M17.5 6.5a8 8 0 0 1 0 11" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
+      </button>
+    );
+  }
+
   return (
     <main className="min-h-screen bg-white">
       <Header forceWhiteBg={true} />
@@ -195,9 +184,11 @@ export default function StudioPage() {
       {/* 3D Video Section  */}
       <section className="">
         <div className="">
-          <div className="relative w-full " style={{ paddingTop: '56.25%' }}>
+          <div className="relative w-full h-75 md:h-112.5 lg:h-150">
             <video
-              src="/assets/videos/Signify-transperancy.webm"
+              ref={videoRef}
+              id="studio-showreel"
+              src="/assets/videos/Animation-Showreel.webm"
               className="absolute inset-0 w-full h-full object-cover"
               autoPlay
               muted
@@ -205,6 +196,10 @@ export default function StudioPage() {
               playsInline
               preload="metadata"
             />
+            {/* Speaker control (bottom-right) */}
+            <div className="absolute bottom-4 right-4">
+              <SpeakerToggle />
+            </div>
           </div>
         </div>
       </section>
