@@ -136,10 +136,14 @@ export default function HypertouchPage() {
 
             <VideoHero
                 videoSrc="/assets/videos/Hypertouch_2022.mp4"
-                layout="glass-bottom"
+                layout="minimal"
                 playVariant="glass"
-                logoSrc={Assets.HyperTouch}
+                pauseWhenOutOfView
+                showGlassCard
                 autoOpenAfter={15000}
+                logoSrc={Assets.HyperTouch}
+                logoWidth={180}
+                logoHeight={30}
                 title="App-free augmented reality experiences"
                 description="Seamless AR directly into consumers hands—no app downloads required."
             />

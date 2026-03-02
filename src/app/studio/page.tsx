@@ -193,27 +193,21 @@ export default function StudioPage() {
       </section>
 
       {/* 3D Video Section  */}
-        <section className="">
-          <div className="">
-            <div className="relative w-full " style={{ paddingTop: '56.25%' }}>
-              <img
-                src={Assets.Studio1?.src ?? Assets.Studio1}
-                alt="Studio video thumbnail"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-
-              <button
-                type="button"
-                aria-label="Play video"
-                className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#E86500] text-white rounded-full w-16 h-16 md:w-20 md:h-20 flex items-center justify-center shadow-md hover:scale-105 transition-transform"
-              >
-                <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="ml-[2px]">
-                  <path d="M2 1.99998V20.0001L16 11.0001L2 1.99998Z" fill="currentColor" />
-                </svg>
-              </button>
-            </div>
+      <section className="">
+        <div className="">
+          <div className="relative w-full " style={{ paddingTop: '56.25%' }}>
+            <video
+              src="/assets/videos/Signify-transperancy.webm"
+              className="absolute inset-0 w-full h-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
           </div>
-        </section>
+        </div>
+      </section>
 
       {/* Showcase Grid */}
       <section className="py-10 md:py-20 px-6 md:px-12 lg:px-32">

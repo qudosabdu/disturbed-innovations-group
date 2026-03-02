@@ -140,11 +140,15 @@ export default function HyperGramPage() {
 
       <VideoHero
         videoSrc="/assets/videos/Hypergram Showreel_2026_Jan.mp4"
-        layout="glass-bottom"
+        layout="minimal"
         playVariant="glass"
-        logoSrc={Assets.HyperGram}
-        title="The future of holographic technology"
+        pauseWhenOutOfView
+        showGlassCard
         autoOpenAfter={15000}
+        logoSrc={Assets.HyperGram}
+        logoWidth={180}
+        logoHeight={30}
+        title="The future of holographic technology"
         description="Revolutionary 3D experiences with holographic content — no screens required."
       />
       {/* Technology Section */}
@@ -192,7 +196,7 @@ export default function HyperGramPage() {
 
               <a
                 href="/contact"
-                className=" font-normal border-[#141414]/10 text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full  transition-all border-1"
+                className="font-normal text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full transition-all"
               >
                 Contact Us
               </a>
@@ -200,18 +204,18 @@ export default function HyperGramPage() {
 
             {/* Hologram Visual */}
             <motion.div
-              className="rounded-lg overflow-hidden flex items-center justify-center md:min-h-[500px]"
+              className="w-full rounded-lg overflow-hidden flex items-center justify-center md:min-h-[500px]"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true, amount: 0.3 }}
             >
               <video
-                src="/assets/videos/Signify_Transperancy.mp4"
+                src="/assets/videos/Nespresso.webm"
                 autoPlay
                 loop
                 muted
-                className="w-full h-full object-cover rounded-lg"
+                className="w-full h-auto object-contain rounded-lg"
               />
             </motion.div>
           </motion.div>

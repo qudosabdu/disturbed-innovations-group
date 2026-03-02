@@ -132,9 +132,9 @@ export default function FeaturedProjectsSlider() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <a href={`/projects/${project.id}`} className="block group/card">
+                <div  className="block group/card">
                   {/* Image */}
-                  <div className="relative aspect-[3/4] rounded-2xl overflow-hidden mb-4">
+                  <div className="relative aspect-3/4 rounded-2xl overflow-hidden mb-4">
                     <Image
                       src={project.image}
                       alt={project.title}
@@ -157,7 +157,7 @@ export default function FeaturedProjectsSlider() {
                   <h3 className="text-[15px] md:text-sm lg:text-[17px] font-semibold text-[#141414] group-hover/card:text-[#737373] transition-colors duration-300 leading-snug">
                     {project.title}
                   </h3>
-                </a>
+                </div>
               </motion.div>
             ))}
           </div>

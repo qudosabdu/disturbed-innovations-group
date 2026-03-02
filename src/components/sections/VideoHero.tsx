@@ -26,6 +26,8 @@ interface VideoHeroProps {
 
   logoSrc?: string;
   logoAlt?: string;
+  logoWidth?: number;
+  logoHeight?: number;
 
   title?: string;
   description?: string;
@@ -34,8 +36,8 @@ interface VideoHeroProps {
 
   autoOpenAfter?: number;
   pauseWhenOutOfView?: boolean;
-
   className?: string;
+  showGlassCard?: boolean;
 }
 
 /* ============================= */
@@ -48,12 +50,15 @@ const VideoHero: React.FC<VideoHeroProps> = ({
   playVariant = "glass",
   logoSrc,
   logoAlt = "Logo",
+  logoWidth = 140,
+  logoHeight = 24,
   title,
   description,
   watchLabel = "Watch Showreel",
   autoOpenAfter,
   pauseWhenOutOfView = false,
   className = "",
+  showGlassCard = false,
 }) => {
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -211,7 +216,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
       {/* GLASS CARD LAYOUT */}
       {/* ============================= */}
 
-      {layout === "glass-bottom" && (
+      {(layout === "glass-bottom" || showGlassCard) && (
         <div className="absolute bottom-0 left-0 lg:left-30 right-0 p-1 sm:p-2 md:p-4">
           <div className="max-w-7xl md:mx-auto px-4 sm:px-6">
             <motion.div
@@ -225,8 +230,8 @@ const VideoHero: React.FC<VideoHeroProps> = ({
                 <Image
                   src={logoSrc}
                   alt={logoAlt}
-                  width={140}
-                  height={24}
+                  width={logoWidth}
+                  height={logoHeight}
                 />
               )}
               {title && (
