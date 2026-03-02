@@ -19,7 +19,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
 
   const navLinks = [
     { label: "Work", href: "/projects" },
-    { label: "Clients", href: "/clients" },
+    { label: "Clients", href: "#" },
     { label: "About us", href: "/about" },
   ];
 
