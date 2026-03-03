@@ -63,8 +63,7 @@ const ProjectCardAnimated = ({
       <div data-pc-img className="relative aspect-4/3 rounded-lg overflow-hidden mb-5">
         <div
           data-proj-img
-          className="absolute inset-0 will-change-transform"
-          style={{ transform: 'scale(1.22)', transformOrigin: 'center center' }}
+          className="absolute inset-0 will-change-transform transform scale-100 group-hover:scale-105 transition-transform duration-700 origin-center"
         >
           <Image
             src={image}

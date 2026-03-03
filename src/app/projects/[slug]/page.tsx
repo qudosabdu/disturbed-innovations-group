@@ -437,11 +437,14 @@ export default function ProjectDetailPage() {
             if (ctaPara)    ctaTl.from(ctaPara,    { y: 30, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, 0.35);
           }
           if (ctaBtns.length) {
-            g.from(ctaBtns, {
-              scale: 0.75, y: 22, autoAlpha: 0, duration: 0.55, ease: 'back.out(1.7)', stagger: 0.1,
-              scrollTrigger: { trigger: ctaRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-              delay: 0.3,
-            });
+            // Use fromTo with immediateRender:false so buttons are not force-hidden before ScrollTrigger fires
+            g.fromTo(ctaBtns,
+              { scale: 0.75, y: 22, autoAlpha: 0, immediateRender: false },
+              { scale: 1, y: 0, autoAlpha: 1, duration: 0.55, ease: 'back.out(1.7)', stagger: 0.1,
+                scrollTrigger: { trigger: ctaRef.current, start: 'top 82%', toggleActions: 'play none none none' },
+                delay: 0.3,
+              }
+            );
           }
         }
       });
@@ -494,7 +497,7 @@ export default function ProjectDetailPage() {
           <Link
             data-hero-back
             href="/projects"
-            className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-0 will-change-transform"
+            className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-0 will-change-transform opacity-0"
           >
             <span>&larr;</span> Back to Projects
           </Link>
@@ -505,25 +508,25 @@ export default function ProjectDetailPage() {
           >
             {/* Left: Text */}
             <div data-hero-left>
-              <span data-hero-badge className="inline-block px-3 py-1.5 text-sm font-normal tracking-[0.1em] text-[#141414] bg-[#141414]/10 rounded-full mb-6 will-change-transform">
+              <span data-hero-badge className="inline-block px-3 py-1.5 text-sm font-normal tracking-[0.1em] text-[#141414] bg-[#141414]/10 rounded-full mb-6 will-change-transform opacity-0">
                 {project.category}
               </span>
-              <h1 data-hero-title className="text-3xl md:text-4xl font-normal tracking-tight text-[#141414] leading-[1.1] mb-4 will-change-transform">
+              <h1 data-hero-title className="text-3xl md:text-4xl font-normal tracking-tight text-[#141414] leading-[1.1] mb-4 will-change-transform opacity-0">
                 {project.title}
               </h1>
-              <p data-hero-tagline className="text-[#737373] text-sm md:text-xl font-normal leading-relaxed mb-8 max-w-md will-change-transform">
+              <p data-hero-tagline className="text-[#737373] text-sm md:text-xl font-normal leading-relaxed mb-8 max-w-md will-change-transform opacity-0">
                 {project.tagline}
               </p>
               <div className="flex flex-wrap items-center gap-6 text-xs md:text-sm text-[#737373]">
-                <span data-hero-meta className="flex items-center gap-2 will-change-transform">
+                <span data-hero-meta className="flex items-center gap-2 will-change-transform opacity-0">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users-round-icon lucide-users-round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
                   {project.client}
                 </span>
-                <span data-hero-meta className="flex items-center gap-2 will-change-transform">
+                <span data-hero-meta className="flex items-center gap-2 will-change-transform opacity-0">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar-icon lucide-calendar"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
                   {project.year}
                 </span>
-                <span data-hero-meta className="flex items-center gap-2 will-change-transform">
+                <span data-hero-meta className="flex items-center gap-2 will-change-transform opacity-0">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-map-pin-icon lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                   {project.location}
                 </span>
@@ -533,7 +536,7 @@ export default function ProjectDetailPage() {
             {/* Right: Hero Image */}
             <div
               data-hero-right
-              className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F4F5] will-change-transform"
+                className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F4F5] will-change-transform opacity-0"
             >
               <Image
                 src={project.heroImage}

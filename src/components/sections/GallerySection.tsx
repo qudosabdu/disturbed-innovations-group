@@ -82,6 +82,19 @@ export default function GallerySection({
     typeof img === "string" ? img : img.src
   )
 
+  // Scroll selected gallery item into view
+  useEffect(() => {
+    const container = gridRef.current as HTMLElement | null;
+    const items = container?.querySelectorAll('[data-gallery-img]') ?? [];
+    const el = items[galleryIndex] as HTMLElement | undefined;
+    if (container && el) {
+      const containerRect = container.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const offset = (el.offsetLeft) - (container.clientWidth / 2) + (el.clientWidth / 2);
+      container.scrollTo({ left: offset, behavior: 'smooth' });
+    }
+  }, [galleryIndex]);
+
   return (
     <section className="relative py-10 md:py-32 px-6 md:px-12 lg:px-32">
       
@@ -116,40 +129,34 @@ export default function GallerySection({
         </div>
 
         {/* Gallery Grid */}
-        <div
-          ref={gridRef}
-          className="relative"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {Array.from({ length: 3 }, (_, i) =>
-              normalizedImages[
-                (galleryIndex + i) % normalizedImages.length
-              ]
-            ).map((img, i) => (
-              <div
-                key={i}
-                data-gallery-img
-                className={`rounded-2xl overflow-hidden aspect-[4/3] ${
-                  i > 0 ? "hidden sm:block" : ""
-                }`}
-              >
-                <img
-                  src={img}
-                  alt={`Gallery ${i + 1}`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ))}
+        <div className="relative">
+          <div className="relative">
+            <div
+              ref={gridRef}
+              className="flex gap-4 overflow-x-auto pb-4 -mx-2 px-2 snap-x snap-mandatory touch-pan-x no-scrollbar"
+              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            >
+              {normalizedImages.map((img, i) => (
+                <div
+                  key={i}
+                  data-gallery-img
+                  className={`shrink-0 rounded-2xl overflow-hidden aspect-[4/3] snap-center w-full sm:w-1/2 md:w-1/3`}
+                >
+                  <img
+                    src={img}
+                    alt={`Gallery ${i + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Navigation */}
           <button
             data-gal-nav
             onClick={() =>
-              setGalleryIndex(
-                (galleryIndex - 1 + normalizedImages.length) %
-                  normalizedImages.length
-              )
+              setGalleryIndex((prev) => (prev - 1 + normalizedImages.length) % normalizedImages.length)
             }
             className="absolute -left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg border border-black/5 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white transition-all z-10"
           >
@@ -158,11 +165,7 @@ export default function GallerySection({
 
           <button
             data-gal-nav
-            onClick={() =>
-              setGalleryIndex(
-                (galleryIndex + 1) % normalizedImages.length
-              )
-            }
+            onClick={() => setGalleryIndex((prev) => (prev + 1) % normalizedImages.length)}
             className="absolute -right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white shadow-lg border border-black/5 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-white transition-all z-10"
           >
             <ChevronRight size={18} />

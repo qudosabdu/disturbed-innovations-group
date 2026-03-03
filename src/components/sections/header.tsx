@@ -40,22 +40,24 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
 
   return (
     <header
-      className={`fixed top-0 left-[15.5px] right-[15.5px] z-50 transition-all duration-500 rounded-bl-lg rounded-br-lg ${
+      className={`fixed top-0 left-[15.5px] right-[15.5px] z-[9999] transition-all duration-500 rounded-bl-lg rounded-br-lg ${
         forceWhiteBg || isScrolled 
-          ? "bg-[#FFFFFFF2] backdrop-blur-md py-4 border-black/5 header--light" 
-          : "bg-transparent py-6 border-white/10 header--dark"
+          ? "bg-[#FFFFFFF2] backdrop-blur-md py-3 md:py-4 border-black/5 header--light" 
+          : "bg-transparent py-3 md:py-6 border-white/10 header--dark"
       }`}
     >
       <div className="section-padding flex items-center justify-between px-6 md:px-32">
         {/* Logo */}
-        <Link className="group flex items-center" href="/">
-          <Image
-            src={forceWhiteBg || isScrolled ? Assets.LogoWhite : Assets.logo}
-            alt="Logo"
-            width={188}
-            height={76}
-            className="transition-transform duration-700 group-hover:scale-105"
-          />
+        <Link className="group flex items-center -ml-3 sm:-ml-2 md:ml-0" href="/">
+          <span className="relative block w-28 sm:w-36 md:w-[188px] h-10 sm:h-12 md:h-[76px] transition-transform duration-700 group-hover:scale-105">
+            <Image
+              src={forceWhiteBg || isScrolled ? Assets.LogoWhite : Assets.logo}
+              alt="Logo"
+              fill
+              sizes="(max-width: 640px) 4rem, (max-width: 768px) 6rem, 188px"
+              style={{ objectFit: "contain" }}
+            />
+          </span>
         </Link>
 
 
@@ -107,13 +109,9 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
           </button>
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetContent side="left" className="p-6">
-              <SheetHeader>
-                <SheetTitle>Menu</SheetTitle>
-                <SheetDescription>Navigate through the site</SheetDescription>
-              </SheetHeader>
-
-              <nav className="flex flex-col gap-4 mt-4">
+              <SheetContent side="left" className="p-6 z-[10000]">
+                <SheetTitle className="sr-only">Menu</SheetTitle>
+                <nav className="flex flex-col gap-4 mt-4">
                 {navLinks.map((link) => (
                   <Link key={link.label} href={link.href} onClick={() => setMobileOpen(false)} className="text-xl font-medium">
                     {link.label}

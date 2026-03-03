@@ -85,38 +85,30 @@ export default function WorkPage() {
             const tagEls  = card.querySelectorAll('[data-proj-tag]');
 
             // ── initial hidden states ──
-            g.set(card, {
-              rotateX: 16, rotation: isEven ? -3 : 3,
-              y: 90, scale: 0.86, filter: 'blur(6px)', autoAlpha: 0,
-              transformPerspective: 900, transformOrigin: 'center bottom',
-            });
-            if (imgEl)        g.set(imgEl,   { scale: 1.22 });
-            if (titleEl)      g.set(titleEl, { y: 24, filter: 'blur(8px)', autoAlpha: 0 });
-            if (descEl)       g.set(descEl,  { x: -30, autoAlpha: 0 });
-            if (tagEls.length) g.set(tagEls, { scale: 0.45, y: 12, autoAlpha: 0 });
+                // Lighter card entrance: subtle fade + rise, no 3D/blur/rotation
+                g.set(card, {
+                  y: 24, autoAlpha: 0, scale: 1,
+                });
+                if (imgEl)        g.set(imgEl,   { scale: 1 });
+                if (titleEl)      g.set(titleEl, { y: 12, autoAlpha: 0 });
+                if (descEl)       g.set(descEl,  { y: 12, autoAlpha: 0 });
+                if (tagEls.length) g.set(tagEls, { y: 8, autoAlpha: 0 });
 
-            // ── per-card timeline, triggered as it scrolls into view ──
-            const tl = g.timeline({
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 92%',
-                toggleActions: 'play none none none',
-              },
-              delay: col * 0.1, // stagger columns within the same row
-            });
+                // ── per-card timeline, triggered as it scrolls into view ──
+                const tl = g.timeline({
+                  scrollTrigger: {
+                    trigger: card,
+                    start: 'top 92%',
+                    toggleActions: 'play none none none',
+                  },
+                  delay: col * 0.06, // subtle stagger between columns
+                });
 
-            tl.to(card,
-              { rotateX: 0, rotation: 0, y: 0, scale: 1, filter: 'blur(0px)', autoAlpha: 1, duration: 0.9, ease: 'back.out(1.35)' },
-              0
-            );
-            if (imgEl)
-              tl.to(imgEl,   { scale: 1, duration: 1.1, ease: 'power3.out' }, 0.1);
-            if (titleEl)
-              tl.to(titleEl, { y: 0, filter: 'blur(0px)', autoAlpha: 1, duration: 0.65, ease: 'power3.out' }, 0.18);
-            if (descEl)
-              tl.to(descEl,  { x: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out' }, 0.26);
-            if (tagEls.length)
-              tl.to(tagEls,  { scale: 1, y: 0, autoAlpha: 1, duration: 0.45, ease: 'back.out(1.9)', stagger: 0.055 }, 0.34);
+                tl.to(card, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power2.out' }, 0);
+                if (imgEl) tl.to(imgEl, { scale: 1.03, duration: 0.8, ease: 'power2.out' }, 0);
+                if (titleEl) tl.to(titleEl, { y: 0, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 0.08);
+                if (descEl) tl.to(descEl, { y: 0, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 0.12);
+                if (tagEls.length) tl.to(tagEls, { y: 0, autoAlpha: 1, duration: 0.35, stagger: 0.04, ease: 'power2.out' }, 0.16);
           });
         }, gridRef.current);
       });

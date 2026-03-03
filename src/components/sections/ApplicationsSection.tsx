@@ -38,14 +38,10 @@ export default function ApplicationsSection({
       const left    = sectionRef.current.querySelector('[data-app-left]');
       const subLabel= sectionRef.current.querySelector('[data-app-sublabel]');
       const items   = sectionRef.current.querySelectorAll('[data-app-item]');
-      const right   = sectionRef.current.querySelector('[data-app-right]');
-      const img     = sectionRef.current.querySelector('[data-app-img]');
-
       // Initial hidden states
       g.set(headers, { y: 50, autoAlpha: 0 });
       g.set(subLabel,{ y: 25, autoAlpha: 0 });
       g.set(items,   { x: -50, autoAlpha: 0 });
-      g.set(right,   { scale: 0.88, autoAlpha: 0, clipPath: 'inset(100% 0% 0% 0%)' });
 
       ctx = g.context(() => {
         // ── Header timeline (scrub)
@@ -75,22 +71,7 @@ export default function ApplicationsSection({
           leftTl.to(el, { x: 0, autoAlpha: 1, duration: 0.7, ease: 'power2.out' }, 0.4 + i * 0.3);
         });
 
-        // ── Image reveal (scrub) — clip-path wipe up + scale
-        const imgTl = g.timeline({
-          scrollTrigger: {
-            trigger: right,
-            start: 'top 88%',
-            end:   'bottom 60%',
-            scrub: 2,
-          },
-        });
-        imgTl.to(right, {
-          scale: 1,
-          autoAlpha: 1,
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 2,
-          ease: 'power2.out',
-        }, 0);
+        // Image is static — no reveal animation
       }, sectionRef.current);
     });
     return () => ctx?.revert();

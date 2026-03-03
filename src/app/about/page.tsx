@@ -260,7 +260,7 @@ export default function AboutPage() {
       <Header forceWhiteBg={true} />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 bg-white text-center px-6 overflow-hidden">
+      <section className="relative pt-32 pb-36 bg-white text-center px-6 overflow-hidden">
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 w-120 h-55 rounded-2xl blur-xl" style={{ background: "#FECDD399" }}></div>
         <div className="absolute top-1/2 -translate-y-1/2 right-0 w-90 h-40 rounded-2xl blur-xl" style={{ background: "#FBCFE880" }}></div>

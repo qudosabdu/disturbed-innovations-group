@@ -10,7 +10,7 @@ import FeaturedProjectsSlider from "@/components/sections/featured-projects-slid
 import Footer from "@/components/sections/footer";
 import BrandServicesSection from "@/components/sections/brand-services-section";
 import Assets from "@/lib/assests";
-import VideoHeroAnimated from "@/components/sections/VideoHeroAnimated";
+import VideoHero from "@/components/sections/VideoHero";
 import SectionReveal from "@/components/sections/SectionReveal";
 
 const projects = [
@@ -68,7 +68,7 @@ export default function Home() {
   return (
     <main className="min-h-screen" style={{ background: mainBg }}>
       <HeaderAnimated />
-      <VideoHeroAnimated
+      <VideoHero
         videoSrc="/assets/videos/Hypertouch_2022.mp4"
         layout="minimal"
         playVariant="floating"
