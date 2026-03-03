@@ -295,72 +295,154 @@ export default function ProjectDetailPage() {
     loadGSAP().then(gsap => {
       const g = gsap as any;
       ctx = g.context(() => {
-        // Hero — directional entrance (above-fold, no ScrollTrigger)
-        const heroTl = g.timeline({ delay: 0.1 });
-        heroTl
-          .fromTo('[data-hero-left]', { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.85, ease: 'expo.out' })
-          .fromTo('[data-hero-right]', { autoAlpha: 0, x: 50 }, { autoAlpha: 1, x: 0, duration: 0.85, ease: 'expo.out' }, '-=0.65');
 
-        // Video section
+        // ── HERO (above-fold, immediate) — fromTo so elements are NEVER pre-hidden ──
+        const section   = heroRef.current?.closest('section');
+        const heroBack  = section?.querySelector('[data-hero-back]')          as Element | null;
+        const heroBadge = heroRef.current?.querySelector('[data-hero-badge]') as Element | null;
+        const heroTitle = heroRef.current?.querySelector('[data-hero-title]') as Element | null;
+        const heroTag   = heroRef.current?.querySelector('[data-hero-tagline]') as Element | null;
+        const heroMetas = Array.from(heroRef.current?.querySelectorAll('[data-hero-meta]') ?? []);
+        const heroRight = heroRef.current?.querySelector('[data-hero-right]') as Element | null;
+
+        const heroTl = g.timeline({ delay: 0.05 });
+        if (heroBack)         heroTl.fromTo(heroBack,  { x: -32, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.7,  ease: 'power3.out' }, 0.1);
+        if (heroBadge)        heroTl.fromTo(heroBadge, { scale: 0.7, y: 18, autoAlpha: 0 }, { scale: 1, y: 0, autoAlpha: 1, duration: 0.65, ease: 'back.out(1.8)' }, 0.22);
+        if (heroTitle)        heroTl.fromTo(heroTitle, { y: 65, filter: 'blur(12px)', autoAlpha: 0 }, { y: 0, filter: 'blur(0px)', autoAlpha: 1, duration: 1.05, ease: 'power3.out' }, 0.35);
+        if (heroTag)          heroTl.fromTo(heroTag,   { x: -40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.75, ease: 'power3.out' }, 0.52);
+        if (heroMetas.length) heroTl.fromTo(heroMetas, { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power3.out', stagger: 0.1 }, 0.66);
+        if (heroRight)        heroTl.fromTo(heroRight, { rotateY: 18, x: 60, scale: 0.88, autoAlpha: 0, transformPerspective: 900, transformOrigin: 'left center' }, { rotateY: 0, x: 0, scale: 1, autoAlpha: 1, duration: 1.1, ease: 'back.out(1.3)' }, 0.28);
+
+        // ── VIDEO SECTION ────────────────────────────────────────────────
         if (videoSectionRef.current) {
-          g.fromTo('[data-video-header]', { autoAlpha: 0, y: 30 }, {
-            autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out',
-            scrollTrigger: { trigger: videoSectionRef.current, start: 'top 80%', toggleActions: 'play none none none' }
+          const vidTl = g.timeline({
+            scrollTrigger: { trigger: videoSectionRef.current, start: 'top 88%', end: 'top 48%', scrub: 1.8 },
           });
-          g.fromTo('[data-video-player]', { autoAlpha: 0, y: 30 }, {
-            autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', delay: 0.15,
-            scrollTrigger: { trigger: videoSectionRef.current, start: 'top 80%', toggleActions: 'play none none none' }
+          vidTl
+            .from('[data-video-label]',   { y: 30, autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, 0)
+            .from('[data-video-heading]', { y: 65, filter: 'blur(12px)', autoAlpha: 0, duration: 1.0, ease: 'power3.out' }, 0.2)
+            .from('[data-video-para]',    { y: 28, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, 0.45);
+
+          g.from('[data-video-player]', {
+            rotateX: 14, y: 75, scale: 0.9, filter: 'blur(6px)', autoAlpha: 0,
+            transformPerspective: 900, transformOrigin: 'center top',
+            duration: 1.1, ease: 'back.out(1.4)',
+            scrollTrigger: { trigger: '[data-video-player]', start: 'top 88%', toggleActions: 'play none none none' },
+            delay: 0.15,
           });
         }
 
-        // Stats
+        // ── STATS (scrub blur-rise per value) ────────────────────────────────
         if (statsRef.current) {
-          g.fromTo('[data-stat-item]', { autoAlpha: 0, y: 24 }, {
-            autoAlpha: 1, y: 0, duration: 0.65, ease: 'expo.out', stagger: 0.1,
-            scrollTrigger: { trigger: statsRef.current, start: 'top 80%', toggleActions: 'play none none none' }
+          const statTl = g.timeline({
+            scrollTrigger: { trigger: statsRef.current, start: 'top 88%', end: 'top 50%', scrub: 1.8 },
+          });
+          const statVals   = statsRef.current.querySelectorAll('[data-stat-value]');
+          const statLabels = statsRef.current.querySelectorAll('[data-stat-label]');
+          statVals.forEach((v: Element, i: number) => {
+            statTl.from(v, { y: 55, filter: 'blur(8px)', autoAlpha: 0, duration: 0.9, ease: 'power3.out' }, i * 0.28);
+          });
+          statLabels.forEach((l: Element, i: number) => {
+            statTl.from(l, { y: 20, autoAlpha: 0, duration: 0.6, ease: 'power2.out' }, i * 0.28 + 0.15);
           });
         }
 
-        // Overview — left/right directional
+        // ── OVERVIEW LEFT (per heading + para + results) ─────────────────────
         if (overviewRef.current) {
-          g.fromTo('[data-overview-left]', { autoAlpha: 0, x: -40 }, {
-            autoAlpha: 1, x: 0, duration: 0.85, ease: 'expo.out',
-            scrollTrigger: { trigger: overviewRef.current, start: 'top 78%', toggleActions: 'play none none none' }
+          overviewRef.current.querySelectorAll('[data-ov-heading]').forEach((h: Element) => {
+            g.from(h, {
+              y: 36, filter: 'blur(8px)', autoAlpha: 0, duration: 0.85, ease: 'power3.out',
+              scrollTrigger: { trigger: h, start: 'top 89%', toggleActions: 'play none none none' },
+            });
           });
-          g.fromTo('[data-overview-right]', { autoAlpha: 0, x: 40 }, {
-            autoAlpha: 1, x: 0, duration: 0.85, ease: 'expo.out', delay: 0.15,
-            scrollTrigger: { trigger: overviewRef.current, start: 'top 78%', toggleActions: 'play none none none' }
+          overviewRef.current.querySelectorAll('[data-ov-para]').forEach((p: Element) => {
+            g.from(p, {
+              x: -36, autoAlpha: 0, duration: 0.75, ease: 'power3.out',
+              scrollTrigger: { trigger: p, start: 'top 90%', toggleActions: 'play none none none' },
+              delay: 0.12,
+            });
+          });
+          const results = overviewRef.current.querySelectorAll('[data-result-item]');
+          if (results.length) {
+            g.from(results, {
+              x: -24, y: 10, autoAlpha: 0, duration: 0.5, ease: 'power3.out', stagger: 0.09,
+              scrollTrigger: { trigger: results[0], start: 'top 90%', toggleActions: 'play none none none' },
+            });
+          }
+        }
+
+        // ── SIDEBAR (3-D tilt + tech tags burst) ────────────────────────────
+        const sidebarCard = document.querySelector('[data-sidebar-card]');
+        const techTags    = document.querySelectorAll('[data-tech-tag]');
+        const sidebarBtn  = document.querySelector('[data-sidebar-btn]');
+        if (sidebarCard) {
+          g.from(sidebarCard, {
+            rotateY: 14, x: 48, y: 42, scale: 0.9, autoAlpha: 0,
+            transformPerspective: 900, transformOrigin: 'left center',
+            duration: 1.0, ease: 'back.out(1.35)',
+            scrollTrigger: { trigger: sidebarCard, start: 'top 86%', toggleActions: 'play none none none' },
+          });
+        }
+        if (techTags.length) {
+          g.from(techTags, {
+            scale: 0.5, y: 12, autoAlpha: 0, duration: 0.45, ease: 'back.out(1.9)', stagger: 0.07,
+            scrollTrigger: { trigger: sidebarCard ?? techTags[0], start: 'top 82%', toggleActions: 'play none none none' },
+            delay: 0.22,
+          });
+        }
+        if (sidebarBtn) {
+          g.from(sidebarBtn, {
+            scale: 0.75, y: 16, autoAlpha: 0, duration: 0.55, ease: 'back.out(1.7)',
+            scrollTrigger: { trigger: sidebarBtn, start: 'top 90%', toggleActions: 'play none none none' },
+            delay: 0.35,
           });
         }
 
-        // Gallery heading + cards
+        // ── GALLERY ─────────────────────────────────────────────────────────
         if (galleryHeadRef.current) {
-          g.fromTo(galleryHeadRef.current, { autoAlpha: 0, y: 20 }, {
-            autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out',
-            scrollTrigger: { trigger: galleryHeadRef.current, start: 'top 82%', toggleActions: 'play none none none' }
+          g.from(galleryHeadRef.current, {
+            y: 36, filter: 'blur(8px)', autoAlpha: 0, duration: 0.8, ease: 'power3.out',
+            scrollTrigger: { trigger: galleryHeadRef.current, start: 'top 88%', toggleActions: 'play none none none' },
           });
         }
         if (galleryRef.current) {
-          g.fromTo('[data-gallery-card]', { autoAlpha: 0, y: 28 }, {
-            autoAlpha: 1, y: 0, duration: 0.55, ease: 'expo.out', stagger: 0.08,
-            scrollTrigger: { trigger: galleryRef.current, start: 'top 82%', toggleActions: 'play none none none' }
+          galleryRef.current.querySelectorAll('[data-gallery-card]').forEach((card: Element, i: number) => {
+            g.from(card, {
+              rotateX: 14, rotation: i % 2 === 0 ? -3 : 3, y: 55, scale: 0.88,
+              filter: 'blur(5px)', autoAlpha: 0,
+              transformPerspective: 900, transformOrigin: 'center bottom',
+              duration: 0.85, ease: 'back.out(1.35)',
+              scrollTrigger: { trigger: card, start: 'top 92%', toggleActions: 'play none none none' },
+              delay: i * 0.1,
+            });
           });
         }
 
-        // Prev/Next nav
+        // ── PREV / NEXT NAV ───────────────────────────────────────────────
         if (navRef.current) {
-          g.fromTo(navRef.current, { autoAlpha: 0, y: 20 }, {
-            autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out',
-            scrollTrigger: { trigger: navRef.current, start: 'top 88%', toggleActions: 'play none none none' }
-          });
+          const prevLink = navRef.current.querySelector('[data-nav-prev]');
+          const nextLink = navRef.current.querySelector('[data-nav-next]');
+          if (prevLink) g.from(prevLink, { x: -52, autoAlpha: 0, duration: 0.75, ease: 'power3.out', scrollTrigger: { trigger: navRef.current, start: 'top 90%', toggleActions: 'play none none none' } });
+          if (nextLink) g.from(nextLink, { x: 52, autoAlpha: 0, duration: 0.75, ease: 'power3.out', delay: 0.1, scrollTrigger: { trigger: navRef.current, start: 'top 90%', toggleActions: 'play none none none' } });
         }
 
-        // CTA
+        // ── CTA SECTION ──────────────────────────────────────────────────
         if (ctaRef.current) {
-          g.fromTo(ctaRef.current, { autoAlpha: 0, y: 30 }, {
-            autoAlpha: 1, y: 0, duration: 0.75, ease: 'expo.out',
-            scrollTrigger: { trigger: ctaRef.current, start: 'top 82%', toggleActions: 'play none none none' }
-          });
+          const ctaHeading = ctaRef.current.querySelector('[data-cta-heading]');
+          const ctaPara    = ctaRef.current.querySelector('[data-cta-para]');
+          const ctaBtns    = ctaRef.current.querySelectorAll('[data-cta-btn]');
+          if (ctaHeading || ctaPara) {
+            const ctaTl = g.timeline({ scrollTrigger: { trigger: ctaRef.current, start: 'top 88%', end: 'top 52%', scrub: 1.8 } });
+            if (ctaHeading) ctaTl.from(ctaHeading, { y: 52, filter: 'blur(12px)', autoAlpha: 0, duration: 1.0, ease: 'power3.out' }, 0);
+            if (ctaPara)    ctaTl.from(ctaPara,    { y: 30, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, 0.35);
+          }
+          if (ctaBtns.length) {
+            g.from(ctaBtns, {
+              scale: 0.75, y: 22, autoAlpha: 0, duration: 0.55, ease: 'back.out(1.7)', stagger: 0.1,
+              scrollTrigger: { trigger: ctaRef.current, start: 'top 82%', toggleActions: 'play none none none' },
+              delay: 0.3,
+            });
+          }
         }
       });
     });
@@ -410,8 +492,9 @@ export default function ProjectDetailPage() {
         ></div>
         <div className="max-w-7xl mx-auto relative z-10">
           <Link
+            data-hero-back
             href="/projects"
-            className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-0"
+            className="inline-flex items-center gap-2 text-base font-normal text-[#737373] hover:text-[#141414]/70 transition-colors mb-6 md:mb-0 will-change-transform"
           >
             <span>&larr;</span> Back to Projects
           </Link>
@@ -422,25 +505,25 @@ export default function ProjectDetailPage() {
           >
             {/* Left: Text */}
             <div data-hero-left>
-              <span className="inline-block px-3 py-1.5 text-sm font-normal tracking-[0.1em] text-[#141414] bg-[#141414]/10 rounded-full mb-6">
+              <span data-hero-badge className="inline-block px-3 py-1.5 text-sm font-normal tracking-[0.1em] text-[#141414] bg-[#141414]/10 rounded-full mb-6 will-change-transform">
                 {project.category}
               </span>
-              <h1 className="text-3xl md:text-4xl font-normal tracking-tight text-[#141414] leading-[1.1] mb-4">
+              <h1 data-hero-title className="text-3xl md:text-4xl font-normal tracking-tight text-[#141414] leading-[1.1] mb-4 will-change-transform">
                 {project.title}
               </h1>
-              <p className="text-[#737373] text-sm md:text-xl font-normal leading-relaxed mb-8 max-w-md">
+              <p data-hero-tagline className="text-[#737373] text-sm md:text-xl font-normal leading-relaxed mb-8 max-w-md will-change-transform">
                 {project.tagline}
               </p>
               <div className="flex flex-wrap items-center gap-6 text-xs md:text-sm text-[#737373]">
-                <span className="flex items-center gap-2">
+                <span data-hero-meta className="flex items-center gap-2 will-change-transform">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users-round-icon lucide-users-round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>
                   {project.client}
                 </span>
-                <span className="flex items-center gap-2">
+                <span data-hero-meta className="flex items-center gap-2 will-change-transform">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar-icon lucide-calendar"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
                   {project.year}
                 </span>
-                <span className="flex items-center gap-2">
+                <span data-hero-meta className="flex items-center gap-2 will-change-transform">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-map-pin-icon lucide-map-pin"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
                   {project.location}
                 </span>
@@ -450,7 +533,7 @@ export default function ProjectDetailPage() {
             {/* Right: Hero Image */}
             <div
               data-hero-right
-              className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F4F5]"
+              className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F4F5] will-change-transform"
             >
               <Image
                 src={project.heroImage}
@@ -468,14 +551,13 @@ export default function ProjectDetailPage() {
         <GradientBackground />
         <div
           ref={videoSectionRef}
-          data-video-header
           className="max-w-4xl mx-auto text-center mb-10 relative z-10"
         >
-          <p className="label-caps text-[#FFFFFF]/70 text-xs font-normal mb-2 tracking-[0.2em]">PROJECT VIDEO</p>
-          <h2 className="text-3xl md:text-5xl font-normal tracking-tight mb-4">
+          <p data-video-label className="label-caps text-[#FFFFFF]/70 text-xs font-normal mb-2 tracking-[0.2em]">PROJECT VIDEO</p>
+          <h2 data-video-heading className="text-3xl md:text-5xl font-normal tracking-tight mb-4">
             Watch the Experience
           </h2>
-          <p className="text-[#FFFFFF]/70 text-base md:text-lg font-light max-w-lg mx-auto leading-relaxed">
+          <p data-video-para className="text-[#FFFFFF]/70 text-base md:text-lg font-light max-w-lg mx-auto leading-relaxed">
             See how we brought this campaign to life. Watch the full video to experience the incredible results we achieved for {project.client}.
           </p>
         </div>
@@ -526,12 +608,9 @@ export default function ProjectDetailPage() {
           className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center"
         >
           {project.stats.map((stat, i) => (
-            <div
-              key={i}
-              data-stat-item
-            >
-              <p className="text-xl md:text-4xl font-normal tracking-tight text-[#141414]">{stat.value}</p>
-              <p className="text-xs md:text-sm text-[#737373] font-normal mt-1">{stat.label}</p>
+            <div key={i} data-stat-item>
+              <p data-stat-value className="text-xl md:text-4xl font-normal tracking-tight text-[#141414] will-change-transform">{stat.value}</p>
+              <p data-stat-label className="text-xs md:text-sm text-[#737373] font-normal mt-1 will-change-transform">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -541,29 +620,26 @@ export default function ProjectDetailPage() {
       <section className="py-6 md:py-16 px-6 md:px-12 lg:px-32 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-16">
           {/* Left: Content */}
-          <div
-            ref={overviewRef}
-            data-overview-left
-          >
-            <h3 className="text-xl md:text-2xl font-normal text-[#141414] mb-4">Overview</h3>
-            <p className="text-[#737373] text-base md:text-lg font-normal leading-relaxed mb-10">
+          <div ref={overviewRef}>
+            <h3 data-ov-heading className="text-xl md:text-2xl font-normal text-[#141414] mb-4 will-change-transform">Overview</h3>
+            <p data-ov-para className="text-[#737373] text-base md:text-lg font-normal leading-relaxed mb-10 will-change-transform">
               {project.overview}
             </p>
 
-            <h4 className="text-xl font-normal text-[#141414] mb-3">The Challenge</h4>
-            <p className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mb-8">
+            <h4 data-ov-heading className="text-xl font-normal text-[#141414] mb-3 will-change-transform">The Challenge</h4>
+            <p data-ov-para className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mb-8 will-change-transform">
               {project.challenge}
             </p>
 
-            <h4 className="text-xl font-normal text-[#141414] mb-3">Our Solution</h4>
-            <p className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mb-8">
+            <h4 data-ov-heading className="text-xl font-normal text-[#141414] mb-3 will-change-transform">Our Solution</h4>
+            <p data-ov-para className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mb-8 will-change-transform">
               {project.solution}
             </p>
 
-            <h4 className="text-xl font-normal text-[#141414] mb-3">Key Results</h4>
+            <h4 data-ov-heading className="text-xl font-normal text-[#141414] mb-3 will-change-transform">Key Results</h4>
             <ul className="space-y-2 mb-4">
               {project.keyResults.map((result, i) => (
-                <li key={i} className="flex items-start gap-2 text-base text-[#141414] font-normal">
+                <li key={i} data-result-item className="flex items-start gap-2 text-base text-[#141414] font-normal will-change-transform">
                   <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0A0A0A] flex-shrink-0" />
                   {result}
                 </li>
@@ -572,16 +648,15 @@ export default function ProjectDetailPage() {
           </div>
 
           {/* Right: Sidebar */}
-          <div
-            data-overview-right
-          >
-            <div className=" rounded-2xl p-6 border border-black/5">
+          <div>
+            <div data-sidebar-card className="rounded-2xl p-6 border border-black/5 will-change-transform">
               <h4 className="text-sm font-semibold text-[#141414] mb-4">Technologies Used</h4>
-              <div className="flex  flex-wrap gap-2 mb-6">
+              <div className="flex flex-wrap gap-2 mb-6">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 text-[12px] font-medium text-[#141414] bg-[#141414]/10 border border-[#FFFFFF]/80 rounded-full"
+                    data-tech-tag
+                    className="px-3 py-1.5 text-[12px] font-medium text-[#141414] bg-[#141414]/10 border border-[#FFFFFF]/80 rounded-full will-change-transform"
                   >
                     {tech}
                   </span>
@@ -589,7 +664,8 @@ export default function ProjectDetailPage() {
               </div>
               <a
                 href="#"
-                className="block w-full text-center px-5 py-3 rounded-full border border-[#0A0A0A] text-sm font-medium text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-all"
+                data-sidebar-btn
+                className="block w-full text-center px-5 py-3 rounded-full border border-[#0A0A0A] text-sm font-medium text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-all will-change-transform"
               >
                 Start Your Project
               </a>
@@ -640,8 +716,9 @@ export default function ProjectDetailPage() {
           className="max-w-7xl mx-auto flex items-center justify-between"
         >
           <Link
+            data-nav-prev
             href={`/projects/${project.prevProject.slug}`}
-            className="group flex items-center gap-3 text-xs text-[#737373] hover:text-[#0A0A0A] transition-colors"
+            className="group flex items-center gap-3 text-xs text-[#737373] hover:text-[#0A0A0A] transition-colors will-change-transform"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             <div>
@@ -650,8 +727,9 @@ export default function ProjectDetailPage() {
             </div>
           </Link>
           <Link
+            data-nav-next
             href={`/projects/${project.nextProject.slug}`}
-            className="group flex items-center gap-3 text-xs font-normal text-[#737373] hover:text-[#0A0A0A] transition-colors text-right"
+            className="group flex items-center gap-3 text-xs font-normal text-[#737373] hover:text-[#0A0A0A] transition-colors text-right will-change-transform"
           >
             <div>
               <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Next</p>
@@ -669,22 +747,24 @@ export default function ProjectDetailPage() {
           data-cta-fade
           className="max-w-2xl mx-auto text-center"
         >
-          <h2 className="text-xl md:text-4xl font-normal tracking-tight text-[#141414] mb-3">
+          <h2 data-cta-heading className="text-xl md:text-4xl font-normal tracking-tight text-[#141414] mb-3 will-change-transform">
             Want similar results for your brand?
           </h2>
-          <p className="text-[#737373] md:text-lg font-normal mb-8">
+          <p data-cta-para className="text-[#737373] md:text-lg font-normal mb-8 will-change-transform">
             Let&apos;s create an unforgettable experience together
           </p>
           <div className="flex items-center justify-center gap-4">
             <a
               href="#"
-              className="px-6 py-3 rounded-full border border-[#141414]/20 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
+              data-cta-btn
+              className="px-6 py-3 rounded-full border border-[#141414]/20 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all will-change-transform"
             >
               Start Your Project
             </a>
             <Link
               href="/projects"
-              className="px-6 py-3 rounded-full border border-[#141414]/20 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all"
+              data-cta-btn
+              className="px-6 py-3 rounded-full border border-[#141414]/20 text-sm font-normal text-[#141414] hover:bg-[#0A0A0A] hover:text-white transition-all will-change-transform"
             >
               View More Projects
             </Link>
