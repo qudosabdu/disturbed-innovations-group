@@ -1,6 +1,7 @@
 import HeaderAnimated from "@/components/sections/HeaderAnimated";
 // import HeroSection from "@/components/sections/hero";
 import MarqueeAnimated from "@/components/sections/MarqueeAnimated";
+import MarqueeBanner from "@/components/sections/marquee-banner";
 import TopProjectsAnimated from "@/components/sections/TopProjectsAnimated";
 import KeyBenefits from "@/components/sections/key-benefits";
 import BrandGrid from "@/components/sections/brand-grid";
@@ -75,7 +76,7 @@ export default function Home() {
         pauseWhenOutOfView
         autoOpenAfter={15000}
       />
-      <MarqueeAnimated />
+      <MarqueeBanner />
       <TopProjectsAnimated projects={projects} />
       <SectionReveal>
         <KeyBenefits />
