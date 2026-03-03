@@ -4,7 +4,9 @@ import React, { useRef, useState, useEffect } from "react";
 import Image, { StaticImageData } from "next/image";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { projects as sharedProjects } from '@/lib/data';
-import { motion } from "framer-motion";
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
 
 interface Project {
   id: number;
@@ -23,6 +25,9 @@ const featuredProjects: Project[] = sharedProjects.map((p, i) => ({
 export default function FeaturedProjectsSlider() {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [isTablet, setIsTablet] = useState(false);
+  const titleRef = useRef<HTMLSpanElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const descriptionRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -34,7 +39,46 @@ export default function FeaturedProjectsSlider() {
     return () => {
       if ('removeEventListener' in mq) mq.removeEventListener('change', onChange as any);
       else mq.removeListener(onChange as any);
-    };s
+    };
+  }, []);
+
+  // GSAP animations for header text (matching LocationActivations)
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(titleRef.current, {
+        y: -30,
+        opacity: 0,
+        duration: 0.6,
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: 'top 80%'
+        }
+      });
+
+      gsap.from(headingRef.current, {
+        x: -30,
+        opacity: 0,
+        duration: 0.6,
+        delay: 0.1,
+        scrollTrigger: {
+          trigger: headingRef.current,
+          start: 'top 80%'
+        }
+      });
+
+      gsap.from(descriptionRef.current, {
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        delay: 0.2,
+        scrollTrigger: {
+          trigger: descriptionRef.current,
+          start: 'top 80%'
+        }
+      });
+    });
+
+    return () => ctx.revert();
   }, []);
 
   const scroll = (direction: "left" | "right") => {
@@ -52,23 +96,17 @@ export default function FeaturedProjectsSlider() {
       <div className="container  mx-auto">
 
         {/* Header */}
-        <motion.div
-          className="text-center mb-[60px]"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <span className="text-[13px] font-medium tracking-widest uppercase text-[#737373] mb-3 block">
+        <div className="text-center mb-[60px]">
+          <span ref={titleRef} className="text-[13px] font-medium tracking-widest uppercase text-[#737373] mb-3 block">
             Featured Work
           </span>
-          <h2 className="text-2xl md:text-4xl font-normal tracking-[-0.01em] text-[#141414] mb-3">
+          <h2 ref={headingRef} className="text-2xl md:text-4xl font-normal tracking-[-0.01em] text-[#141414] mb-3">
             Projects & Activations
           </h2>
-          <p className="text-[#737373] text-[17px] max-w-2xl mx-auto font-normal leading-[1.6]">
+          <p ref={descriptionRef} className="text-[#737373] text-[17px] max-w-2xl mx-auto font-normal leading-[1.6]">
             Explore our portfolio of brand experiences that create lasting impressions.
           </p>
-        </motion.div>
+        </div>
 
         {/* Slider */}
         <div className="relative px-[48px]">
