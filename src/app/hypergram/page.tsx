@@ -19,10 +19,11 @@ const assets = {
   hero: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1920&q=80",
   hologram: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80",
   gallery: [
-    Assets.HyperTouch1.src,
-    Assets.HyperTouch2.src,
-    Assets.HyperTouch3.src,
-    Assets.HyperTouchTechnology.src,
+    Assets.HypergramAmazon.src,
+    Assets.HypergramDSC00755.src,
+    Assets.HypergramFrame508.src,
+    Assets.HypergramPepsiMax.src,
+    Assets.HypergramUEFA.src
   ],
   applications: [
     Assets.Mobile1.src,

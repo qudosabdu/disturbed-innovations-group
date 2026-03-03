@@ -1,6 +1,5 @@
 import HeaderAnimated from "@/components/sections/HeaderAnimated";
 // import HeroSection from "@/components/sections/hero";
-import MarqueeAnimated from "@/components/sections/MarqueeAnimated";
 import MarqueeBanner from "@/components/sections/marquee-banner";
 import TopProjectsAnimated from "@/components/sections/TopProjectsAnimated";
 import KeyBenefits from "@/components/sections/key-benefits";
@@ -78,24 +77,12 @@ export default function Home() {
       />
       <MarqueeBanner />
       <TopProjectsAnimated projects={projects} />
-      <SectionReveal>
         <KeyBenefits />
-      </SectionReveal>
-      <SectionReveal stagger={0.1} y={32}>
         <BrandGrid />
-      </SectionReveal>
-      <SectionReveal>
         <Philosophy />
-      </SectionReveal>
-      <SectionReveal stagger={0.1}>
         <BrandServicesSection />
-      </SectionReveal>
-      <SectionReveal>
         <LocationActivations />
-      </SectionReveal>
-      <SectionReveal>
         <FeaturedProjectsSlider />
-      </SectionReveal>
       <Footer />
     </main>
   );

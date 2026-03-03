@@ -27,27 +27,7 @@ const BrandServicesSection = () => {
       g.set(bsPara,    { x: -55, autoAlpha: 0 });
 
       // ── Right cards ──
-      const cards    = rightRef.current?.querySelectorAll('[data-svc-card]') ?? [];
-      const cardImgs = rightRef.current?.querySelectorAll('[data-svc-card-img]') ?? [];
-      const cardLogos= rightRef.current?.querySelectorAll('[data-svc-card-logo]') ?? [];
-      const cardLinks= rightRef.current?.querySelectorAll('[data-svc-card-link]') ?? [];
-
-      // Per-card 3D tilt directions: left card tilts left, right tilts right, bottom rises up
-      const tiltMap = [
-        { rotateY: -18, x: -40, rotation: -3 },
-        { rotateY:  18, x:  40, rotation:  3 },
-        { rotateX:  20, y:  70, rotation:  0 },
-      ];
-      cards.forEach((card: Element, i: number) => {
-        const d = tiltMap[i] ?? { y: 60 };
-        g.set(card, {
-          ...d, autoAlpha: 0, scale: 0.85, filter: 'blur(6px)',
-          transformPerspective: 900, transformOrigin: 'center bottom',
-        });
-      });
-      cardImgs.forEach((img: Element) => g.set(img, { scale: 1.22, transformOrigin: 'center center' }));
-      cardLogos.forEach((logo: Element) => g.set(logo, { y: 22, autoAlpha: 0 }));
-      cardLinks.forEach((link: Element) => g.set(link, { y: 14, autoAlpha: 0, scale: 0.85 }));
+      // Right-side cards are intentionally left static; no GSAP entrance/tilt animations.
 
       ctx = g.context(() => {
         // Left col: heading blur-rise scrub
@@ -63,26 +43,7 @@ const BrandServicesSection = () => {
         });
         paraTl.to(bsPara, { x: 0, autoAlpha: 1, duration: 1.0, ease: 'power3.out' }, 0);
 
-        // Cards: 3D tilt-rise entrance + inner element cascade
-        cards.forEach((card: Element, i: number) => {
-          const img  = card.querySelector('[data-svc-card-img]');
-          const logo = card.querySelector('[data-svc-card-logo]');
-          const link = card.querySelector('[data-svc-card-link]');
-
-          const tl = g.timeline({
-            delay: i * 0.12,
-            scrollTrigger: { trigger: rightRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-          });
-
-          tl.to(card, {
-            x: 0, y: 0, rotateX: 0, rotateY: 0, rotation: 0,
-            autoAlpha: 1, scale: 1, filter: 'blur(0px)',
-            duration: 1.0, ease: 'back.out(1.3)',
-          }, 0);
-          if (img)  tl.to(img,  { scale: 1, duration: 1.1, ease: 'power2.out' }, 0);
-          if (logo) tl.to(logo, { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power3.out' }, 0.5);
-          if (link) tl.to(link, { y: 0, autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, 0.68);
-        });
+        // Right-side cards: animations removed — they remain static.
       }, sectionRef.current);
     });
     return () => ctx?.revert();

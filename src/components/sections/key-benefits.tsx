@@ -74,17 +74,9 @@ export default function KeyBenefits() {
       if (!sectionRef.current) return;
       const g = gsap as any;
 
-      // ── Initial hidden states ──
+      // ── Initial hidden states (texts only) ──
       g.set(labelRef.current,    { y: 32, autoAlpha: 0 });
       g.set(titleRef.current,    { y: '110%', skewX: -2, filter: 'blur(10px)' });
-      g.set(backPhoneRef.current, {
-        x: -80, rotateY: -22, autoAlpha: 0, scale: 0.85, y: 96,
-        transformPerspective: 900, transformOrigin: 'center bottom',
-      });
-      g.set(frontPhoneRef.current, {
-        x: -50, rotateY: -18, autoAlpha: 0, scale: 0.82, y: 200,
-        transformPerspective: 900, transformOrigin: 'center bottom',
-      });
       g.set(textRef.current,     { x: 70, autoAlpha: 0 });
       if (controlsRef.current) g.set(controlsRef.current, { y: 28, autoAlpha: 0 });
 
@@ -96,20 +88,7 @@ export default function KeyBenefits() {
         hdrTl.to(labelRef.current, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
         hdrTl.to(titleRef.current, { y: '0%', skewX: 0, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' }, 0.25);
 
-        // Back phone — flies in with 3D flip (y:96 preserves translate-y-24 offset)
-        g.to(backPhoneRef.current, {
-          x: 0, rotateY: 0, autoAlpha: 1, scale: 1, y: 96,
-          duration: 1.1, ease: 'back.out(1.5)',
-          scrollTrigger: { trigger: phonesRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        });
-
-        // Front phone — slightly delayed, larger bounce (y:170 > translate-y-36=144, keeps it below header)
-        g.to(frontPhoneRef.current, {
-          x: 0, rotateY: 0, autoAlpha: 1, scale: 1, y: 170,
-          duration: 1.2, ease: 'back.out(1.7)',
-          delay: 0.18,
-          scrollTrigger: { trigger: phonesRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        });
+        // Phone/card animations removed — cards remain static; text animations preserved
 
         // Text panel: scrub slide from right
         const textTl = g.timeline({

@@ -40,14 +40,7 @@ export default function GallerySection({
       g.set(labelEl,  { y: 40, autoAlpha: 0 });
       g.set(headingEl,{ y: 55, autoAlpha: 0 });
       g.set(paraEl,   { y: 35, autoAlpha: 0 });
-      g.set(imgs, {
-        y: 70,
-        autoAlpha: 0,
-        rotateX: 22,
-        transformPerspective: 900,
-        transformOrigin: 'top center',
-        filter: 'blur(10px)',
-      });
+      // Removed per-image GSAP initial states to keep gallery images static
       g.set(navBtns, { autoAlpha: 0, y: 15 });
 
       ctx = g.context(() => {
@@ -64,21 +57,7 @@ export default function GallerySection({
         headTl.to(headingEl,{ y: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.4);
         headTl.to(paraEl,   { y: 0, autoAlpha: 1, duration: 1.0, ease: 'power2.out' }, 0.9);
 
-        // ── Images: 3D fold-up on enter — one-shot, staggered
-        g.to(imgs, {
-          y: 0,
-          autoAlpha: 1,
-          rotateX: 0,
-          filter: 'blur(0px)',
-          duration: 1.1,
-          ease: 'power3.out',
-          stagger: 0.18,
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none none',
-          },
-        });
+        // Per-image entrance animation removed; images render statically
 
         // ── Nav buttons: drift up + fade after images
         g.to(navBtns, {
@@ -157,7 +136,7 @@ export default function GallerySection({
                 <img
                   src={img}
                   alt={`Gallery ${i + 1}`}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover"
                 />
               </div>
             ))}

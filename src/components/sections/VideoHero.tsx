@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { loadGSAP, prefersReducedMotion } from "@/lib/animation";
+import { motion } from "framer-motion";
 
 /* ============================= */
 /* Types */
@@ -63,7 +63,6 @@ const VideoHero: React.FC<VideoHeroProps> = ({
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
-  const glassCardRef = useRef<HTMLDivElement>(null);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
@@ -115,26 +114,6 @@ const VideoHero: React.FC<VideoHeroProps> = ({
   /* ============================= */
 
   // Auto-open modal behavior disabled to prevent automatic modal showing.
-
-  /* ============================= */
-  /* Glass Card Entrance Animation */
-  /* ============================= */
-
-  useEffect(() => {
-    if (!(layout === 'glass-bottom' || showGlassCard) || prefersReducedMotion()) return;
-    let ctx: any;
-    loadGSAP().then(gsap => {
-      const g = gsap as any;
-      ctx = g.context(() => {
-        if (glassCardRef.current) {
-          g.fromTo(glassCardRef.current, { autoAlpha: 0, y: 40 }, {
-            autoAlpha: 1, y: 0, duration: 0.7, ease: 'expo.out', delay: 0.3
-          });
-        }
-      });
-    });
-    return () => ctx?.revert();
-  }, [layout, showGlassCard]);
 
   /* ============================= */
   /* Limit Background Playback */
@@ -220,7 +199,6 @@ const VideoHero: React.FC<VideoHeroProps> = ({
         : "h-[50vh] sm:h-[55vh] md:h-[70vh] lg:h-[85vh] min-h-80 sm:min-h-90 md:min-h-120 lg:min-h-150"
         } ${className}`}
     >
-      <VhStyles />
       {/* Background Video */}
       <video
         ref={videoRef}
@@ -241,9 +219,12 @@ const VideoHero: React.FC<VideoHeroProps> = ({
       {(layout === "glass-bottom" || showGlassCard) && (
         <div className="absolute bottom-0 left-0 lg:left-30 right-0 p-1 sm:p-2 md:p-4">
           <div className="max-w-7xl md:mx-auto px-4 sm:px-6">
-            <div
-              ref={glassCardRef}
+            <motion.div
               className="bg-black/40 backdrop-blur-lg rounded-2xl p-3 sm:p-5 md:p-8 max-w-3xs sm:max-w-lg md:max-w-sm ml-1 md:ml-0 border border-white/10"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
             >
               {logoSrc && (
                 <Image
@@ -272,7 +253,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
                   isPaused={isVideoPaused}
                 />
               )}
-            </div>
+            </motion.div>
           </div>
         </div>
       )}
@@ -343,28 +324,24 @@ const GlassPlayButton = ({
     className="inline-flex items-center gap-1 sm:gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-3 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors hover:bg-white/10 sm:px-5 sm:py-2.5"
   >
     <div className="relative flex items-center">
-      <span
+      <motion.span
         aria-hidden
         className="absolute inset-0 rounded-full bg-white/20"
-        style={{
-          animation: isPaused ? 'vh-ripple 1.2s ease-out infinite' : 'none',
-          opacity: isPaused ? undefined : 0,
-        }}
+        animate={
+          isPaused
+            ? { scale: [0.8, 1.8, 2.6], opacity: [0.5, 0.15, 0] }
+            : { scale: 1, opacity: 0 }
+        }
+        transition={isPaused ? { repeat: Infinity, duration: 1.2, ease: "easeOut" } : { duration: 0.2 }}
       />
 
-      <span
-        className="sm:hidden"
-        style={{ transform: isPaused ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.3s' }}
-      >
+      <motion.span className="sm:hidden" animate={{ scale: isPaused ? 1.05 : 1 }} transition={{ duration: 0.3 }}>
         <Play size={12} fill="white" />
-      </span>
+      </motion.span>
 
-      <span
-        className="hidden sm:inline"
-        style={{ transform: isPaused ? 'scale(1.05)' : 'scale(1)', transition: 'transform 0.3s' }}
-      >
+      <motion.span className="hidden sm:inline" animate={{ scale: isPaused ? 1.05 : 1 }} transition={{ duration: 0.3 }}>
         <Play size={14} fill="white" />
-      </span>
+      </motion.span>
     </div>
 
     {label}
@@ -375,7 +352,7 @@ const GlassPlayButton = ({
 /* Floating Button */
 /* ============================= */
 
-function FloatingPlayButton({
+const FloatingPlayButton = ({
   label,
   onClick,
   className = "",
@@ -385,67 +362,29 @@ function FloatingPlayButton({
   onClick: () => void;
   className?: string;
   isPaused?: boolean;
-}) {
-  const btnRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    let ctx: any;
-    loadGSAP().then(gsap => {
-      const g = gsap as any;
-      ctx = g.context(() => {
-        if (btnRef.current) {
-          g.fromTo(btnRef.current, { autoAlpha: 0, x: -50 }, {
-            autoAlpha: 1, x: 0, duration: 0.8, ease: 'expo.out', delay: 1
-          });
-        }
-      });
-    });
-    return () => ctx?.revert();
-  }, []);
-
-  return (
-    <button
-      ref={btnRef}
-      onClick={onClick}
-      className={`flex items-center gap-4 text-white group cursor-pointer ${className}`}
+}) => (
+  <motion.button
+    onClick={onClick}
+    className={`flex items-center gap-4 text-white group cursor-pointer ${className}`}
+    initial={{ opacity: 0, x: -50 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.8, delay: 1 }}
+  >
+    <motion.div
+      className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/40 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500 ease-out transform group-hover:scale-105"
+      animate={isPaused ? { scale: [1, 1.06, 1], boxShadow: ["0 0 0 rgba(255,255,255,0.0)", "0 0 12px rgba(255,255,255,0.06)", "0 0 0 rgba(255,255,255,0.0)"] } : { scale: 1 }}
+      transition={isPaused ? { repeat: Infinity, duration: 1.2, ease: "easeOut" } : { duration: 0.2 }}
     >
-      <div
-        className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/40 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-500 ease-out transform group-hover:scale-105 relative"
-        style={{ animation: isPaused ? 'vh-pulse 1.2s ease-out infinite' : 'none' }}
-      >
-        <span
-          aria-hidden
-          className="absolute inset-0 rounded-full bg-white/20"
-          style={{
-            animation: isPaused ? 'vh-ripple 1.2s ease-out infinite' : 'none',
-            opacity: isPaused ? undefined : 0,
-          }}
-        />
+      <motion.span aria-hidden className="absolute inset-0 rounded-full bg-white/20"
+        animate={isPaused ? { scale: [0.9, 1.6, 2.4], opacity: [0.5, 0.12, 0] } : { scale: 1, opacity: 0 }}
+        transition={isPaused ? { repeat: Infinity, duration: 1.2, ease: "easeOut" } : { duration: 0.2 }}
+      />
 
-        <Play size={16} fill="currentColor" strokeWidth={0} className="ml-0.5 relative z-10" />
-      </div>
+      <Play size={16} fill="currentColor" strokeWidth={0} className="ml-0.5" />
+    </motion.div>
 
-      <span className="text-sm font-medium opacity-70 group-hover:opacity-100 transition-opacity duration-300">
-        {label}
-      </span>
-    </button>
-  );
-}
-
-/* ============================= */
-/* CSS Keyframes (injected once) */
-/* ============================= */
-
-const VhStyles = () => (
-  <style>{`
-    @keyframes vh-ripple {
-      0% { transform: scale(0.8); opacity: 0.5; }
-      100% { transform: scale(2.6); opacity: 0; }
-    }
-    @keyframes vh-pulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,255,255,0); }
-      50% { transform: scale(1.06); box-shadow: 0 0 12px rgba(255,255,255,0.06); }
-    }
-  `}</style>
+    <span className="text-sm font-medium opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+      {label}
+    </span>
+  </motion.button>
 );

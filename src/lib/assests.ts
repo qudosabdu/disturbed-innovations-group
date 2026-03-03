@@ -112,6 +112,13 @@ import mobile_2 from "@/assets/images/mobile_2.png";
 import united_airlines from "@/assets/images/projects/united_airlines.png";
 import loreal from "@/assets/images/projects/loreal.jpg";
 
+import Hypergram_Amazon from "@/assets/images/hyper_gram/Hypergram_Amazon.png";
+import Hypergram_DSC00755 from "@/assets/images/hyper_gram/Hypergram_DSC00755.jpg";
+import Hypergram_frame_508 from "@/assets/images/hyper_gram/Hypergram_frame_508.jpg";
+import Hypergram_frame_55020 from "@/assets/images/hyper_gram/Hypergram_frame_55020.jpg";
+import Hypergram_PepsiMax from "@/assets/images/hyper_gram/Hypergram_PepsiMax.png";
+import Hypergram_UEFA from "@/assets/images/hyper_gram/Hypergram_UEFA.png";
+
 
 const Assets = {
   uefaImage: uefaImage,
@@ -224,6 +231,16 @@ const Assets = {
 
   UnitedAirlines: united_airlines,
   Loreal: loreal,
+
+
+  HypergramAmazon: Hypergram_Amazon,
+  HypergramDSC00755: Hypergram_DSC00755,
+  // HypergramDSC02688: Hypergram_DSC02688,
+  HypergramFrame508: Hypergram_frame_508,
+  // HypergramFrame55020: Hypergram_frame_55020,
+  HypergramPepsiMax: Hypergram_PepsiMax,
+  HypergramUEFA: Hypergram_UEFA,
+
 
 };
 
