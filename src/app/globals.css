@@ -460,3 +460,15 @@
     will-change: transform;
   }
 }
+
+/* ─── GSAP hero pre-hide ──────────────────────────────────────────────────────
+   Elements animated above-the-fold must start invisible so they are already
+   hidden before the async loadGSAP() resolves and sets its own `from` state.
+   GSAP's `autoAlpha` writes inline opacity/visibility which overrides this rule.
+   ────────────────────────────────────────────────────────────────────────────── */
+[data-hero-item],
+[data-hero-left],
+[data-hero-right] {
+  opacity: 0;
+  visibility: hidden;
+}

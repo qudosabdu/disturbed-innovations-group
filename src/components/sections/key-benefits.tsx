@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 
 const benefits = [
   {
@@ -56,6 +56,78 @@ const IPhoneMockup = ({ src, alt, className = "" }: { src: string; alt: string; 
 export default function KeyBenefits() {
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef   = useRef<HTMLElement>(null);
+  const labelRef     = useRef<HTMLParagraphElement>(null);
+  const titleRef     = useRef<HTMLHeadingElement>(null);
+  const phonesRef    = useRef<HTMLDivElement>(null);
+  const textRef      = useRef<HTMLDivElement>(null);
+
+  const controlsRef  = useRef<HTMLDivElement>(null);
+  const backPhoneRef  = useRef<HTMLDivElement>(null);
+  const frontPhoneRef = useRef<HTMLDivElement>(null);
+
+  // GSAP entrance
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: { revert: () => void } | undefined;
+    loadGSAP().then((gsap) => {
+      if (!sectionRef.current) return;
+      const g = gsap as any;
+
+      // ── Initial hidden states ──
+      g.set(labelRef.current,    { y: 32, autoAlpha: 0 });
+      g.set(titleRef.current,    { y: '110%', skewX: -2, filter: 'blur(10px)' });
+      g.set(backPhoneRef.current, {
+        x: -80, rotateY: -22, autoAlpha: 0, scale: 0.85, y: 96,
+        transformPerspective: 900, transformOrigin: 'center bottom',
+      });
+      g.set(frontPhoneRef.current, {
+        x: -50, rotateY: -18, autoAlpha: 0, scale: 0.82, y: 200,
+        transformPerspective: 900, transformOrigin: 'center bottom',
+      });
+      g.set(textRef.current,     { x: 70, autoAlpha: 0 });
+      if (controlsRef.current) g.set(controlsRef.current, { y: 28, autoAlpha: 0 });
+
+      ctx = g.context(() => {
+        // Header blur-rise scrub
+        const hdrTl = g.timeline({
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 88%', end: 'top 48%', scrub: 1.8 },
+        });
+        hdrTl.to(labelRef.current, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+        hdrTl.to(titleRef.current, { y: '0%', skewX: 0, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' }, 0.25);
+
+        // Back phone — flies in with 3D flip (y:96 preserves translate-y-24 offset)
+        g.to(backPhoneRef.current, {
+          x: 0, rotateY: 0, autoAlpha: 1, scale: 1, y: 96,
+          duration: 1.1, ease: 'back.out(1.5)',
+          scrollTrigger: { trigger: phonesRef.current, start: 'top 82%', toggleActions: 'play none none none' },
+        });
+
+        // Front phone — slightly delayed, larger bounce (y:170 > translate-y-36=144, keeps it below header)
+        g.to(frontPhoneRef.current, {
+          x: 0, rotateY: 0, autoAlpha: 1, scale: 1, y: 170,
+          duration: 1.2, ease: 'back.out(1.7)',
+          delay: 0.18,
+          scrollTrigger: { trigger: phonesRef.current, start: 'top 82%', toggleActions: 'play none none none' },
+        });
+
+        // Text panel: scrub slide from right
+        const textTl = g.timeline({
+          scrollTrigger: { trigger: textRef.current, start: 'top 85%', end: 'top 48%', scrub: 1.8 },
+        });
+        textTl.to(textRef.current, { x: 0, autoAlpha: 1, duration: 1.0, ease: 'power3.out' }, 0);
+
+        // Controls drift up — one-shot after text
+        if (controlsRef.current) {
+          g.to(controlsRef.current, {
+            y: 0, autoAlpha: 1, duration: 0.65, ease: 'power3.out',
+            scrollTrigger: { trigger: controlsRef.current, start: 'top 92%', toggleActions: 'play none none none' },
+          });
+        }
+      }, sectionRef.current);
+    });
+    return () => ctx?.revert();
+  }, []);
 
   const nextSlide = () => setActiveIndex((prev) => (prev + 1) % benefits.length);
   const prevSlide = () => setActiveIndex((prev) => (prev - 1 + benefits.length) % benefits.length);
@@ -70,39 +142,29 @@ export default function KeyBenefits() {
   }, [activeIndex]);
 
   return (
-    <section className="pt-4 pb-4 md:pt-6 md:pb-6 px-4 md:px-8 lg:px-12 bg-background overflow-hidden">
+    <section ref={sectionRef} className="pt-4 pb-4 md:pt-6 md:pb-6 px-4 md:px-8 lg:px-12 bg-background overflow-hidden">
       
       <div className="max-w-7xl mx-auto rounded-2xl bg-[#EBEBEB] relative overflow-hidden shadow-sm">
 
         <div className="px-5 sm:px-8 md:px-10 pt-6 sm:pt-8 md:pt-8 relative z-10">
 
           {/* Header */}
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-xs uppercase tracking-[0.2em] font-medium mb-1 text-[#737373]">
+          <div className="text-center">
+            <p ref={labelRef} className="text-xs uppercase tracking-[0.2em] font-medium mb-1 text-[#737373]">
               Key Benefits
             </p>
-            <h2 className="text-2xl md:text-4xl pb-4 lg:text-5xl leading-[1.2] font-normal text-[#141414]">
-              Why Brands Choose Us
-            </h2>
-          </motion.div>
+            <div className="overflow-hidden pb-1">
+              <h2 ref={titleRef} className="text-2xl md:text-4xl pb-4 lg:text-5xl leading-[1.2] font-normal text-[#141414] will-change-transform">
+                Why Brands Choose Us
+              </h2>
+            </div>
+          </div>
 
           {/* Body */}
           <div className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-8 items-end">
 
             {/* ── Phones ── */}
-            <motion.div
-              className="relative flex justify-center items-end w-full"
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
+            <div ref={phonesRef} className="relative flex justify-center items-end w-full will-change-transform">
               {/*
                 On mobile/tablet: fixed height container so phones never
                 bleed into the text below. On desktop (lg+): auto height
@@ -110,31 +172,28 @@ export default function KeyBenefits() {
               */}
               <div className="h-[300px] sm:h-[380px] md:h-[440px] md:pb-8 md:pt-8 lg:pt-0 w-full flex justify-center items-center lg:items-end overflow-hidden md:overflow-visible">
                 <div className="relative flex items-end">
-                  {/* Back phone */}
-                  <div className="relative z-10 lg:translate-y-24">
-                    <IPhoneMockup
-                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-santa-stand-C5s6VnBA-5.jpg"
-                      alt="Santa hologram activation at Kings Cross"
-                    />
-                  </div>
-                  {/* Front phone */}
-                  <div className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-300 lg:translate-y-36">
-                    <IPhoneMockup
-                      src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-luxe-watch-BrGmnyPJ-6.jpg"
-                      alt="Luxury watch hologram display"
-                    />
-                  </div>
+              {/* Back phone */}
+              <div ref={backPhoneRef} className="relative z-10 lg:translate-y-24 will-change-transform">
+                <IPhoneMockup
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-santa-stand-C5s6VnBA-5.jpg"
+                  alt="Santa hologram activation at Kings Cross"
+                />
+              </div>
+              {/* Front phone */}
+              <div ref={frontPhoneRef} className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-300 lg:translate-y-36 will-change-transform">
+                <IPhoneMockup
+                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-luxe-watch-BrGmnyPJ-6.jpg"
+                  alt="Luxury watch hologram display"
+                />
+              </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* ── Text carousel ── */}
-            <motion.div
-              className="w-full pb-4 sm:pb-6 md:pb-8 lg:pb-12 pt-2 lg:pt-0"
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}
+            {/* —— Text carousel —— */}
+            <div
+              ref={textRef}
+              className="w-full pb-4 sm:pb-6 md:pb-8 lg:pb-12 pt-2 lg:pt-0 will-change-transform"
             >
               <div className="relative flex flex-col w-full max-w-lg mx-auto lg:mx-0">
                 {/* Slides */}
@@ -160,7 +219,7 @@ export default function KeyBenefits() {
                 </div>
 
                 {/* Controls */}
-                <div className="flex items-center justify-between mt-6 sm:mt-8">
+                <div ref={controlsRef} className="flex items-center justify-between mt-6 sm:mt-8 will-change-transform">
                   {/* Dots */}
                   <div className="flex items-center gap-2">
                     {benefits.map((_, index) => (
@@ -196,7 +255,7 @@ export default function KeyBenefits() {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
           </div>
         </div>

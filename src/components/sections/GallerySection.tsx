@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
+import { useState, useRef, useEffect } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { loadGSAP, prefersReducedMotion } from "@/lib/animation"
 
 interface GallerySectionProps {
   label?: string
@@ -19,7 +19,85 @@ export default function GallerySection({
   images,
   headingSize = "text-2xl md:text-5xl",
 }: GallerySectionProps) {
-  const [galleryIndex, setGalleryIndex] = useState(0)
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: any;
+    loadGSAP().then(gsap => {
+      const g = gsap as any;
+      if (!sectionRef.current) return;
+
+      const labelEl  = sectionRef.current.querySelector('[data-gal-label]');
+      const headingEl= sectionRef.current.querySelector('[data-gal-heading]');
+      const paraEl   = sectionRef.current.querySelector('[data-gal-para]');
+      const imgs     = sectionRef.current.querySelectorAll('[data-gallery-img]');
+      const navBtns  = sectionRef.current.querySelectorAll('[data-gal-nav]');
+
+      // Initial states
+      g.set(labelEl,  { y: 40, autoAlpha: 0 });
+      g.set(headingEl,{ y: 55, autoAlpha: 0 });
+      g.set(paraEl,   { y: 35, autoAlpha: 0 });
+      g.set(imgs, {
+        y: 70,
+        autoAlpha: 0,
+        rotateX: 22,
+        transformPerspective: 900,
+        transformOrigin: 'top center',
+        filter: 'blur(10px)',
+      });
+      g.set(navBtns, { autoAlpha: 0, y: 15 });
+
+      ctx = g.context(() => {
+        // ── Header: scrub reveal
+        const headTl = g.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 88%',
+            end:   'top 35%',
+            scrub: 1.6,
+          },
+        });
+        headTl.to(labelEl,  { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+        headTl.to(headingEl,{ y: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.4);
+        headTl.to(paraEl,   { y: 0, autoAlpha: 1, duration: 1.0, ease: 'power2.out' }, 0.9);
+
+        // ── Images: 3D fold-up on enter — one-shot, staggered
+        g.to(imgs, {
+          y: 0,
+          autoAlpha: 1,
+          rotateX: 0,
+          filter: 'blur(0px)',
+          duration: 1.1,
+          ease: 'power3.out',
+          stagger: 0.18,
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        // ── Nav buttons: drift up + fade after images
+        g.to(navBtns, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          stagger: 0.15,
+          delay: 0.5,
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+          },
+        });
+      }, sectionRef.current);
+    });
+    return () => ctx?.revert();
+  }, []);
 
   const normalizedImages = images.map((img) =>
     typeof img === "string" ? img : img.src
@@ -38,49 +116,30 @@ export default function GallerySection({
         }}
       />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10" ref={sectionRef}>
 
         {/* Header */}
-        <motion.div
-          className="text-center mb-12"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block">
+        <div className="text-center mb-12">
+          <span data-gal-label className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-2 block">
             {label}
           </span>
 
           <h2
+            data-gal-heading
             className={`${headingSize} font-light text-[#141414] leading-[1.15] tracking-tight mb-2`}
           >
             {title}
           </h2>
 
-          <p className="text-[#737373] text-sm md:text-lg font-normal max-w-2xl mx-auto leading-relaxed">
+          <p data-gal-para className="text-[#737373] text-sm md:text-lg font-normal max-w-2xl mx-auto leading-relaxed">
             {description}
           </p>
-        </motion.div>
+        </div>
 
         {/* Gallery Grid */}
-        <motion.div
+        <div
+          ref={gridRef}
           className="relative"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={{
-            hidden: { opacity: 0, y: 25 },
-            visible: {
-              opacity: 1,
-              y: 0,
-              transition: {
-                duration: 0.6,
-                delay: 0.2,
-                staggerChildren: 0.1,
-              },
-            },
-          }}
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {Array.from({ length: 3 }, (_, i) =>
@@ -88,31 +147,25 @@ export default function GallerySection({
                 (galleryIndex + i) % normalizedImages.length
               ]
             ).map((img, i) => (
-              <motion.div
+              <div
                 key={i}
+                data-gallery-img
                 className={`rounded-2xl overflow-hidden aspect-[4/3] ${
                   i > 0 ? "hidden sm:block" : ""
                 }`}
-                variants={{
-                  hidden: { opacity: 0, y: 15 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { duration: 0.5 },
-                  },
-                }}
               >
                 <img
                   src={img}
                   alt={`Gallery ${i + 1}`}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Navigation */}
           <button
+            data-gal-nav
             onClick={() =>
               setGalleryIndex(
                 (galleryIndex - 1 + normalizedImages.length) %
@@ -125,6 +178,7 @@ export default function GallerySection({
           </button>
 
           <button
+            data-gal-nav
             onClick={() =>
               setGalleryIndex(
                 (galleryIndex + 1) % normalizedImages.length
@@ -134,7 +188,7 @@ export default function GallerySection({
           >
             <ChevronRight size={18} />
           </button>
-        </motion.div>
+        </div>
 
       </div>
     </section>

@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Assets from '@/lib/assests';
 import BrandServicesSection from './brand-services-section';
 import FloatingSpotlight from '../FloatingSpotlight';
-import { motion } from 'framer-motion';
+import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 import GradientBackground from '../GradientBackground';
 
 const Philosophy = () => {
@@ -54,6 +54,71 @@ const Philosophy = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef   = useRef<HTMLElement>(null);
+  const headerRef    = useRef<HTMLDivElement>(null);
+  const cardsRef     = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: { revert: () => void } | undefined;
+    loadGSAP().then((gsap) => {
+      if (!sectionRef.current) return;
+      const g = gsap as any;
+
+      // ── Header elements initial states ──
+      const philLabel   = sectionRef.current.querySelector('[data-phil-label]');
+      const philHeading = sectionRef.current.querySelector('[data-phil-heading]');
+      const philSub     = sectionRef.current.querySelector('[data-phil-sub]');
+      g.set(philLabel,   { y: 32, autoAlpha: 0 });
+      g.set(philHeading, { y: 60, autoAlpha: 0, filter: 'blur(12px)' });
+      g.set(philSub,     { y: 28, autoAlpha: 0 });
+
+      // ── Cards initial states ──
+      const cards = cardsRef.current?.querySelectorAll('[data-phil-card]') ?? [];
+      const tiltDirs = [
+        { x: -80, rotateY: -18, rotation: -3 },
+        { y:  80, rotateX:  16, rotation:  0 },
+        { x:  80, rotateY:  18, rotation:  3 },
+      ];
+      cards.forEach((card, i) => {
+        const d = tiltDirs[i] ?? { y: 60 };
+        g.set(card, { ...d, autoAlpha: 0, scale: 0.88, transformPerspective: 900, transformOrigin: 'center bottom' });
+        const icon  = card.querySelector('[data-phil-icon]');
+        const title = card.querySelector('[data-phil-title]');
+        const desc  = card.querySelector('[data-phil-desc]');
+        if (icon)  g.set(icon,  { scale: 0.4, autoAlpha: 0, rotation: -20 });
+        if (title) g.set(title, { y: 22, autoAlpha: 0, filter: 'blur(8px)' });
+        if (desc)  g.set(desc,  { x: -28, autoAlpha: 0 });
+      });
+
+      ctx = g.context(() => {
+        // Header blur-rise scrub
+        const hdrTl = g.timeline({
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 88%', end: 'top 46%', scrub: 1.8 },
+        });
+        hdrTl.to(philLabel,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+        hdrTl.to(philHeading, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' }, 0.25);
+        hdrTl.to(philSub,     { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power2.out' }, 0.55);
+
+        // Cards: staggered 3D tilt-rise, with inner element cascade per card
+        cards.forEach((card, i) => {
+          const icon  = card.querySelector('[data-phil-icon]');
+          const title = card.querySelector('[data-phil-title]');
+          const desc  = card.querySelector('[data-phil-desc]');
+
+          const tl = g.timeline({
+            delay: i * 0.16,
+            scrollTrigger: { trigger: cardsRef.current, start: 'top 82%', toggleActions: 'play none none none' },
+          });
+          tl.to(card,  { x: 0, y: 0, rotateX: 0, rotateY: 0, rotation: 0, autoAlpha: 1, scale: 1, duration: 1.0, ease: 'back.out(1.4)' }, 0);
+          if (icon)  tl.to(icon,  { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.5, ease: 'back.out(2.2)' }, 0.38);
+          if (title) tl.to(title, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.65, ease: 'power3.out' }, 0.55);
+          if (desc)  tl.to(desc,  { x: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out' }, 0.72);
+        });
+      }, sectionRef.current);
+    });
+    return () => ctx?.revert();
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -85,9 +150,10 @@ const Philosophy = () => {
     <div className="w-full">
 
       {/* DIG Approach Section - Dark Theme */}
-      <section 
-        className="bg-[#0F0F0F] py-14 md:py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden" 
-        style={{ perspective: '300px' }}
+      <section
+        ref={sectionRef}
+        className="bg-[#0F0F0F] py-14 md:py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden"
+        style={{ perspective: '800px' }}
       >
         {/* <FloatingSpotlight 
           color1="#00D9FF" 
@@ -102,23 +168,17 @@ const Philosophy = () => {
         <GradientBackground />
 
         <div className="max-w-[1280px] mx-auto relative z-10">
-          <motion.div
-            className="text-center mb-10"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-[13px] font-medium tracking-[1.3px] leading-[22.1px] uppercase text-[#FFFFFF99] mb-2">
+          <div ref={headerRef} className="text-center mb-10">
+            <p data-phil-label className="text-[13px] font-medium tracking-[1.3px] leading-[22.1px] uppercase text-[#FFFFFF99] mb-2">
               Our Philosophy
             </p>
-            <h2 className="text-2xl md:text-4xl font-normal text-white tracking-[-0.01em] mb-2">
+            <h2 data-phil-heading className="text-2xl md:text-4xl font-normal text-white tracking-[-0.01em] mb-2">
               The DIG Approach
             </h2>
-            <p className="text-lg font-light text-[#FFFFFF99] leading-[28px] max-w-150 mx-auto">
+            <p data-phil-sub className="text-lg font-light text-[#FFFFFF99] leading-[28px] max-w-150 mx-auto">
               The Home of Hypergram and Hypertouch
             </p>
-          </motion.div>
+          </div>
 
           {isMobile ? (
             <div className="w-full">
@@ -154,30 +214,30 @@ const Philosophy = () => {
               </div>
             </div>
           ) : (
-            <motion.div
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
+            <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-6" style={{ transformStyle: 'preserve-3d' }}>
               {approachCards.map((card, index) => (
-                <motion.div
+                <div
                   key={index}
-                  className="bg-white/5 backdrop-blur-[12px] border border-white/10 p-10 rounded-[16px] flex flex-col items-start transition-all duration-300 hover:bg-white/10"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
+                  data-phil-card
+                  className="bg-white/5 backdrop-blur-[12px] border border-white/10 p-10 rounded-[16px] flex flex-col items-start will-change-transform"
+                  style={{ transformStyle: 'preserve-3d' }}
+                  onMouseEnter={(e) => {
+                    if (prefersReducedMotion()) return;
+                    loadGSAP().then((g) => (g as any).to(e.currentTarget, { y: -8, boxShadow: '0 24px 60px rgba(0,0,0,0.5)', backgroundColor: 'rgba(255,255,255,0.10)', duration: 0.35, ease: 'power2.out', overwrite: 'auto' }));
+                  }}
+                  onMouseLeave={(e) => {
+                    if (prefersReducedMotion()) return;
+                    loadGSAP().then((g) => (g as any).to(e.currentTarget, { y: 0, boxShadow: 'none', backgroundColor: 'rgba(255,255,255,0.05)', duration: 0.45, ease: 'power2.inOut', overwrite: 'auto' }));
+                  }}
                 >
                   <div className="w-[40px] h-[40px] rounded-full bg-[#383838] flex items-center justify-center mb-8 border border-white/10">
-                    {card.icon}
+                    <span data-phil-icon className="contents">{card.icon}</span>
                   </div>
-                  <h3 className="text-lg font-normal text-white mb-3">{card.title}</h3>
-                  <p className="text-sm font-light text-[#FFFFFF99] leading-[1.6]">{card.description}</p>
-                </motion.div>
+                  <h3 data-phil-title className="text-lg font-normal text-white mb-3">{card.title}</h3>
+                  <p data-phil-desc className="text-sm font-light text-[#FFFFFF99] leading-[1.6]">{card.description}</p>
+                </div>
               ))}
-            </motion.div>
+            </div>
           )}
         </div>
       </section>

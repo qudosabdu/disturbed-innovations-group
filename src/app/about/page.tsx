@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
+import { loadGSAP, prefersReducedMotion } from "@/lib/animation";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -123,39 +123,127 @@ function CountUp({ value, duration = 1400, className }: CountUpProps) {
   );
 }
 
-  const heroContainer = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.12 } },
-  };
 
-  const heroItem = {
-    hidden: { opacity: 0, y: 12 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-  };
-
-  const statsContainer = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.12 } },
-  };
-
-  const statsItem = {
-    hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-  };
-
-  const workContainer = {
-    hidden: {},
-    show: { transition: { staggerChildren: 0.08 } },
-  };
-
-  const workItem = {
-    hidden: { opacity: 0, y: 14 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-  };
 
 export default function AboutPage() {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef    = useRef<HTMLDivElement>(null);
+  const heroRef      = useRef<HTMLDivElement>(null);
+  const statsRef     = useRef<HTMLElement>(null);
+  const workRef      = useRef<HTMLElement>(null);
   const [hoveredStep, setHoveredStep] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: { revert: () => void } | undefined;
+    loadGSAP().then((gsap) => {
+      const g = gsap as any;
+      // ── Hero (immediate, above fold) ──
+      if (heroRef.current) {
+        const items = heroRef.current.querySelectorAll('[data-hero-item]');
+        g.set(items, { autoAlpha: 0, y: 24 });
+        g.to(items, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.12, delay: 0.1 });
+      }
+      ctx = g.context(() => {
+        // ── Stats ──
+        if (statsRef.current) {
+          const storyLabel  = statsRef.current.querySelector('[data-stats-label]');
+          const storyHeading= statsRef.current.querySelector('[data-stats-heading]');
+          const storyParas  = statsRef.current.querySelectorAll('[data-stats-para]');
+          const statCards   = statsRef.current.querySelectorAll('[data-stats-card]');
+
+          g.set(storyLabel,   { y: 35, autoAlpha: 0 });
+          g.set(storyHeading, { y: 60, autoAlpha: 0, filter: 'blur(12px)' });
+          g.set(storyParas,   { x: -55, autoAlpha: 0 });
+          g.set(statCards, {
+            rotateY: 90,
+            autoAlpha: 0,
+            scale: 0.8,
+            transformPerspective: 800,
+            transformOrigin: 'center center',
+          });
+
+          // Left col: heading scrub
+          const leftTl = g.timeline({
+            scrollTrigger: { trigger: statsRef.current, start: 'top 88%', end: 'top 35%', scrub: 1.8 },
+          });
+          leftTl.to(storyLabel,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+          leftTl.to(storyHeading, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' }, 0.3);
+
+          // Paragraphs: scrub slide-in from left, one by one
+          const paraTl = g.timeline({
+            scrollTrigger: { trigger: '[data-stats-left]', start: 'top 85%', end: 'bottom 55%', scrub: 1.8 },
+          });
+          storyParas.forEach((el: Element, i: number) => {
+            paraTl.to(el, { x: 0, autoAlpha: 1, duration: 1.0, ease: 'power3.out' }, i * 0.5);
+          });
+
+          // Stat cards: 3D Y-axis flip pop, staggered from center, one-shot
+          g.to(statCards, {
+            rotateY: 0,
+            autoAlpha: 1,
+            scale: 1,
+            duration: 0.85,
+            ease: 'back.out(1.6)',
+            stagger: {
+              each: 0.15,
+              from: 'center',
+              grid: [2, 2],
+            },
+            scrollTrigger: {
+              trigger: statsRef.current,
+              start: 'top 75%',
+              toggleActions: 'play none none none',
+            },
+          });
+        }
+        // ── How We Work ──
+        if (workRef.current) {
+          const workLabel   = workRef.current.querySelector('[data-work-label]');
+          const workHeading = workRef.current.querySelector('[data-work-heading]');
+          const steps       = workRef.current.querySelectorAll('[data-work-step]');
+          const workText    = workRef.current.querySelector('[data-work-text]');
+          const workImgWrap = workRef.current.querySelector('[data-work-imgwrap]');
+          const workImg     = workRef.current.querySelector('[data-work-img]');
+
+          g.set(workLabel,   { y: 35, autoAlpha: 0 });
+          g.set(workHeading, { y: 60, autoAlpha: 0, filter: 'blur(12px)' });
+          g.set(steps,       { x: -65, autoAlpha: 0 });
+          g.set(workText,    { x: 65, autoAlpha: 0 });
+          g.set(workImgWrap, { clipPath: 'inset(0 0 100% 0)', scale: 0.92, transformOrigin: 'center bottom' });
+          if (workImg) g.set(workImg, { scale: 1.18, transformOrigin: 'center center' });
+
+          // Header: label + heading blur-rise scrub
+          const workHdrTl = g.timeline({
+            scrollTrigger: { trigger: workRef.current, start: 'top 88%', end: 'top 42%', scrub: 1.8 },
+          });
+          workHdrTl.to(workLabel,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+          workHdrTl.to(workHeading, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' }, 0.3);
+
+          // Steps: slide from left scrub, one by one
+          const stepsTl = g.timeline({
+            scrollTrigger: { trigger: '[data-work-steps]', start: 'top 82%', end: 'bottom 48%', scrub: 1.8 },
+          });
+          steps.forEach((el: Element, i: number) => {
+            stepsTl.to(el, { x: 0, autoAlpha: 1, duration: 1.0, ease: 'power3.out' }, i * 0.45);
+          });
+
+          // Right text card: slide from right scrub
+          const rightTl = g.timeline({
+            scrollTrigger: { trigger: '[data-work-rightcol]', start: 'top 82%', end: 'center 55%', scrub: 1.8 },
+          });
+          rightTl.to(workText, { x: 0, autoAlpha: 1, duration: 1.0, ease: 'power3.out' }, 0);
+
+          // Image: clip-path curtain wipe + zoom-out scrub
+          const imgTl = g.timeline({
+            scrollTrigger: { trigger: '[data-work-imgwrap]', start: 'top 85%', end: 'bottom 55%', scrub: 2 },
+          });
+          imgTl.to(workImgWrap, { clipPath: 'inset(0 0 0% 0)', scale: 1, duration: 1.0, ease: 'power2.out' }, 0);
+          if (workImg) imgTl.to(workImg, { scale: 1, duration: 1.0, ease: 'power2.out' }, 0);
+        }
+      });
+    });
+    return () => ctx?.revert();
+  }, []);
 
   const scroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
@@ -177,63 +265,52 @@ export default function AboutPage() {
         <div className="absolute top-0 left-0 w-120 h-55 rounded-2xl blur-xl" style={{ background: "#FECDD399" }}></div>
         <div className="absolute top-1/2 -translate-y-1/2 right-0 w-90 h-40 rounded-2xl blur-xl" style={{ background: "#FBCFE880" }}></div>
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-85 h-37.5 rounded-2xl blur-xl" style={{ background: "#FAE8FF66" }}></div>
-        <motion.div
-          className="max-w-3xl z-999 mx-auto"
-          variants={heroContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <motion.span variants={heroItem} className="label-caps text-[13px] font-medium text-[#737373] mb-4 block tracking-[0.1em]">
+        <div ref={heroRef} className="max-w-3xl z-999 mx-auto">
+          <span data-hero-item className="label-caps text-[13px] font-medium text-[#737373] mb-4 block tracking-[0.1em]">
             OUR STORY
-          </motion.span>
+          </span>
 
-          <motion.h1 variants={heroItem} className="text-[#141414] z-50 text-3xl md:text-4xl lg:text-6xl font-light mb-4">
+          <h1 data-hero-item className="text-[#141414] z-50 text-3xl md:text-4xl lg:text-6xl font-light mb-4">
             We help brands <br className="block md:hidden"/>create unforgettable experiences
-          </motion.h1>
+          </h1>
 
-          <motion.p variants={heroItem} className="text-[#737373] text-sm md:text-[17px] font-normal max-w-md mx-auto leading-relaxed">
+          <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-md mx-auto leading-relaxed">
             Strategise. Design. Execute.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
       </section>
 
       {/* Our Story + Stats */}
-      <section className="relative py-10 md:py-24 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white overflow-hidden">
+      <section ref={statsRef} className="relative py-10 md:py-24 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white overflow-hidden">
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
         <GradientBackground />
-        <motion.div
-          className="max-w-7xl mx-auto relative z-10"
-          variants={statsContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
-        >
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-16 items-start">
             
-            <motion.div variants={statsItem}>
-              <h2 className="text-white font-light text-2xl md:text-4xl lg:text-6xl mb-6">Our Story</h2>
+            <div data-stats-left>
+              <span data-stats-label className="label-caps text-white/50 font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">OUR STORY</span>
+              <h2 data-stats-heading className="text-white font-light text-2xl md:text-4xl lg:text-6xl mb-6">Our Story</h2>
               <div className="space-y-5 text-white font-light lg:font-normal text-xs md:text-base leading-relaxed">
-                <p>
+                <p data-stats-para>
                   Disturbed Media Group is a sister company of Ingage Media, a full-service marketing and media agency. Combining over 35 years of experience creating the most effective, engaging, and disruptive campaigns by utilising an expansive network of outdoor, digital, and experiential solutions.
                 </p>
-                <p>
+                <p data-stats-para>
                   We are the go-to company for disturbing consumers in a competitive ever-changing world! We are passionate about providing brands their creative voice, where they want to be seen and heard!
                 </p>
-                <p>
+                <p data-stats-para>
                   From 8K Ultra-HD holographic displays to app-free AR experiences, we push the boundaries of what&apos;s possible in modern advertising and experiential marketing.
                 </p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Stats Grid */}
             <div className="grid grid-cols-2 gap-4 md:mt-28">
               {stats.map((stat) => (
-                <motion.div
+                <div
                   key={stat.label}
-                  variants={statsItem}
+                  data-stats-card
                   className="bg-[#F5F5F5] border border-[#E6E6E6] rounded-2xl  p-4 md:p-6 text-center"
                 >
                       <CountUp
@@ -241,34 +318,28 @@ export default function AboutPage() {
                         className="text-2xl md:text-4xl font-light text-[#141414] mb-2 tracking-tight"
                       />
                   <div className="text-[#141414] text-xs md:text-sm font-normal">{stat.label}</div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* How We Work */}
-      <section className="py-10 md:py-24 px-6 md:px-12 lg:px-32" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
-        <motion.div
-          className="max-w-7xl mx-auto"
-          variants={workContainer}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.25 }}
-        >
-          <motion.div variants={workItem} className="text-center mb-16">
-            <span className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.1em]">OUR APPROACH</span>
-            <h2 className="text-[#141414] font-light text-2xl md:text-4xl lg:text-5xl">How We Work</h2>
-          </motion.div>
+      <section ref={workRef} className="py-10 md:py-24 px-6 md:px-12 lg:px-32" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <span data-work-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.1em]">OUR APPROACH</span>
+            <h2 data-work-heading className="text-[#141414] font-light text-2xl md:text-4xl lg:text-5xl">How We Work</h2>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-4 md:gap-16 items-start">
             {/* Steps */}
-            <div className="flex flex-col relative">
+            <div data-work-steps className="flex flex-col relative">
               {approachSteps.map((step) => (
-                <motion.div
+                <div
                   key={step.title}
-                  variants={workItem}
+                  data-work-step
                   onMouseEnter={() => setHoveredStep(step.title)}
                   onMouseLeave={() => setHoveredStep(null)}
                   onFocus={() => setHoveredStep(step.title)}
@@ -288,13 +359,13 @@ export default function AboutPage() {
                   >
                     <div className="py-1">{step.description}</div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
 
             {/* Right side content */}
-            <div className="grid gap-4 md:gap-6">
-              <motion.div variants={workItem} className="bg-[#ffffff]/50 border border-white/20 rounded-xl p-8">
+            <div data-work-rightcol className="grid gap-4 md:gap-6">
+              <div data-work-text className="bg-[#ffffff]/50 border border-white/20 rounded-xl p-8">
                 <p className="text-[#141414] text-sm md:text-[15px] leading-relaxed font-light mb-6">
                   If the ideal creative team for building your brand does not work at Disturbed, they likely work with Disturbed. Our extended, full-house team includes 10,000+ curated creative freelancers from 100+ countries.
                 </p>
@@ -304,18 +375,19 @@ export default function AboutPage() {
                 >
                   Work with us <ArrowRight className="w-4 h-4" />
                 </a>
-              </motion.div>
+              </div>
 
-              <motion.div variants={workItem} className="rounded-2xl overflow-hidden">
+              <div data-work-imgwrap className="rounded-2xl overflow-hidden">
                 <img
+                  data-work-img
                   src={Assets.OurApproach.src}
                   alt="Team collaboration"
                   className="w-full h-[240px] object-cover"
                 />
-              </motion.div>
+              </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </section>
       
       {/* Where We Activate */}

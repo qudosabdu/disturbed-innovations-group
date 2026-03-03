@@ -1,7 +1,8 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useRef, useEffect } from "react"
 import GradientBackground from "../GradientBackground"
+import { loadGSAP, prefersReducedMotion } from "@/lib/animation"
 
 interface ApplicationsSectionProps {
   label?: string
@@ -24,6 +25,77 @@ export default function ApplicationsSection({
   paddingY = "py-10",
   staggerItems = false,
 }: ApplicationsSectionProps) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: any;
+    loadGSAP().then(gsap => {
+      const g = gsap as any;
+      if (!sectionRef.current) return;
+
+      const headers = sectionRef.current.querySelectorAll('[data-app-header]');
+      const left    = sectionRef.current.querySelector('[data-app-left]');
+      const subLabel= sectionRef.current.querySelector('[data-app-sublabel]');
+      const items   = sectionRef.current.querySelectorAll('[data-app-item]');
+      const right   = sectionRef.current.querySelector('[data-app-right]');
+      const img     = sectionRef.current.querySelector('[data-app-img]');
+
+      // Initial hidden states
+      g.set(headers, { y: 50, autoAlpha: 0 });
+      g.set(subLabel,{ y: 25, autoAlpha: 0 });
+      g.set(items,   { x: -50, autoAlpha: 0 });
+      g.set(right,   { scale: 0.88, autoAlpha: 0, clipPath: 'inset(100% 0% 0% 0%)' });
+
+      ctx = g.context(() => {
+        // ── Header timeline (scrub)
+        const headTl = g.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 88%',
+            end:   'top 40%',
+            scrub: 1.6,
+          },
+        });
+        headers.forEach((el: Element, i: number) => {
+          headTl.to(el, { y: 0, autoAlpha: 1, duration: 1, ease: 'power2.out' }, i * 0.5);
+        });
+
+        // ── Left column + items (scrub)
+        const leftTl = g.timeline({
+          scrollTrigger: {
+            trigger: left,
+            start: 'top 85%',
+            end:   'bottom 55%',
+            scrub: 1.8,
+          },
+        });
+        leftTl.to(subLabel, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+        items.forEach((el: Element, i: number) => {
+          leftTl.to(el, { x: 0, autoAlpha: 1, duration: 0.7, ease: 'power2.out' }, 0.4 + i * 0.3);
+        });
+
+        // ── Image reveal (scrub) — clip-path wipe up + scale
+        const imgTl = g.timeline({
+          scrollTrigger: {
+            trigger: right,
+            start: 'top 88%',
+            end:   'bottom 60%',
+            scrub: 2,
+          },
+        });
+        imgTl.to(right, {
+          scale: 1,
+          autoAlpha: 1,
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 2,
+          ease: 'power2.out',
+        }, 0);
+      }, sectionRef.current);
+    });
+    return () => ctx?.revert();
+  }, [staggerItems]);
+
   return (
     <section
       className={`relative overflow-hidden ${paddingY} px-6 md:px-12 lg:px-32 bg-[#141414]`}
@@ -48,108 +120,71 @@ export default function ApplicationsSection({
 
       <GradientBackground />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10" ref={sectionRef}>
         {/* Header */}
-        <motion.div
+        <div
           className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }}
         >
-          <motion.span
+          <span
+            data-app-header
             className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-white mb-4 block"
-            initial={{ opacity: 0, y: 6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            viewport={{ once: true }}
           >
             {label}
-          </motion.span>
+          </span>
 
-          <motion.h2
+          <h2
+            data-app-header
             className="text-2xl text-white md:text-5xl font-light leading-[1.15] tracking-tight mb-4"
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
           >
             {title}
-          </motion.h2>
+          </h2>
 
-          <motion.p
+          <p
+            data-app-header
             className="text-white text-sm md:text-[17px] font-normal max-w-lg mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            viewport={{ once: true }}
           >
             {description}
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Applications + Image */}
-        <motion.div
+        <div
           className="grid lg:grid-cols-2 gap-12 items-start"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
         >
           {/* Applications List */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            viewport={{ once: true }}
+          <div
+            data-app-left
           >
-            <span className="label-caps text-[13px] font-medium tracking-[0.2em] text-white mb-5 block">
+            <span data-app-sublabel className="label-caps text-[13px] font-medium tracking-[0.2em] text-white mb-5 block">
               ALL APPLICATIONS
             </span>
 
             <div className="flex flex-col">
               {applications.map((app, i) => (
-                <motion.button
+                <button
                   key={i}
+                  data-app-item
                   className="text-left py-4 md:py-5 border-b border-[#E6E6E6] transition-all duration-300 text-white hover:text-[#737373]"
-                  initial={
-                    staggerItems
-                      ? { opacity: 0, x: -40 }
-                      : undefined
-                  }
-                  whileInView={
-                    staggerItems
-                      ? { opacity: 1, x: 0 }
-                      : undefined
-                  }
-                  transition={
-                    staggerItems
-                      ? { duration: 0.45, delay: 0.12 + i * 0.05 }
-                      : undefined
-                  }
-                  viewport={{ once: true }}
                 >
                   <span className="text-sm md:text-lg">{app}</span>
-                </motion.button>
+                </button>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Image */}
-          <motion.div
+          <div
+            data-app-right
             className="rounded-2xl overflow-hidden"
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            viewport={{ once: true }}
           >
             <img
+              data-app-img
               src={imageSrc}
               alt={imageAlt || applications[0]}
               className="w-full aspect-[4/3] object-cover transition-all duration-500"
             />
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   )

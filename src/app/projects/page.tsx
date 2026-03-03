@@ -1,16 +1,42 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import Image from "next/image";
 import Assets from "@/lib/assests";
-import { motion } from "framer-motion";
+import { loadGSAP, prefersReducedMotion } from "@/lib/animation";
 
 import { projects, categories } from '@/lib/data';
 
 export default function WorkPage() {
   const [activeCategory, setActiveCategory] = useState("All");
+  const heroRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Hero entrance on mount
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    loadGSAP().then((gsap) => {
+      const g = gsap as any;
+      const items = heroRef.current?.querySelectorAll('[data-hero-item]') ?? [];
+      g.set(items, { autoAlpha: 0, y: 28 });
+      g.to(items, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power3.out', stagger: 0.13, delay: 0.15 });
+    });
+  }, []);
+
+  // Re-animate project cards whenever filter changes
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    loadGSAP().then((gsap) => {
+      const g = gsap as any;
+      const cards = gridRef.current?.querySelectorAll('[data-proj-card]') ?? [];
+      g.fromTo(cards,
+        { autoAlpha: 0, y: 36 },
+        { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.06, overwrite: 'auto' }
+      );
+    });
+  }, [activeCategory]);
 
   const filteredProjects =
     activeCategory === "All"
@@ -44,31 +70,16 @@ export default function WorkPage() {
             background: 'radial-gradient(ellipse at bottom center, rgba(252, 231, 243, 0.4) 0%, transparent 70%)'
           }}
         />
-        <div className="max-w-4xl mx-auto relative z-10">
-          <motion.p
-            className="label-caps text-[#737373] mb-4 tracking-[0.1em] text-xs lg:text-sm font-normal"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
+        <div ref={heroRef} className="max-w-4xl mx-auto relative z-10">
+          <p data-hero-item className="label-caps text-[#737373] mb-4 tracking-[0.1em] text-xs lg:text-sm font-normal">
             PORTFOLIO
-          </motion.p>
-          <motion.h1
-            className="text-3xl md:text-5xl lg:text-6xl font-light tracking-tight text-[#141414] leading-[1.1] mb-4"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
+          </p>
+          <h1 data-hero-item className="text-3xl md:text-5xl lg:text-6xl font-light tracking-tight text-[#141414] leading-[1.1] mb-4">
             Projects that make an impact
-          </motion.h1>
-          <motion.p
-            className="text-[#737373] text-xs md:text-base lg:text-[17px] font-normal max-w-2xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
+          </h1>
+          <p data-hero-item className="text-[#737373] text-xs md:text-base lg:text-[17px] font-normal max-w-2xl mx-auto">
             Propel your brand with Disturbed Media Group, where creativity meets productivity
-          </motion.p>
+          </p>
         </div>
       </section>
 
@@ -79,37 +90,31 @@ export default function WorkPage() {
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {categories.map((cat, index) => (
-            <motion.button
+            <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs sm:px-6 sm:py-2 sm:text-sm rounded-full font-normal transition-all duration-300 ${activeCategory === cat
                   ? "bg-[#141414] text-white"
                   : "bg-[#F4F4F5] text-[#737373] hover:bg-[#E4E4E7] hover:text-[#0A0A0A]"
                 }`}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               {cat}
-            </motion.button>
+            </button>
           ))}
         </div>
       </section>
 
       {/* Projects Grid */}
       <section className="py-16 px-6 md:px-12 lg:px-32 bg-white">
-        <div className="max-w-7xl mx-auto">
+        <div ref={gridRef} className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
             {filteredProjects.map((project, index) => (
               project.slug ? (
-                <motion.a
+                <a
                   key={`${project.title}-${index}`}
                   href={`/projects/${project.slug}`}
+                  data-proj-card
                   className="group block"
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
                 >
                   {/* Image */}
                   <div className="relative overflow-hidden rounded-xl mb-4 aspect-4/3 bg-[#F4F4F5]">
@@ -142,15 +147,12 @@ export default function WorkPage() {
                       </span>
                     ))}
                   </div>
-                </motion.a>
+              </a>
               ) : (
-                <motion.div
+                <div
                   key={`${project.title}-${index}`}
+                  data-proj-card
                   className="block"
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
                 >
                   {/* Image */}
                   <div className="relative overflow-hidden rounded-xl mb-4 aspect-[4/3] bg-[#F4F4F5]">
@@ -183,7 +185,7 @@ export default function WorkPage() {
                       </span>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               )
             ))}
           </div>

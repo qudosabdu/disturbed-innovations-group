@@ -1,10 +1,10 @@
 "use client";
 
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Assets from '@/lib/assests';
-import { motion } from 'framer-motion';
+import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 
 interface LocationCardProps {
   title: string;
@@ -45,33 +45,9 @@ const locations: LocationCardProps[] = [
   },
 ];
 
-const headingVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.06 } },
-};
-
-const headingItem = {
-  hidden: { opacity: 0, y: 8 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
-
-const cardsContainer = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.06 } },
-};
-
-const cardItem = {
-  hidden: { opacity: 0, y: 22, scale: 0.98 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
-
-const btnItem = {
-  hidden: { opacity: 0, y: 6 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
 const LocationActivationsAbout = () => {
   const scrollRef = React.useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollRef.current) {
@@ -80,6 +56,28 @@ const LocationActivationsAbout = () => {
       scrollRef.current.scrollTo({ left: scrollTo, behavior: 'smooth' });
     }
   };
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: any;
+    loadGSAP().then(gsap => {
+      const g = gsap as any;
+      ctx = g.context(() => {
+        if (!sectionRef.current) return;
+        // Heading stagger
+        g.fromTo('[data-la-header]', { autoAlpha: 0, y: 8 }, {
+          autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.06,
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 78%', toggleActions: 'play none none none' }
+        });
+        // Cards stagger
+        g.fromTo('[data-la-card]', { autoAlpha: 0, y: 30 }, {
+          autoAlpha: 1, y: 0, duration: 0.55, ease: 'expo.out', stagger: 0.08,
+          scrollTrigger: { trigger: '[data-la-cards]', start: 'top 80%', toggleActions: 'play none none none' }
+        });
+      });
+    });
+    return () => ctx?.revert();
+  }, []);
 
   return (
     <section className="bg-white px-6 md:px-10 lg:px-32 py-12 md:py-24 overflow-hidden text-white relative">
@@ -92,24 +90,20 @@ const LocationActivationsAbout = () => {
       <div
         className="absolute inset-0"
       />
-      <div className="container px-0 lg:px-12 relative z-10">
-        <motion.div
+      <div className="container px-0 lg:px-12 relative z-10" ref={sectionRef}>
+        <div
           className="text-center mb-12"
-          variants={headingVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
         >
-          <motion.p variants={headingItem} className="label-caps mb-2 text-[#737373] tracking-[0.2em] text-[13px] uppercase font-medium">
+          <p data-la-header className="label-caps mb-2 text-[#737373] tracking-[0.2em] text-[13px] uppercase font-medium">
             Global Reach
-          </motion.p>
-          <motion.h2 variants={headingItem} className="text-2xl md:text-4xl  text-[#141414] font-normal leading-[1.2] tracking-[-0.01em] mb-4">
+          </p>
+          <h2 data-la-header className="text-2xl md:text-4xl  text-[#141414] font-normal leading-[1.2] tracking-[-0.01em] mb-4">
             Where We Activate
-          </motion.h2>
-          <motion.p variants={headingItem} className="text-[#737373] text-sm md:text-lg font-light max-w-2xl mx-auto ">
+          </h2>
+          <p data-la-header className="text-[#737373] text-sm md:text-lg font-light max-w-2xl mx-auto ">
             Explore where our brand experiences connect with audiences.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         <div className="relative px-8">
 
@@ -132,22 +126,17 @@ const LocationActivationsAbout = () => {
           </button>
 
           {/* Dark container */}
-          <div className="bg-[#141414] rounded-[12px] p-5 overflow-hidden">
+          <div className="bg-[#141414] rounded-[12px] p-5 overflow-hidden" data-la-cards>
             <div
               ref={scrollRef}
               className="flex gap-3 overflow-x-auto overflow-y-hidden snap-x snap-mandatory no-scrollbar "
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {locations.map((item, index) => (
-                <motion.div
+                <div
                   key={index}
+                  data-la-card
                   className="shrink-0 snap-start h-80 relative rounded-sm overflow-hidden group/card cursor-pointer w-full md:md:w-[calc((100%-36px)/3)] lg:md:w-[calc((100%-36px)/4)]"
-                  
-                  
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
-                  viewport={{ once: true }}
                 >
                   {/* Background Image */}
                   <Image
@@ -176,7 +165,7 @@ const LocationActivationsAbout = () => {
                       {item.description}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

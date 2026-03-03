@@ -1,7 +1,7 @@
-import Header from "@/components/sections/header";
+import HeaderAnimated from "@/components/sections/HeaderAnimated";
 // import HeroSection from "@/components/sections/hero";
-import MarqueeBanner from "@/components/sections/marquee-banner";
-import TopProjects from "@/components/sections/top-projects";
+import MarqueeAnimated from "@/components/sections/MarqueeAnimated";
+import TopProjectsAnimated from "@/components/sections/TopProjectsAnimated";
 import KeyBenefits from "@/components/sections/key-benefits";
 import BrandGrid from "@/components/sections/brand-grid";
 import Philosophy from "@/components/sections/philosophy";
@@ -10,7 +10,8 @@ import FeaturedProjectsSlider from "@/components/sections/featured-projects-slid
 import Footer from "@/components/sections/footer";
 import BrandServicesSection from "@/components/sections/brand-services-section";
 import Assets from "@/lib/assests";
-import VideoHero from "@/components/sections/VideoHero";
+import VideoHeroAnimated from "@/components/sections/VideoHeroAnimated";
+import SectionReveal from "@/components/sections/SectionReveal";
 
 const projects = [
   {
@@ -66,22 +67,34 @@ export default function Home() {
 
   return (
     <main className="min-h-screen" style={{ background: mainBg }}>
-      <Header />
-      <VideoHero
+      <HeaderAnimated />
+      <VideoHeroAnimated
         videoSrc="/assets/videos/Hypertouch_2022.mp4"
         layout="minimal"
         playVariant="floating"
         pauseWhenOutOfView
         autoOpenAfter={15000}
       />
-      <MarqueeBanner />
-      <TopProjects projects={projects} />
-      <KeyBenefits />
-      <BrandGrid />
-      <Philosophy />
-      <BrandServicesSection />
-      <LocationActivations locations={locations} />
-      <FeaturedProjectsSlider />
+      <MarqueeAnimated />
+      <TopProjectsAnimated projects={projects} />
+      <SectionReveal>
+        <KeyBenefits />
+      </SectionReveal>
+      <SectionReveal stagger={0.1} y={32}>
+        <BrandGrid />
+      </SectionReveal>
+      <SectionReveal>
+        <Philosophy />
+      </SectionReveal>
+      <SectionReveal stagger={0.1}>
+        <BrandServicesSection />
+      </SectionReveal>
+      <SectionReveal>
+        <LocationActivations />
+      </SectionReveal>
+      <SectionReveal>
+        <FeaturedProjectsSlider />
+      </SectionReveal>
       <Footer />
     </main>
   );

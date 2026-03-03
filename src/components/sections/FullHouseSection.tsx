@@ -1,9 +1,10 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useRef, useEffect } from "react"
 import Image from "next/image"
 import GradientBackground from "../GradientBackground"
 import { ArrowRight } from "lucide-react"
+import { loadGSAP, prefersReducedMotion } from "@/lib/animation"
 
 interface FullHouseSectionProps {
   title: React.ReactNode
@@ -22,6 +23,84 @@ export default function FullHouseSection({
   buttonHref = "/contact",
   gapClass = "gap-16",
 }: FullHouseSectionProps) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: any;
+    loadGSAP().then(gsap => {
+      const g = gsap as any;
+      if (!sectionRef.current) return;
+
+      const heading  = sectionRef.current.querySelector('[data-fh-heading]');
+      const cta      = sectionRef.current.querySelector('[data-fh-cta]');
+      const paras    = sectionRef.current.querySelectorAll('[data-fh-para]');
+      const brandsWrap = sectionRef.current.querySelector('[data-fh-brands]');
+      const brandEls = sectionRef.current.querySelectorAll('[data-fh-brand]');
+
+      // Initial states
+      g.set(heading, { y: 80, autoAlpha: 0, filter: 'blur(12px)' });
+      g.set(cta,     { scale: 0.6, autoAlpha: 0, transformOrigin: 'left center' });
+      g.set(paras,   { x: 70, autoAlpha: 0 });
+      g.set(brandEls,{ y: -50, autoAlpha: 0, rotation: () => Math.random() * 20 - 10 });
+
+      ctx = g.context(() => {
+        // ── Heading: blur + rise scrub
+        const leftTl = g.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 88%',
+            end:   'top 40%',
+            scrub: 1.8,
+          },
+        });
+        leftTl.to(heading, {
+          y: 0, autoAlpha: 1, filter: 'blur(0px)',
+          duration: 1.5, ease: 'power3.out',
+        }, 0);
+        leftTl.to(cta, {
+          scale: 1, autoAlpha: 1,
+          duration: 1.0, ease: 'back.out(1.6)',
+        }, 0.9);
+
+        // ── Paragraphs: each slides in from right, staggered, scrub
+        const rightTl = g.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            end:   'top 30%',
+            scrub: 1.6,
+          },
+        });
+        paras.forEach((el: Element, i: number) => {
+          rightTl.to(el, {
+            x: 0, autoAlpha: 1,
+            duration: 1.2, ease: 'power3.out',
+          }, i * 0.6);
+        });
+
+        // ── Brand logos: scatter-drop from above, one-shot with bounce stagger
+        g.to(brandEls, {
+          y: 0,
+          autoAlpha: 1,
+          rotation: 0,
+          duration: 0.8,
+          ease: 'back.out(1.8)',
+          stagger: {
+            each: 0.08,
+            from: 'random',
+          },
+          scrollTrigger: {
+            trigger: brandsWrap,
+            start: 'top 88%',
+            toggleActions: 'play none none none',
+          },
+        });
+      }, sectionRef.current);
+    });
+    return () => ctx?.revert();
+  }, []);
+
   return (
     <section className="relative overflow-hidden py-10 md:py-32 px-6 md:px-12 lg:px-32 bg-[#141414]">
       
@@ -47,86 +126,55 @@ export default function FullHouseSection({
         }}
       />
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10" ref={sectionRef}>
 
         {/* Top Grid */}
-        <motion.div
+        <div
           className={`grid lg:grid-cols-2 ${gapClass} items-start mb-16`}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }}
         >
           
           {/* Left */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl md:text-5xl text-white font-light leading-[1.15] tracking-tight mb-8">
+          <div data-fh-left>
+            <h2 data-fh-heading className="text-3xl md:text-5xl text-white font-light leading-[1.15] tracking-tight mb-8">
               {title}
             </h2>
 
             <a
+              data-fh-cta
               href={buttonHref}
               className="inline-flex items-center gap-2 text-sm md:text-lg text-white hover:opacity-70 transition-opacity px-6 py-3 rounded-full border border-white/20"
             >
               {buttonText}
               <ArrowRight size={14} />
             </a>
-          </motion.div>
+          </div>
 
           {/* Right */}
-          <motion.div
+          <div
+            data-fh-right
             className="space-y-6"
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            viewport={{ once: true }}
           >
             {paragraphs.map((text, i) => (
-              <motion.p
+              <p
                 key={i}
+                data-fh-para
                 className="text-[#737373] text-base md:text-lg leading-relaxed font-light md:font-normal"
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.2 + i * 0.05 }}
-                viewport={{ once: true, amount: 0.2 }}
               >
                 {text}
-              </motion.p>
+              </p>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Logos */}
-        <motion.div
+        <div
+          data-fh-brands
           className="flex items-center justify-center gap-4 md:gap-12 flex-wrap opacity-60"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: {
-              opacity: 1,
-              y: 0,
-              transition: {
-                duration: 0.6,
-                delay: 0.6,
-                staggerChildren: 0.05,
-              },
-            },
-          }}
         >
           {brands.map((logo, i) => (
-            <motion.div
+            <div
               key={i}
-              variants={{
-                hidden: { opacity: 0, scale: 0.8 },
-                visible: { opacity: 1, scale: 1 },
-              }}
+              data-fh-brand
             >
               <Image
                 src={logo}
@@ -135,9 +183,9 @@ export default function FullHouseSection({
                 height={32}
                 className="h-6 md:h-8 w-auto object-contain grayscale"
               />
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
       </div>
     </section>

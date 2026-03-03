@@ -4,7 +4,7 @@ import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-import { motion } from "framer-motion";
+import { loadGSAP, prefersReducedMotion } from "@/lib/animation";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import Assets from "@/lib/assests";
@@ -271,6 +271,13 @@ export default function ProjectDetailPage() {
   const slug = params.slug as string;
   const galleryRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const videoSectionRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const overviewRef = useRef<HTMLDivElement>(null);
+  const galleryHeadRef = useRef<HTMLHeadingElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
 
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
@@ -281,6 +288,84 @@ export default function ProjectDetailPage() {
       videoRef.current.play();
     }
   }, [isVideoPlaying]);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: any;
+    loadGSAP().then(gsap => {
+      const g = gsap as any;
+      ctx = g.context(() => {
+        // Hero — directional entrance (above-fold, no ScrollTrigger)
+        const heroTl = g.timeline({ delay: 0.1 });
+        heroTl
+          .fromTo('[data-hero-left]', { autoAlpha: 0, x: -50 }, { autoAlpha: 1, x: 0, duration: 0.85, ease: 'expo.out' })
+          .fromTo('[data-hero-right]', { autoAlpha: 0, x: 50 }, { autoAlpha: 1, x: 0, duration: 0.85, ease: 'expo.out' }, '-=0.65');
+
+        // Video section
+        if (videoSectionRef.current) {
+          g.fromTo('[data-video-header]', { autoAlpha: 0, y: 30 }, {
+            autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out',
+            scrollTrigger: { trigger: videoSectionRef.current, start: 'top 80%', toggleActions: 'play none none none' }
+          });
+          g.fromTo('[data-video-player]', { autoAlpha: 0, y: 30 }, {
+            autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', delay: 0.15,
+            scrollTrigger: { trigger: videoSectionRef.current, start: 'top 80%', toggleActions: 'play none none none' }
+          });
+        }
+
+        // Stats
+        if (statsRef.current) {
+          g.fromTo('[data-stat-item]', { autoAlpha: 0, y: 24 }, {
+            autoAlpha: 1, y: 0, duration: 0.65, ease: 'expo.out', stagger: 0.1,
+            scrollTrigger: { trigger: statsRef.current, start: 'top 80%', toggleActions: 'play none none none' }
+          });
+        }
+
+        // Overview — left/right directional
+        if (overviewRef.current) {
+          g.fromTo('[data-overview-left]', { autoAlpha: 0, x: -40 }, {
+            autoAlpha: 1, x: 0, duration: 0.85, ease: 'expo.out',
+            scrollTrigger: { trigger: overviewRef.current, start: 'top 78%', toggleActions: 'play none none none' }
+          });
+          g.fromTo('[data-overview-right]', { autoAlpha: 0, x: 40 }, {
+            autoAlpha: 1, x: 0, duration: 0.85, ease: 'expo.out', delay: 0.15,
+            scrollTrigger: { trigger: overviewRef.current, start: 'top 78%', toggleActions: 'play none none none' }
+          });
+        }
+
+        // Gallery heading + cards
+        if (galleryHeadRef.current) {
+          g.fromTo(galleryHeadRef.current, { autoAlpha: 0, y: 20 }, {
+            autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out',
+            scrollTrigger: { trigger: galleryHeadRef.current, start: 'top 82%', toggleActions: 'play none none none' }
+          });
+        }
+        if (galleryRef.current) {
+          g.fromTo('[data-gallery-card]', { autoAlpha: 0, y: 28 }, {
+            autoAlpha: 1, y: 0, duration: 0.55, ease: 'expo.out', stagger: 0.08,
+            scrollTrigger: { trigger: galleryRef.current, start: 'top 82%', toggleActions: 'play none none none' }
+          });
+        }
+
+        // Prev/Next nav
+        if (navRef.current) {
+          g.fromTo(navRef.current, { autoAlpha: 0, y: 20 }, {
+            autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out',
+            scrollTrigger: { trigger: navRef.current, start: 'top 88%', toggleActions: 'play none none none' }
+          });
+        }
+
+        // CTA
+        if (ctaRef.current) {
+          g.fromTo(ctaRef.current, { autoAlpha: 0, y: 30 }, {
+            autoAlpha: 1, y: 0, duration: 0.75, ease: 'expo.out',
+            scrollTrigger: { trigger: ctaRef.current, start: 'top 82%', toggleActions: 'play none none none' }
+          });
+        }
+      });
+    });
+    return () => ctx?.revert();
+  }, [slug]);
 
   if (!project) {
     return (
@@ -331,20 +416,12 @@ export default function ProjectDetailPage() {
             <span>&larr;</span> Back to Projects
           </Link>
 
-          <motion.div 
+          <div
+            ref={heroRef}
             className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true, amount: 0.3 }}
           >
             {/* Left: Text */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true, amount: 0.3 }}
-            >
+            <div data-hero-left>
               <span className="inline-block px-3 py-1.5 text-sm font-normal tracking-[0.1em] text-[#141414] bg-[#141414]/10 rounded-full mb-6">
                 {project.category}
               </span>
@@ -368,15 +445,12 @@ export default function ProjectDetailPage() {
                   {project.location}
                 </span>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right: Hero Image */}
-            <motion.div 
+            <div
+              data-hero-right
               className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-[#F4F4F5]"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              viewport={{ once: true, amount: 0.3 }}
             >
               <Image
                 src={project.heroImage}
@@ -384,20 +458,18 @@ export default function ProjectDetailPage() {
                 fill
                 className="object-cover"
               />
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Video Section */}
       <section className="py-20 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white relative">
         <GradientBackground />
-        <motion.div 
+        <div
+          ref={videoSectionRef}
+          data-video-header
           className="max-w-4xl mx-auto text-center mb-10 relative z-10"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }}
         >
           <p className="label-caps text-[#FFFFFF]/70 text-xs font-normal mb-2 tracking-[0.2em]">PROJECT VIDEO</p>
           <h2 className="text-3xl md:text-5xl font-normal tracking-tight mb-4">
@@ -406,13 +478,10 @@ export default function ProjectDetailPage() {
           <p className="text-[#FFFFFF]/70 text-base md:text-lg font-light max-w-lg mx-auto leading-relaxed">
             See how we brought this campaign to life. Watch the full video to experience the incredible results we achieved for {project.client}.
           </p>
-        </motion.div>
-        <motion.div 
+        </div>
+        <div
+          data-video-player
           className="max-w-5xl mx-auto relative rounded-2xl overflow-hidden aspect-video bg-[#1A1A1A]"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true, amount: 0.3 }}
         >
           {isVideoPlaying ? (
             <video
@@ -447,42 +516,34 @@ export default function ProjectDetailPage() {
               </div>
             </>
           )}
-        </motion.div>
+        </div>
       </section>
 
       {/* Stats */} 
       <section className="py-6 md:py-16 px-6 md:px-12 lg:px-32 bg-white border-b border-black/5">
-        <motion.div 
+        <div
+          ref={statsRef}
           className="max-w-4xl mx-auto grid grid-cols-3 gap-8 text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }}
         >
           {project.stats.map((stat, i) => (
-            <motion.div 
+            <div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              viewport={{ once: true, amount: 0.3 }}
+              data-stat-item
             >
               <p className="text-xl md:text-4xl font-normal tracking-tight text-[#141414]">{stat.value}</p>
               <p className="text-xs md:text-sm text-[#737373] font-normal mt-1">{stat.label}</p>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </section>
 
       {/* Overview + Sidebar */}
       <section className="py-6 md:py-16 px-6 md:px-12 lg:px-32 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-16">
           {/* Left: Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true, amount: 0.3 }}
+          <div
+            ref={overviewRef}
+            data-overview-left
           >
             <h3 className="text-xl md:text-2xl font-normal text-[#141414] mb-4">Overview</h3>
             <p className="text-[#737373] text-base md:text-lg font-normal leading-relaxed mb-10">
@@ -508,14 +569,11 @@ export default function ProjectDetailPage() {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
           {/* Right: Sidebar */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true, amount: 0.3 }}
+          <div
+            data-overview-right
           >
             <div className=" rounded-2xl p-6 border border-black/5">
               <h4 className="text-sm font-semibold text-[#141414] mb-4">Technologies Used</h4>
@@ -536,50 +594,30 @@ export default function ProjectDetailPage() {
                 Start Your Project
               </a>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Gallery */}
       <section className="py-16 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
         <div className="max-w-7xl mx-auto">
-          <motion.h3 
+          <h3
+            ref={galleryHeadRef}
+            data-gallery-head
             className="text-2xl font-normal text-[#141414] mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true, amount: 0.3 }}
           >
             Gallery
-          </motion.h3>
-          <motion.div
+          </h3>
+          <div
             ref={galleryRef}
             className="flex gap-4 overflow-x-auto scrollbar-hide pb-4 -mx-2 px-2"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={{
-              hidden: { opacity: 0, y: 30 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: {
-                  duration: 0.6,
-                  delay: 0.2,
-                  staggerChildren: 0.1
-                }
-              }
-            }}
           >
             {project.gallery.map((img, i) => (
-              <motion.div
+              <div
                   key={i}
+                  data-gallery-card
                   className="group shrink-0 w-65 h-50 rounded-xl overflow-hidden bg-[#F4F4F5]"
-                  variants={{
-                    hidden: { opacity: 0, y: 20 },
-                    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-                  }}
                 >
                   <div className="w-full h-full relative">
                     <Image
@@ -589,20 +627,17 @@ export default function ProjectDetailPage() {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                </motion.div>
+                </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Prev / Next Navigation */}
       <section className="py-6 md:py-10 px-6 md:px-12 lg:px-24 bg-white border-t border-black/5">
-        <motion.div 
+        <div
+          ref={navRef}
           className="max-w-7xl mx-auto flex items-center justify-between"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true, amount: 0.3 }}
         >
           <Link
             href={`/projects/${project.prevProject.slug}`}
@@ -624,17 +659,15 @@ export default function ProjectDetailPage() {
             </div>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </Link>
-        </motion.div>
+        </div>
       </section>
 
       {/* CTA Section */}
       <section className="py-10 md:py-20 px-6 md:px-12 lg:px-24 bg-[#F5F3FF] border-t border-black/5">
-        <motion.div 
+        <div
+          ref={ctaRef}
+          data-cta-fade
           className="max-w-2xl mx-auto text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true, amount: 0.3 }}
         >
           <h2 className="text-xl md:text-4xl font-normal tracking-tight text-[#141414] mb-3">
             Want similar results for your brand?
@@ -656,7 +689,7 @@ export default function ProjectDetailPage() {
               View More Projects
             </Link>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       <Footer gradientOff={true} />

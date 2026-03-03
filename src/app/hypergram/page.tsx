@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { ArrowRight, ArrowUpRight, Play, Check, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
-import { motion } from "framer-motion";
+import { loadGSAP, prefersReducedMotion } from "@/lib/animation";
 import Header from "@/components/sections/header";
 import Footer from "@/components/sections/footer";
 import Assets from "@/lib/assests";
@@ -68,6 +68,7 @@ export default function HyperGramPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const techSectionRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -132,6 +133,46 @@ export default function HyperGramPage() {
     }
   };
 
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: { revert: () => void } | undefined;
+    loadGSAP().then((gsap) => {
+      if (!techSectionRef.current) return;
+      const g = gsap as any;
+      const label    = techSectionRef.current.querySelector('[data-tech-label]');
+      const heading  = techSectionRef.current.querySelector('[data-tech-heading]');
+      const para     = techSectionRef.current.querySelector('[data-tech-para]');
+      const feats    = techSectionRef.current.querySelectorAll('[data-tech-feature]');
+      const cta      = techSectionRef.current.querySelector('[data-tech-cta]');
+      const right    = techSectionRef.current.querySelector('[data-tech-right]');
+
+      g.set(label,   { y: 30, autoAlpha: 0 });
+      g.set(heading, { y: 45, autoAlpha: 0 });
+      g.set(para,    { y: 35, autoAlpha: 0 });
+      g.set(feats,   { y: 25, autoAlpha: 0 });
+      g.set(cta,     { y: 20, autoAlpha: 0 });
+      g.set(right,   { x: 60, autoAlpha: 0 });
+
+      ctx = g.context(() => {
+        const tl = g.timeline({
+          scrollTrigger: {
+            trigger: techSectionRef.current,
+            start: 'top 85%',
+            end: 'bottom 60%',
+            scrub: 1.8,
+          },
+        });
+        tl.to(label,   { y: 0, autoAlpha: 1, duration: 1,   ease: 'power2.out' }, 0);
+        tl.to(heading, { y: 0, autoAlpha: 1, duration: 1.4, ease: 'power2.out' }, 0.3);
+        tl.to(para,    { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.7);
+        tl.to(feats,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.15 }, 1.1);
+        tl.to(cta,     { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 2.5);
+        tl.to(right,   { x: 0, autoAlpha: 1, duration: 1.6, ease: 'power2.out' }, 0.2);
+      }, techSectionRef.current);
+    });
+    return () => ctx?.revert();
+  }, []);
+
   return (
     <main className="bg-white text-[#141414]">
       <Header />
@@ -154,29 +195,18 @@ export default function HyperGramPage() {
       {/* Technology Section */}
       <section className="p-10 lg:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
 
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            className="grid lg:grid-cols-2 gap-13 items-start"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true, amount: 0.3 }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true, amount: 0.3 }}
-            >
-              <span className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
+        <div ref={techSectionRef} className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-13 items-start">
+            <div>
+              <span data-tech-label className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
                 TECHNOLOGY
               </span>
-              <h2 className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
+              <h2 data-tech-heading className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
                 8K Ultra-HD <br className="hidden lg:block" />
                 Holographic <br className="hidden lg:block" />
                 Displays
               </h2>
-              <p className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-4 max-w-md">
+              <p data-tech-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-4 max-w-md">
                 HyperGram is a full 360° experience, utilizing the latest
                 evolvement in holographic technology. Our experiences use
                 ultra-HD 8K picture quality holographic projections that work
@@ -187,7 +217,7 @@ export default function HyperGramPage() {
               {/* Feature Grid */}
               <div className="grid grid-cols-2 gap-x-8 gap-y-3 mb-10">
                 {features.map((f, i) => (
-                  <div key={i} className="flex items-center gap-1 md:gap-3 rounded-full ">
+                  <div key={i} data-tech-feature className="flex items-center gap-1 md:gap-3 rounded-full ">
                     <Check size={14} className="flex-shrink-0 rounded-full p-1 bg-[#141414]/10 text-[#141414]" strokeWidth={2} />
                     <span className="text-xs md:text-sm text-[#737373] font-normal">{f.text}</span>
                   </div>
@@ -195,20 +225,18 @@ export default function HyperGramPage() {
               </div>
 
               <a
+                data-tech-cta
                 href="/contact"
                 className="font-normal text-[15px] bg-[#FFFFFF]/80 text-[#141414] hover:bg-white hover:shadow-lg px-6 py-3 rounded-full transition-all"
               >
                 Contact Us
               </a>
-            </motion.div>
+            </div>
 
             {/* Hologram Visual */}
-            <motion.div
+            <div
+              data-tech-right
               className="w-full rounded-lg overflow-hidden flex items-center justify-center md:min-h-[500px]"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              viewport={{ once: true, amount: 0.3 }}
             >
               <video
                 src="/assets/videos/Signify-transperancy.webm"
@@ -217,8 +245,8 @@ export default function HyperGramPage() {
                 muted
                 className="w-full h-auto object-contain rounded-lg"
               />
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 

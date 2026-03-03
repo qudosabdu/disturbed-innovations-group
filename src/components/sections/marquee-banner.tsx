@@ -1,9 +1,28 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useEffect } from 'react';
+import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 
 const MarqueeBanner = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let ctx: any;
+    loadGSAP().then(gsap => {
+      const g = gsap as any;
+      ctx = g.context(() => {
+        if (sectionRef.current) {
+          g.fromTo(sectionRef.current, { autoAlpha: 0, y: 20 }, {
+            autoAlpha: 1, y: 0, duration: 0.6, ease: 'expo.out',
+            scrollTrigger: { trigger: sectionRef.current, start: 'top 90%', toggleActions: 'play none none none' }
+          });
+        }
+      });
+    });
+    return () => ctx?.revert();
+  }, []);
+
   const marqueeItems = [
     "EXPERIENTIAL MARKETING INNOVATORS",
     "TRUSTED BY 200+ GLOBAL BRANDS",
@@ -12,12 +31,9 @@ const MarqueeBanner = () => {
   ];
 
   return (
-    <motion.section 
+    <section
+      ref={sectionRef}
       className="bg-[#0A0A0A] py-3 sm:py-4 overflow-hidden md:overflow-visible border-y border-white/10"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
     >
       <div className="marquee-scroll px-3 sm:px-4">
         {marqueeItems.map((item, index) => (
@@ -82,7 +98,7 @@ const MarqueeBanner = () => {
           }
         }
       `}</style>
-    </motion.section>
+    </section>
   );
 };
 
