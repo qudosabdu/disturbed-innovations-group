@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 
 const HeroSection: React.FC = () => {
-  const videoSrc = "/assets/videos/Hypertouch_2022.mp4";
+  const videoSrc = "/assets/videos/Hypertouch_2022.webm";
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
@@ -87,7 +87,7 @@ const HeroSection: React.FC = () => {
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source src={videoSrc} type="video/mp4" />
+        <source src={videoSrc} type="video/webm" />
       </video>
 
       {/* Dark Overlay for contrast */}
@@ -116,7 +116,7 @@ const HeroSection: React.FC = () => {
           </DialogHeader>
           <video
             ref={modalVideoRef}
-            src="/assets/videos/Hypertouch_2022.mp4"
+            src="/assets/videos/Hypertouch_2022.webm"
             controls
             className="w-full h-auto"
           />

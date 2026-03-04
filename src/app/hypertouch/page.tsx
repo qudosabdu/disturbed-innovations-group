@@ -176,7 +176,9 @@ export default function HypertouchPage() {
             {/* Hero Section */}
 
             <VideoHero
-                videoSrc="/assets/videos/Hypertouch_2022.mp4"
+                heroSrc="/assets/videos/Hypertouch_2022_15.webm"
+                modalSrc="/assets/videos/Hypertouch_2022.webm"
+                videoSrc="/assets/videos/Hypertouch_2022.webm"
                 layout="minimal"
                 playVariant="glass"
                 pauseWhenOutOfView

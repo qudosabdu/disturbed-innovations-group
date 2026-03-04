@@ -20,6 +20,10 @@ type PlayVariant = "glass" | "floating";
 
 interface VideoHeroProps {
   videoSrc: string;
+  /** small loop used in the hero (15s) */
+  heroSrc?: string;
+  /** high-quality source used in the modal/full player */
+  modalSrc?: string;
 
   layout?: LayoutType;
   playVariant?: PlayVariant;
@@ -46,6 +50,8 @@ interface VideoHeroProps {
 
 const VideoHero: React.FC<VideoHeroProps> = ({
   videoSrc,
+  heroSrc,
+  modalSrc,
   layout = "glass-bottom",
   playVariant = "glass",
   logoSrc,
@@ -178,6 +184,21 @@ const VideoHero: React.FC<VideoHeroProps> = ({
   }, []);
 
   /* ============================= */
+  /* Prefetch modal source on intent */
+  /* ============================= */
+  const prefetchModal = () => {
+    const src = modalSrc ?? videoSrc;
+    if (!src) return;
+    // avoid duplicating link
+    if (document.querySelector(`link[rel="preload"][href="${src}"]`)) return;
+    const l = document.createElement("link");
+    l.rel = "preload";
+    l.as = "video";
+    l.href = src;
+    document.head.appendChild(l);
+  };
+
+  /* ============================= */
   /* Toggle Mute */
   /* ============================= */
 
@@ -186,6 +207,29 @@ const VideoHero: React.FC<VideoHeroProps> = ({
     videoRef.current.muted = !videoRef.current.muted;
     setIsMuted(videoRef.current.muted);
   };
+
+  /* ============================= */
+  /* Play / Pause modal video when dialog opens/closes */
+  /* ============================= */
+  useEffect(() => {
+    if (isModalOpen && modalVideoRef.current) {
+      modalVideoRef.current.play().catch(() => { /* autoplay may be blocked; user can press play */ });
+    } else if (!isModalOpen && modalVideoRef.current) {
+      modalVideoRef.current.pause();
+      try { modalVideoRef.current.currentTime = 0; } catch (e) { /* ignore */ }
+    }
+  }, [isModalOpen]);
+
+  /* ============================= */
+  /* Listen for prefetch custom events from child buttons */
+  /* ============================= */
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const handler = () => prefetchModal();
+    el.addEventListener("video-prefetch", handler as EventListener);
+    return () => el.removeEventListener("video-prefetch", handler as EventListener);
+  }, [heroRef.current]);
 
   /* ============================= */
   /* Render */
@@ -203,7 +247,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
       {/* Background Video */}
       <video
         ref={videoRef}
-        src={videoSrc}
+        src={heroSrc ?? videoSrc}
         autoPlay
         muted={isMuted}
         playsInline
@@ -250,6 +294,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
                 <GlassPlayButton
                   label={watchLabel}
                   onClick={() => setIsModalOpen(true)}
+                  onPreload={prefetchModal}
                   isPaused={isVideoPaused}
                 />
               )}
@@ -270,6 +315,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
           label="Watch Reel"
           onClick={() => setIsModalOpen(true)}
           isPaused={isVideoPaused}
+          onPreload={prefetchModal}
           className="absolute bottom-4 left-4 md:bottom-8 md:left-8 lg:bottom-12 lg:left-12"
         />
       )}
@@ -286,7 +332,7 @@ const VideoHero: React.FC<VideoHeroProps> = ({
 
           <video
             ref={modalVideoRef}
-            src={videoSrc}
+            src={modalSrc ?? videoSrc}
             controls
             className="w-full h-auto"
           />
@@ -316,14 +362,25 @@ export default VideoHero;
 const GlassPlayButton = ({
   label,
   onClick,
+  onPreload,
   isPaused = false,
 }: {
   label: string;
   onClick: () => void;
+  onPreload?: () => void;
   isPaused?: boolean;
 }) => (
   <button
     onClick={onClick}
+    onPointerEnter={(e) => {
+      // dispatch event for parent listener
+      (e.currentTarget as HTMLElement).dispatchEvent(new CustomEvent('video-prefetch'));
+      if (onPreload) onPreload();
+    }}
+    onTouchStart={(e) => {
+      (e.currentTarget as HTMLElement).dispatchEvent(new CustomEvent('video-prefetch'));
+      if (onPreload) onPreload();
+    }}
     className="inline-flex items-center gap-1 sm:gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-2 py-1.5 rounded-full text-[10px] sm:text-sm font-medium transition-colors hover:bg-white/10 sm:px-5 sm:py-2.5"
   >
     <div className="relative flex items-center">
@@ -358,16 +415,26 @@ const GlassPlayButton = ({
 const FloatingPlayButton = ({
   label,
   onClick,
+  onPreload,
   className = "",
   isPaused = false,
 }: {
   label: string;
   onClick: () => void;
+  onPreload?: () => void;
   className?: string;
   isPaused?: boolean;
 }) => (
   <motion.button
     onClick={onClick}
+    onPointerEnter={(e) => {
+      (e.currentTarget as HTMLElement).dispatchEvent(new CustomEvent('video-prefetch'));
+      if (onPreload) onPreload();
+    }}
+    onTouchStart={(e) => {
+      (e.currentTarget as HTMLElement).dispatchEvent(new CustomEvent('video-prefetch'));
+      if (onPreload) onPreload();
+    }}
     className={`flex items-center gap-4 text-white group cursor-pointer z-20 ${className}`}
     initial={{ opacity: 0, x: -50 }}
     animate={{ opacity: 1, x: 0 }}

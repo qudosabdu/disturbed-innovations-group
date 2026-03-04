@@ -41,10 +41,10 @@ export default function PpcPage() {
 
       <section className="relative py-12 md:py-20 px-6 md:px-12 lg:px-32 bg-[#141414]">
         <GradientBackground />
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left: Form */}
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6 relative z-20">
               <h2 className="text-3xl md:text-4xl font-light text-white">
                 Let’s Create
               </h2>
