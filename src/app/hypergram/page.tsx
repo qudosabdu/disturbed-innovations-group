@@ -194,11 +194,11 @@ export default function HyperGramPage() {
         description="Revolutionary 3D experiences with holographic content — no screens required."
       />
       {/* Technology Section */}
-      <section className="p-10 lg:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+      <section className=" lg:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
 
         <div ref={techSectionRef} className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-13 items-start">
-            <div>
+            <div className="p-10">
               <span data-tech-label className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
                 TECHNOLOGY
               </span>
