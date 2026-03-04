@@ -368,7 +368,7 @@ const FloatingPlayButton = ({
 }) => (
   <motion.button
     onClick={onClick}
-    className={`flex items-center gap-4 text-white group cursor-pointer ${className}`}
+    className={`flex items-center gap-4 text-white group cursor-pointer z-20 ${className}`}
     initial={{ opacity: 0, x: -50 }}
     animate={{ opacity: 1, x: 0 }}
     transition={{ duration: 0.8, delay: 1 }}
