@@ -172,7 +172,7 @@ export default function KeyBenefits() {
             {/* —— Text carousel —— */}
             <div
               ref={textRef}
-              className="w-full pb-4 sm:pb-6 md:pb-8 lg:pb-12 pt-2 lg:pt-0 will-change-transform"
+              className="w-full pb-4 sm:pb-6 md:pb-8 lg:pb-12 pt-6 lg:pt-0 will-change-transform"
             >
               <div className="relative flex flex-col w-full max-w-lg mx-auto lg:mx-0">
                 {/* Slides */}

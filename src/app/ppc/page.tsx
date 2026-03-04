@@ -30,6 +30,8 @@ export default function PpcPage() {
       <Header />
 
       <VideoHero
+        heroSrc="/assets/videos/2026_Jan_Hy_pergram_Hero_15.webm"
+        modalSrc="/assets/videos/2026_Jan_Hy_pergram _Showreel.webm"
         videoSrc="/assets/videos/Hypergram Showreel_2026_Jan.mp4"
         layout="minimal"
         playVariant="floating"
