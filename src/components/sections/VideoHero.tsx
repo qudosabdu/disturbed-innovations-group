@@ -194,10 +194,11 @@ const VideoHero: React.FC<VideoHeroProps> = ({
   return (
     <section
       ref={heroRef}
-      className={`relative w-full overflow-hidden bg-black ${layout === "minimal"
-        ? "min-h-screen"
-        : "h-screen sm:h-[55vh] md:h-[70vh] lg:h-[85vh]"
+      className={`relative w-full bg-black ${layout === "minimal"
+        ? "sm:min-h-screen overflow-hidden"
+        : "sm:h-[55vh] md:h-[70vh] lg:h-[85vh] overflow-hidden"
         } ${className}`}
+      style={{ lineHeight: 0 }}
     >
       {/* Background Video */}
       <video
@@ -206,21 +207,19 @@ const VideoHero: React.FC<VideoHeroProps> = ({
         autoPlay
         muted={isMuted}
         playsInline
-        className="absolute inset-0 w-full h-full object-cover object-center z-0"
+        className="w-full h-auto sm:absolute sm:inset-0 sm:w-full sm:h-full object-contain sm:object-cover object-center z-0"
+        style={{ display: 'block', verticalAlign: 'top' }}
       />
-
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20 z-10" />
 
       {/* ============================= */}
       {/* GLASS CARD LAYOUT */}
       {/* ============================= */}
 
       {(layout === "glass-bottom" || showGlassCard) && (
-        <div className="absolute bottom-0 left-0 lg:left-30 right-0 p-1 sm:p-2 md:p-4 z-20">
-          <div className="max-w-7xl md:mx-auto px-4 sm:px-6">
+        <div className="absolute bottom-0 left-0 lg:left-30 right-0 p-0 sm:p-2 md:p-4 z-20 translate-y-0 sm:translate-y-0">
+          <div className="max-w-7xl md:mx-auto px-2 sm:px-6 pb-2 sm:pb-0">
             <motion.div
-              className="bg-black/40 backdrop-blur-lg rounded-2xl p-3 sm:p-5 md:p-8 max-w-3xs sm:max-w-lg md:max-w-sm ml-1 md:ml-0 border border-white/10"
+              className="bg-black/35 backdrop-blur-md sm:bg-black/40 sm:backdrop-blur-lg rounded-xl sm:rounded-2xl p-2 sm:p-5 md:p-8 max-w-[280px] sm:max-w-lg md:max-w-sm ml-0 md:ml-0 border border-white/10 shadow-xl"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -232,16 +231,17 @@ const VideoHero: React.FC<VideoHeroProps> = ({
                   alt={logoAlt}
                   width={logoWidth}
                   height={logoHeight}
+                  className="w-20 h-auto sm:w-auto"
                 />
               )}
               {title && (
-                <h1 className="text-sm sm:text-base md:text-xl lg:text-2xl font-light text-white leading-[1.1] tracking-tight my-2 sm:my-3">
+                <h1 className="text-xs sm:text-base md:text-xl lg:text-2xl font-light text-white leading-tight sm:leading-[1.1] tracking-tight my-1.5 sm:my-3">
                   {title}
                 </h1>
               )}
 
               {description && (
-                <p className="text-white/70 text-[12px] sm:text-sm md:text-base leading-relaxed mb-3 sm:mb-4 font-light">
+                <p className="text-white/70 text-[10px] sm:text-sm md:text-base leading-relaxed mb-2 sm:mb-4 font-light">
                   {description}
                 </p>
               )}
@@ -257,6 +257,9 @@ const VideoHero: React.FC<VideoHeroProps> = ({
           </div>
         </div>
       )}
+
+      {/* Overlay */}
+      <div className="hidden sm:block absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-black/20 z-10" />
 
       {/* ============================= */}
       {/* MINIMAL LAYOUT */}
@@ -321,7 +324,7 @@ const GlassPlayButton = ({
 }) => (
   <button
     onClick={onClick}
-    className="inline-flex items-center gap-1 sm:gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-3 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors hover:bg-white/10 sm:px-5 sm:py-2.5"
+    className="inline-flex items-center gap-1 sm:gap-2 border border-white/20 bg-white/20 backdrop-blur-sm text-white px-2 py-1.5 rounded-full text-[10px] sm:text-sm font-medium transition-colors hover:bg-white/10 sm:px-5 sm:py-2.5"
   >
     <div className="relative flex items-center">
       <motion.span
@@ -336,7 +339,7 @@ const GlassPlayButton = ({
       />
 
       <motion.span className="sm:hidden" animate={{ scale: isPaused ? 1.05 : 1 }} transition={{ duration: 0.3 }}>
-        <Play size={12} fill="white" />
+        <Play size={10} fill="white" />
       </motion.span>
 
       <motion.span className="hidden sm:inline" animate={{ scale: isPaused ? 1.05 : 1 }} transition={{ duration: 0.3 }}>
