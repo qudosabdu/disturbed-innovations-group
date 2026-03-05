@@ -59,8 +59,8 @@ const projectsData: Record<string, {
       Assets.WWE3.src,
       Assets.WWEHypergram.src,
     ],
-    prevProject: { slug: "sixt-hypergram-experience", title: "SIXT HyperGram Experience" },
-    nextProject: { slug: "squishmallows-3d-hologram", title: "Squishmallows 3D Hologram" },
+    prevProject: { slug: "uefa-womens-euros", title: "UEFA Women's Euros" },
+    nextProject: { slug: "bahamas-tourism-board", title: "Bahamas Tourism Board" },
   },
   "uefa-womens-euros": {
     title: "UEFA Women's Euros",
@@ -87,13 +87,13 @@ const projectsData: Record<string, {
     ],
     technologies: ["HyperGram AR", "Interactive Fan Zones", "Multi-venue Systems"],
     gallery: [
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=400&h=300&fit=crop",
       Assets.Uefa1.src,
-      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
+      Assets.Uefa2.src,
+      Assets.Uefa3.src,
+      Assets.Uefa4.src,
     ],
-    prevProject: { slug: "mastercard-priceless", title: "Mastercard Priceless" },
-    nextProject: { slug: "pepsi-live-experience", title: "Pepsi Live Experience" },
+    prevProject: { slug: "wwe-money-in-the-bank", title: "WWE Money In The Bank" },
+    nextProject: { slug: "bahamas-tourism-board", title: "Bahamas Tourism Board" },
   },
   "bahamas-tourism-board": {
     title: "Bahamas Tourism Board",
@@ -127,143 +127,143 @@ const projectsData: Record<string, {
       Assets.Bahamas4.src,
       Assets.Bahamas5.src,
     ],
-    prevProject: { slug: "squishmallows-3d-hologram", title: "Squishmallows 3D Hologram" },
-    nextProject: { slug: "mastercard-priceless", title: "Mastercard Priceless" },
-  },
-  "sixt-hypergram-experience": {
-    title: "SIXT HyperGram Experience",
-    category: "HYPERGRAM",
-    tagline: "Bringing premium car rental to life with immersive holographic displays",
-    client: "SIXT",
-    year: "2024",
-    location: "Munich, Germany",
-    heroImage: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&h=500&fit=crop",
-    videoThumbnail: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&h=600&fit=crop",
-    stats: [
-      { value: "30K+", label: "Visitor Interactions" },
-      { value: "2M+", label: "Social Impressions" },
-      { value: "5 Days", label: "Activation Duration" },
-    ],
-    overview: "We partnered with SIXT to create a groundbreaking holographic experience showcasing their premium vehicle fleet using our proprietary HyperGram technology.",
-    challenge: "SIXT wanted to differentiate their brand presence at a major automotive expo and create a memorable experience that would drive social media engagement.",
-    solution: "Our team deployed large-scale HyperGram units to project life-sized holographic vehicles that visitors could walk around and interact with in real-time.",
-    keyResults: [
-      "Over 30,000 visitor interactions across the event",
-      "200% increase in booth dwell time",
-      "Featured in 10+ automotive publications",
-      "Highest engagement booth at the expo",
-    ],
-    technologies: ["HyperGram AR", "Motion Tracking", "3D Projection"],
-    gallery: [
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
-    ],
-    prevProject: { slug: "pepsi-live-experience", title: "Pepsi Live Experience" },
-    nextProject: { slug: "wwe-money-in-the-bank", title: "WWE Money In The Bank" },
-  },
-  "squishmallows-3d-hologram": {
-    title: "Squishmallows 3D Hologram",
-    category: "HYPERGRAM",
-    tagline: "Creating wow factor with lovable plush characters in 3D",
-    client: "Squishmallows",
-    year: "2024",
-    location: "UK Retail Locations",
-    heroImage: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=900&h=500&fit=crop",
-    videoThumbnail: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&h=600&fit=crop",
-    stats: [
-      { value: "100K+", label: "Store Visitors" },
-      { value: "8M+", label: "Social Reach" },
-      { value: "2 Weeks", label: "Campaign Duration" },
-    ],
-    overview: "We brought the beloved Squishmallows characters to life through stunning 3D holographic displays placed in major UK retail locations.",
-    challenge: "Squishmallows needed to create standout in-store displays that would captivate their young audience and drive foot traffic to retail partners.",
-    solution: "We created custom HyperGram displays featuring animated 3D Squishmallows characters that appeared to float and dance, drawing crowds of excited fans.",
-    keyResults: [
-      "100,000+ in-store visitor interactions",
-      "45% increase in product sales at display locations",
-      "Viral social media content with 8M+ reach",
-      "Expanded to 50+ retail locations",
-    ],
-    technologies: ["HyperGram AR", "3D Animation", "Retail Display Tech"],
-    gallery: [
-      "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
-    ],
     prevProject: { slug: "wwe-money-in-the-bank", title: "WWE Money In The Bank" },
-    nextProject: { slug: "heineken-stadium-experience", title: "Heineken Stadium Experience" },
-  },
-  
-  "mastercard-priceless": {
-    title: "Mastercard Priceless",
-    category: "HYPERGRAM",
-    tagline: "Industry-first HyperGram experience in London",
-    client: "Mastercard",
-    year: "2023",
-    location: "London, UK",
-    heroImage: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=500&fit=crop",
-    videoThumbnail: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=600&fit=crop",
-    stats: [
-      { value: "75K+", label: "Participants" },
-      { value: "10M+", label: "Digital Reach" },
-      { value: "7 Days", label: "Pop-up Duration" },
-    ],
-    overview: "We created an industry-first holographic pop-up experience for Mastercard in central London, blending payment technology with immersive entertainment.",
-    challenge: "Mastercard wanted to create a Priceless experience that would showcase the future of payment technology in an engaging, consumer-friendly way.",
-    solution: "We built an immersive pop-up featuring HyperGram holographic displays that allowed visitors to interact with virtual products and experience contactless payment in a futuristic setting.",
-    keyResults: [
-      "75,000+ participants over the pop-up duration",
-      "Highest-rated Priceless experience in the UK",
-      "10M+ digital impressions across channels",
-      "Won Campaign of the Year at industry awards",
-    ],
-    technologies: ["HyperGram AR", "NFC Integration", "Interactive Displays"],
-    gallery: [
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=300&fit=crop",
-    ],
-    prevProject: { slug: "heineken-stadium-experience", title: "Heineken Stadium Experience" },
     nextProject: { slug: "uefa-womens-euros", title: "UEFA Women's Euros" },
   },
+  // "sixt-hypergram-experience": {
+  //   title: "SIXT HyperGram Experience",
+  //   category: "HYPERGRAM",
+  //   tagline: "Bringing premium car rental to life with immersive holographic displays",
+  //   client: "SIXT",
+  //   year: "2024",
+  //   location: "Munich, Germany",
+  //   heroImage: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&h=500&fit=crop",
+  //   videoThumbnail: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&h=600&fit=crop",
+  //   stats: [
+  //     { value: "30K+", label: "Visitor Interactions" },
+  //     { value: "2M+", label: "Social Impressions" },
+  //     { value: "5 Days", label: "Activation Duration" },
+  //   ],
+  //   overview: "We partnered with SIXT to create a groundbreaking holographic experience showcasing their premium vehicle fleet using our proprietary HyperGram technology.",
+  //   challenge: "SIXT wanted to differentiate their brand presence at a major automotive expo and create a memorable experience that would drive social media engagement.",
+  //   solution: "Our team deployed large-scale HyperGram units to project life-sized holographic vehicles that visitors could walk around and interact with in real-time.",
+  //   keyResults: [
+  //     "Over 30,000 visitor interactions across the event",
+  //     "200% increase in booth dwell time",
+  //     "Featured in 10+ automotive publications",
+  //     "Highest engagement booth at the expo",
+  //   ],
+  //   technologies: ["HyperGram AR", "Motion Tracking", "3D Projection"],
+  //   gallery: [
+  //     "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
+  //   ],
+  //   prevProject: { slug: "pepsi-live-experience", title: "Pepsi Live Experience" },
+  //   nextProject: { slug: "wwe-money-in-the-bank", title: "WWE Money In The Bank" },
+  // },
+  // "squishmallows-3d-hologram": {
+  //   title: "Squishmallows 3D Hologram",
+  //   category: "HYPERGRAM",
+  //   tagline: "Creating wow factor with lovable plush characters in 3D",
+  //   client: "Squishmallows",
+  //   year: "2024",
+  //   location: "UK Retail Locations",
+  //   heroImage: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=900&h=500&fit=crop",
+  //   videoThumbnail: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200&h=600&fit=crop",
+  //   stats: [
+  //     { value: "100K+", label: "Store Visitors" },
+  //     { value: "8M+", label: "Social Reach" },
+  //     { value: "2 Weeks", label: "Campaign Duration" },
+  //   ],
+  //   overview: "We brought the beloved Squishmallows characters to life through stunning 3D holographic displays placed in major UK retail locations.",
+  //   challenge: "Squishmallows needed to create standout in-store displays that would captivate their young audience and drive foot traffic to retail partners.",
+  //   solution: "We created custom HyperGram displays featuring animated 3D Squishmallows characters that appeared to float and dance, drawing crowds of excited fans.",
+  //   keyResults: [
+  //     "100,000+ in-store visitor interactions",
+  //     "45% increase in product sales at display locations",
+  //     "Viral social media content with 8M+ reach",
+  //     "Expanded to 50+ retail locations",
+  //   ],
+  //   technologies: ["HyperGram AR", "3D Animation", "Retail Display Tech"],
+  //   gallery: [
+  //     "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&h=300&fit=crop",
+  //   ],
+  //   prevProject: { slug: "wwe-money-in-the-bank", title: "WWE Money In The Bank" },
+  //   nextProject: { slug: "heineken-stadium-experience", title: "Heineken Stadium Experience" },
+  // },
   
-  "pepsi-live-experience": {
-    title: "Pepsi Live Experience",
-    category: "CAMPAIGNS",
-    tagline: "Bringing refreshment to life with 8K holographic displays",
-    client: "Pepsi",
-    year: "2023",
-    location: "Multiple Global Locations",
-    heroImage: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=900&h=500&fit=crop",
-    videoThumbnail: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=1200&h=600&fit=crop",
-    stats: [
-      { value: "1M+", label: "Consumer Interactions" },
-      { value: "25M+", label: "Social Impressions" },
-      { value: "15+", label: "Global Locations" },
-    ],
-    overview: "Pepsi partnered with us to create a global experiential campaign bringing their brand to life through stunning 8K holographic displays in 15+ locations worldwide.",
-    challenge: "Pepsi needed a global activation that could scale across different markets while delivering a consistent, premium brand experience.",
-    solution: "We developed a turnkey holographic experience using our latest 8K HyperGram technology, creating a modular system that could be deployed rapidly across global locations.",
-    keyResults: [
-      "1M+ consumer interactions globally",
-      "25M+ social media impressions",
-      "Deployed across 15+ countries",
-      "Highest-performing experiential campaign for Pepsi that year",
-    ],
-    technologies: ["8K HyperGram", "Global Deployment Systems", "Real-time Analytics"],
-    gallery: [
-      "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop",
-    ],
-    prevProject: { slug: "uefa-womens-euros", title: "UEFA Women's Euros" },
-    nextProject: { slug: "sixt-hypergram-experience", title: "SIXT HyperGram Experience" },
-  },
+  // "mastercard-priceless": {
+  //   title: "Mastercard Priceless",
+  //   category: "HYPERGRAM",
+  //   tagline: "Industry-first HyperGram experience in London",
+  //   client: "Mastercard",
+  //   year: "2023",
+  //   location: "London, UK",
+  //   heroImage: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&h=500&fit=crop",
+  //   videoThumbnail: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=600&fit=crop",
+  //   stats: [
+  //     { value: "75K+", label: "Participants" },
+  //     { value: "10M+", label: "Digital Reach" },
+  //     { value: "7 Days", label: "Pop-up Duration" },
+  //   ],
+  //   overview: "We created an industry-first holographic pop-up experience for Mastercard in central London, blending payment technology with immersive entertainment.",
+  //   challenge: "Mastercard wanted to create a Priceless experience that would showcase the future of payment technology in an engaging, consumer-friendly way.",
+  //   solution: "We built an immersive pop-up featuring HyperGram holographic displays that allowed visitors to interact with virtual products and experience contactless payment in a futuristic setting.",
+  //   keyResults: [
+  //     "75,000+ participants over the pop-up duration",
+  //     "Highest-rated Priceless experience in the UK",
+  //     "10M+ digital impressions across channels",
+  //     "Won Campaign of the Year at industry awards",
+  //   ],
+  //   technologies: ["HyperGram AR", "NFC Integration", "Interactive Displays"],
+  //   gallery: [
+  //     "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&h=300&fit=crop",
+  //   ],
+  //   prevProject: { slug: "heineken-stadium-experience", title: "Heineken Stadium Experience" },
+  //   nextProject: { slug: "uefa-womens-euros", title: "UEFA Women's Euros" },
+  // },
+  
+  // "pepsi-live-experience": {
+  //   title: "Pepsi Live Experience",
+  //   category: "CAMPAIGNS",
+  //   tagline: "Bringing refreshment to life with 8K holographic displays",
+  //   client: "Pepsi",
+  //   year: "2023",
+  //   location: "Multiple Global Locations",
+  //   heroImage: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=900&h=500&fit=crop",
+  //   videoThumbnail: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=1200&h=600&fit=crop",
+  //   stats: [
+  //     { value: "1M+", label: "Consumer Interactions" },
+  //     { value: "25M+", label: "Social Impressions" },
+  //     { value: "15+", label: "Global Locations" },
+  //   ],
+  //   overview: "Pepsi partnered with us to create a global experiential campaign bringing their brand to life through stunning 8K holographic displays in 15+ locations worldwide.",
+  //   challenge: "Pepsi needed a global activation that could scale across different markets while delivering a consistent, premium brand experience.",
+  //   solution: "We developed a turnkey holographic experience using our latest 8K HyperGram technology, creating a modular system that could be deployed rapidly across global locations.",
+  //   keyResults: [
+  //     "1M+ consumer interactions globally",
+  //     "25M+ social media impressions",
+  //     "Deployed across 15+ countries",
+  //     "Highest-performing experiential campaign for Pepsi that year",
+  //   ],
+  //   technologies: ["8K HyperGram", "Global Deployment Systems", "Real-time Analytics"],
+  //   gallery: [
+  //     "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop",
+  //     "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&h=300&fit=crop",
+  //   ],
+  //   prevProject: { slug: "uefa-womens-euros", title: "UEFA Women's Euros" },
+  //   nextProject: { slug: "sixt-hypergram-experience", title: "SIXT HyperGram Experience" },
+  // },
 };
 
 export default function ProjectDetailPage() {
@@ -718,28 +718,32 @@ export default function ProjectDetailPage() {
           ref={navRef}
           className="max-w-7xl mx-auto flex items-center justify-between"
         >
-          <Link
+          <a
             data-nav-prev
             href={`/projects/${project.prevProject.slug}`}
             className="group flex items-center gap-3 text-xs text-[#737373] hover:text-[#0A0A0A] transition-colors will-change-transform"
+            rel="noopener"
+            target="_self"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-left-icon lucide-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
             <div>
               <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Previous</p>
               <p className="font-normal text-sm md:text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.prevProject.title}</p>
             </div>
-          </Link>
-          <Link
+          </a>
+          <a
             data-nav-next
             href={`/projects/${project.nextProject.slug}`}
             className="group flex items-center gap-3 text-xs font-normal text-[#737373] hover:text-[#0A0A0A] transition-colors text-right will-change-transform"
+            rel="noopener"
+            target="_self"
           >
             <div>
               <p className="text-xs font-normal uppercase tracking-wider text-[#737373] mb-0.5">Next</p>
               <p className="font-normal text-sm md:text-base text-[#141414] group-hover:text-[#0A0A0A]">{project.nextProject.title}</p>
             </div>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right-icon lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </Link>
+          </a>
         </div>
       </section>
 
