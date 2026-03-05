@@ -99,15 +99,7 @@ const BrandGrid = () => {
             <div
               key={`${brand.name}-${index}`}
               data-brand
-              className="relative flex items-center justify-center w-full h-16 md:h-20 will-change-transform cursor-pointer"
-              onMouseEnter={(e) => {
-                if (prefersReducedMotion()) return;
-                loadGSAP().then((gsap) => (gsap as any).to(e.currentTarget, { scale: 1.18, duration: 0.35, ease: 'power2.out', overwrite: 'auto' }));
-              }}
-              onMouseLeave={(e) => {
-                if (prefersReducedMotion()) return;
-                loadGSAP().then((gsap) => (gsap as any).to(e.currentTarget, { scale: 1, duration: 0.45, ease: 'power2.inOut', overwrite: 'auto' }));
-              }}
+              className="relative flex items-center justify-center w-full h-16 md:h-20 will-change-transform"
             >
               <div className="relative w-full h-full flex items-center justify-center p-2">
                 <Image
@@ -115,7 +107,7 @@ const BrandGrid = () => {
                   alt={brand.name}
                   width={140}
                   height={60}
-                  className="w-auto max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px] object-contain transition-opacity duration-300 opacity-60 hover:opacity-100"
+                  className="w-auto max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px] object-contain"
                   loading="lazy"
                 />
               </div>
