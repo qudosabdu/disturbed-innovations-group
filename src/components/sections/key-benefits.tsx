@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
+import Image, { StaticImageData } from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
+import Assets from '@/lib/assests';
 
 const benefits = [
   {
@@ -24,7 +25,7 @@ const benefits = [
   }
 ];
 
-const IPhoneMockup = ({ src, alt, className = "" }: { src: string; alt: string; className?: string }) => (
+const IPhoneMockup = ({ src, alt, className = "" }: { src: string | StaticImageData; alt: string; className?: string }) => (
   <div className={`relative flex-shrink-0 ${className}`}>
     <div className="relative rounded-[40px]  bg-[#2a2a2c]/10 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_20px_50px_rgba(0,0,0,0.1)]">
       <div className="bg-black rounded-[38px] p-2">
@@ -154,14 +155,14 @@ export default function KeyBenefits() {
               {/* Back phone */}
               <div ref={backPhoneRef} className="relative z-10 lg:translate-y-24 will-change-transform">
                 <IPhoneMockup
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-santa-stand-C5s6VnBA-5.jpg"
+                  src={Assets.Mobile2}
                   alt="Santa hologram activation at Kings Cross"
                 />
               </div>
               {/* Front phone */}
               <div ref={frontPhoneRef} className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-300 lg:translate-y-36 will-change-transform">
                 <IPhoneMockup
-                  src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/617f6800-98b2-4d3e-a483-f66f181cdc1a-disrubedmedia3-lovable-app/assets/images/event-luxe-watch-BrGmnyPJ-6.jpg"
+                  src={Assets.Mobile1}
                   alt="Luxury watch hologram display"
                 />
               </div>
