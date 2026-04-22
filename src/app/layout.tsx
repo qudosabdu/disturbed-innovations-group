@@ -18,6 +18,18 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isPrivate = process.env.NEXT_PUBLIC_PRIVATE_MODE === 'true';
+
+  if (isPrivate) {
+    return (
+      <html lang="en">
+        <body className={`${inter.variable} antialiased`} suppressHydrationWarning={true}>
+          {/* Blank screen for private mode */}
+        </body>
+      </html>
+    );
+  }
+
   return (
     <html lang="en">
       <body className={`${inter.variable} antialiased`} suppressHydrationWarning={true}>
