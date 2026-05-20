@@ -10,20 +10,20 @@ import LocationActivationsAbout from "@/components/sections/LocationActivationsA
 import GradientBackground from "@/components/GradientBackground";
 
 const stats = [
-  { value: "35+", label: "Years Experience" },
-  { value: "300+", label: "Global Clients" },
+  { value: "700+", label: "Global clients" },
+  { value: "1000+", label: "Global campaigns" },
   { value: "100+", label: "Countries" },
-  { value: "500+", label: "Campaigns" },
+  { value: "45", label: "Years of expeirence" },
 ];
 
 const approachSteps = [
   {
-    title: "Strategise",
+    title: "Concept",
     description:
       "We develop comprehensive strategies that align with your brand goals and market position.",
   },
   {
-    title: "Design",
+    title: "Engineer",
     description:
       "Our creative team designs innovative experiences that captivate and engage your audience.",
   },
@@ -33,7 +33,7 @@ const approachSteps = [
       "From concept to completion, we deliver flawless execution of every campaign.",
   },
   {
-    title: "Measure",
+    title: "Amplify",
     description:
       "We track and analyze results to optimize performance and demonstrate ROI.",
   },
@@ -126,10 +126,10 @@ function CountUp({ value, duration = 1400, className }: CountUpProps) {
 
 
 export default function AboutPage() {
-  const scrollRef    = useRef<HTMLDivElement>(null);
-  const heroRef      = useRef<HTMLDivElement>(null);
-  const statsRef     = useRef<HTMLElement>(null);
-  const workRef      = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLElement>(null);
+  const workRef = useRef<HTMLElement>(null);
   const [hoveredStep, setHoveredStep] = useState<string | null>(null);
 
   useEffect(() => {
@@ -146,14 +146,14 @@ export default function AboutPage() {
       ctx = g.context(() => {
         // ── Stats ──
         if (statsRef.current) {
-          const storyLabel  = statsRef.current.querySelector('[data-stats-label]');
-          const storyHeading= statsRef.current.querySelector('[data-stats-heading]');
-          const storyParas  = statsRef.current.querySelectorAll('[data-stats-para]');
-          const statCards   = statsRef.current.querySelectorAll('[data-stats-card]');
+          const storyLabel = statsRef.current.querySelector('[data-stats-label]');
+          const storyHeading = statsRef.current.querySelector('[data-stats-heading]');
+          const storyParas = statsRef.current.querySelectorAll('[data-stats-para]');
+          const statCards = statsRef.current.querySelectorAll('[data-stats-card]');
 
-          g.set(storyLabel,   { y: 35, autoAlpha: 0 });
+          g.set(storyLabel, { y: 35, autoAlpha: 0 });
           g.set(storyHeading, { y: 60, autoAlpha: 0, filter: 'blur(12px)' });
-          g.set(storyParas,   { x: -55, autoAlpha: 0 });
+          g.set(storyParas, { x: -55, autoAlpha: 0 });
           g.set(statCards, {
             rotateY: 90,
             autoAlpha: 0,
@@ -166,7 +166,7 @@ export default function AboutPage() {
           const leftTl = g.timeline({
             scrollTrigger: { trigger: statsRef.current, start: 'top 88%', end: 'top 35%', scrub: 1.8 },
           });
-          leftTl.to(storyLabel,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+          leftTl.to(storyLabel, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
           leftTl.to(storyHeading, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' }, 0.3);
 
           // Paragraphs: scrub slide-in from left, one by one
@@ -198,17 +198,17 @@ export default function AboutPage() {
         }
         // ── How We Work ──
         if (workRef.current) {
-          const workLabel   = workRef.current.querySelector('[data-work-label]');
+          const workLabel = workRef.current.querySelector('[data-work-label]');
           const workHeading = workRef.current.querySelector('[data-work-heading]');
-          const steps       = workRef.current.querySelectorAll('[data-work-step]');
-          const workText    = workRef.current.querySelector('[data-work-text]');
+          const steps = workRef.current.querySelectorAll('[data-work-step]');
+          const workText = workRef.current.querySelector('[data-work-text]');
           const workImgWrap = workRef.current.querySelector('[data-work-imgwrap]');
-          const workImg     = workRef.current.querySelector('[data-work-img]');
+          const workImg = workRef.current.querySelector('[data-work-img]');
 
-          g.set(workLabel,   { y: 35, autoAlpha: 0 });
+          g.set(workLabel, { y: 35, autoAlpha: 0 });
           g.set(workHeading, { y: 60, autoAlpha: 0, filter: 'blur(12px)' });
-          g.set(steps,       { x: -65, autoAlpha: 0 });
-          g.set(workText,    { x: 65, autoAlpha: 0 });
+          g.set(steps, { x: -65, autoAlpha: 0 });
+          g.set(workText, { x: 65, autoAlpha: 0 });
           g.set(workImgWrap, { clipPath: 'inset(0 0 100% 0)', scale: 0.92, transformOrigin: 'center bottom' });
           if (workImg) g.set(workImg, { scale: 1.18, transformOrigin: 'center center' });
 
@@ -216,7 +216,7 @@ export default function AboutPage() {
           const workHdrTl = g.timeline({
             scrollTrigger: { trigger: workRef.current, start: 'top 88%', end: 'top 42%', scrub: 1.8 },
           });
-          workHdrTl.to(workLabel,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+          workHdrTl.to(workLabel, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
           workHdrTl.to(workHeading, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' }, 0.3);
 
           // Steps: slide from left scrub, one by one
@@ -271,7 +271,7 @@ export default function AboutPage() {
           </span>
 
           <h1 data-hero-item className="text-[#141414] z-50 text-3xl md:text-4xl lg:text-6xl font-light mb-4">
-            We help brands <br className="block md:hidden"/>create unforgettable experiences
+            We help brands <br className="block md:hidden" />create unforgettable experiences
           </h1>
 
           <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-md mx-auto leading-relaxed">
@@ -288,19 +288,28 @@ export default function AboutPage() {
         <GradientBackground />
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-16 items-start">
-            
+
             <div data-stats-left>
-              <span data-stats-label className="label-caps text-white/50 font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">OUR STORY</span>
+              {/* <span data-stats-label className="label-caps text-white/50 font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">OUR STORY</span> */}
               <h2 data-stats-heading className="text-white font-light text-2xl md:text-4xl lg:text-6xl mb-6">Our Story</h2>
               <div className="space-y-5 text-white font-light lg:font-normal text-xs md:text-base leading-relaxed">
                 <p data-stats-para>
-                  Disturbed Media Group is a sister company of Ingage Media, a full-service marketing and media agency. Combining over 35 years of experience creating the most effective, engaging, and disruptive campaigns by utilising an expansive network of outdoor, digital, and experiential solutions.
+                  What began as Disturbed Media Group (DMG) has evolved into Disturbed Innovations Group (DIG), marking the next chapter in our special journey.
                 </p>
                 <p data-stats-para>
-                  We are the go-to company for disturbing consumers in a competitive ever-changing world! We are passionate about providing brands their creative voice, where they want to be seen and heard!
+                  Built on a foundation of disruptive real-world experiences, DIG was created to reflect who we are today — an experiential innovation company focused on creating bold, technology driven moments that capture attention and leave lasting impact.
                 </p>
                 <p data-stats-para>
-                  From 8K Ultra-HD holographic displays to app-free AR experiences, we push the boundaries of what&apos;s possible in modern advertising and experiential marketing.
+                  As brands continue to seek more immersive, engaging, and unforgettable ways to connect with audiences, our business has evolved far beyond traditional activations.
+                </p>
+                <p data-stats-para>
+                  Today, DIG combines in house creative, technical, production, and operational expertise with a trusted global network of specialist studios and innovation partners, including teams behind some of the world’s most recognised visual and experiential work.
+                </p>
+                <p data-stats-para>
+                  From immersive technology activations and bespoke event builds to sampling campaigns, public installations, music experiences, and large scale experiential moments, we design and deliver experiences built to be seen, felt, filmed, and remembered.
+                </p>
+                <p data-stats-para>
+                  Disturbed Media Group was our foundation. Disturbed Innovations Group is our evolution.
                 </p>
               </div>
             </div>
@@ -313,10 +322,10 @@ export default function AboutPage() {
                   data-stats-card
                   className="bg-[#F5F5F5] border border-[#E6E6E6] rounded-2xl  p-4 md:p-6 text-center"
                 >
-                      <CountUp
-                        value={stat.value}
-                        className="text-2xl md:text-4xl font-light text-[#141414] mb-2 tracking-tight"
-                      />
+                  <CountUp
+                    value={stat.value}
+                    className="text-2xl md:text-4xl font-light text-[#141414] mb-2 tracking-tight"
+                  />
                   <div className="text-[#141414] text-xs md:text-sm font-normal">{stat.label}</div>
                 </div>
               ))}
@@ -350,11 +359,10 @@ export default function AboutPage() {
                   {step.title}
 
                   <div
-                    className={`mt-4 text-[#141414] text-sm font-light overflow-hidden transition-all duration-300 ease-out ${
-                      hoveredStep === step.title
-                        ? "max-h-40 opacity-100 translate-y-0"
-                        : "max-h-0 opacity-0 -translate-y-2"
-                    }`}
+                    className={`mt-4 text-[#141414] text-sm font-light overflow-hidden transition-all duration-300 ease-out ${hoveredStep === step.title
+                      ? "max-h-40 opacity-100 translate-y-0"
+                      : "max-h-0 opacity-0 -translate-y-2"
+                      }`}
                     style={{ willChange: "max-height, opacity, transform" }}
                   >
                     <div className="py-1">{step.description}</div>
@@ -366,8 +374,12 @@ export default function AboutPage() {
             {/* Right side content */}
             <div data-work-rightcol className="grid gap-4 md:gap-6">
               <div data-work-text className="bg-[#ffffff]/50 border border-white/20 rounded-xl p-8">
+                <h2 data-work-heading className="text-[#141414] font-light text-sm md:text-base lg:text-xl mb-4">From ambitious ideas to flawless execution, we manage the entire journey.</h2>
+
                 <p className="text-[#141414] text-sm md:text-[15px] leading-relaxed font-light mb-6">
-                  If the ideal creative team for building your brand does not work at Disturbed, they likely work with Disturbed. Our extended, full-house team includes 10,000+ curated creative freelancers from 100+ countries.
+                  Every project starts with understanding the objective, audience, and environment before our creative and technical teams begin shaping the experience. <br />
+                  Whether built entirely in house or alongside our specialist innovation partners, we develop the right concept, technology, and execution plan to bring bold ideas to life. <br/>
+                  From creative development and fabrication to logistics, installation, staffing, live operations, content capture, and social amplification, DIG delivers every detail from start to finish.
                 </p>
                 <a
                   href="/contact"
@@ -389,9 +401,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      
+
       {/* Where We Activate */}
-    <LocationActivationsAbout />
+      <LocationActivationsAbout />
       <Footer />
     </main>
   );

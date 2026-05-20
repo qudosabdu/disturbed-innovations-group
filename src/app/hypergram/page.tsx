@@ -44,13 +44,13 @@ const assets = {
 
 const features = [
   { icon: "✓", text: "No screens or glass required" },
-  { icon: "✓", text: "Works in any lighting condition" },
-  { icon: "✓", text: "True 3D floating displays" },
-  { icon: "✓", text: "Indoor & outdoor compatible" },
-  { icon: "✓", text: "Ultra-HD 8K picture quality" },
-  { icon: "✓", text: "Scalable to any size" },
-  { icon: "✓", text: "360° viewing experience" },
-  { icon: "✓", text: "Custom content creation" },
+  { icon: "✓", text: " True floating 3D visual experiences" },
+  { icon: "✓", text: "360° audience visibility" },
+  { icon: "✓", text: "Works across indoor and outdoor environments" },
+  { icon: "✓", text: "Performs perfectly in varied lighting conditions" },
+  { icon: "✓", text: " Fully scalable to suit different spaces" },
+  { icon: "✓", text: "Bespoke creative content development" },
+  { icon: "✓", text: "Designed for short term activations and live experiences" },
 ];
 
 const applications = [
@@ -140,19 +140,19 @@ export default function HyperGramPage() {
     loadGSAP().then((gsap) => {
       if (!techSectionRef.current) return;
       const g = gsap as any;
-      const label    = techSectionRef.current.querySelector('[data-tech-label]');
-      const heading  = techSectionRef.current.querySelector('[data-tech-heading]');
-      const para     = techSectionRef.current.querySelector('[data-tech-para]');
-      const feats    = techSectionRef.current.querySelectorAll('[data-tech-feature]');
-      const cta      = techSectionRef.current.querySelector('[data-tech-cta]');
-      const right    = techSectionRef.current.querySelector('[data-tech-right]');
+      const label = techSectionRef.current.querySelector('[data-tech-label]');
+      const heading = techSectionRef.current.querySelector('[data-tech-heading]');
+      const para = techSectionRef.current.querySelector('[data-tech-para]');
+      const feats = techSectionRef.current.querySelectorAll('[data-tech-feature]');
+      const cta = techSectionRef.current.querySelector('[data-tech-cta]');
+      const right = techSectionRef.current.querySelector('[data-tech-right]');
 
-      g.set(label,   { y: 30, autoAlpha: 0 });
+      g.set(label, { y: 30, autoAlpha: 0 });
       g.set(heading, { y: 45, autoAlpha: 0 });
-      g.set(para,    { y: 35, autoAlpha: 0 });
-      g.set(feats,   { y: 25, autoAlpha: 0 });
-      g.set(cta,     { y: 20, autoAlpha: 0 });
-      g.set(right,   { x: 60, autoAlpha: 0 });
+      g.set(para, { y: 35, autoAlpha: 0 });
+      g.set(feats, { y: 25, autoAlpha: 0 });
+      g.set(cta, { y: 20, autoAlpha: 0 });
+      g.set(right, { x: 60, autoAlpha: 0 });
 
       ctx = g.context(() => {
         const tl = g.timeline({
@@ -163,12 +163,12 @@ export default function HyperGramPage() {
             scrub: 1.8,
           },
         });
-        tl.to(label,   { y: 0, autoAlpha: 1, duration: 1,   ease: 'power2.out' }, 0);
+        tl.to(label, { y: 0, autoAlpha: 1, duration: 1, ease: 'power2.out' }, 0);
         tl.to(heading, { y: 0, autoAlpha: 1, duration: 1.4, ease: 'power2.out' }, 0.3);
-        tl.to(para,    { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.7);
-        tl.to(feats,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.15 }, 1.1);
-        tl.to(cta,     { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 2.5);
-        tl.to(right,   { x: 0, autoAlpha: 1, duration: 1.6, ease: 'power2.out' }, 0.2);
+        tl.to(para, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.7);
+        tl.to(feats, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.15 }, 1.1);
+        tl.to(cta, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 2.5);
+        tl.to(right, { x: 0, autoAlpha: 1, duration: 1.6, ease: 'power2.out' }, 0.2);
       }, techSectionRef.current);
     });
     return () => ctx?.revert();
@@ -192,8 +192,8 @@ export default function HyperGramPage() {
         logoSrc={Assets.HyperGram}
         logoWidth={180}
         logoHeight={30}
-        title="The future of holographic technology"
-        description="Revolutionary 3D experiences with holographic content — no screens required."
+        title="The future of holographic experiences"
+        description="HyperGram’s experiences delivers immersive floating 3D moments that captivate audiences, transform spaces, and create moments people cannot ignore."
       />
       {/* Technology Section */}
       <section className=" lg:p-32 " style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
@@ -210,11 +210,9 @@ export default function HyperGramPage() {
                 Displays
               </h2>
               <p data-tech-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-4 max-w-md">
-                HyperGram is a full 360° experience, utilizing the latest
-                evolvement in holographic technology. Our experiences use
-                ultra-HD 8K picture quality holographic projections that work
-                in any light format and can be scaled up and down to any size
-                required.
+                HyperGram delivers immersive 360° holographic experiences designed to stop audiences in their tracks. Using advanced floating 3D visual technology, HyperGram creates high impact real world moments that appear to exist in mid air, without the need for screens, glass, or headsets.
+                Built for flexibility, HyperGram can be adapted for a wide range of environments, from retail and public spaces to live events, music experiences, and bespoke brand activations. <br />
+                Feature points
               </p>
 
               {/* Feature Grid */}
@@ -273,13 +271,16 @@ export default function HyperGramPage() {
       <FullHouseSection
         title={
           <>
-            From in-house <br className="hidden md:block" />
-            to full house
+            Full House
+            {/* <br className="hidden md:block" /> */}
+            {/* to full house */}
           </>
         }
         paragraphs={[
-          "If the ideal creative team for building your brand does not work at Disturbed, they likely work with Disturbed. Our extended, full-house team includes 10,000+ curated creative freelancers from 100+ countries.",
-          "So when your brief requires very specific creative skills, knowledge of a rare language, or niche industry expertise, you still get the full package through Disturbed and don't need to shop around."
+          "World class creativity, without limitations.",
+          "Our in house creative and innovation team develops bold concepts designed to capture attention and deliver real world impact.",
+          "When a brief demands highly specialised technical execution, advanced visual effects, immersive engineering, or niche expertise, we collaborate with a trusted network of globally recognised specialist studios responsible for some of the world’s most iconic experiential and visual campaigns.",
+          "This means every project gets the right minds behind it, whether developed entirely in house or powered by our extended innovation network, all delivered seamlessly through Disturbed Innovations Group."
         ]}
         brands={assets.brands}
         gapClass="gap-16"

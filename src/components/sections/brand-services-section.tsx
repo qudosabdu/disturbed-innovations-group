@@ -7,9 +7,9 @@ import Assets from '@/lib/assests';
 import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 
 const BrandServicesSection = () => {
-  const sectionRef  = useRef<HTMLElement>(null);
-  const leftRef     = useRef<HTMLDivElement>(null);
-  const rightRef    = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const leftRef = useRef<HTMLDivElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -19,12 +19,12 @@ const BrandServicesSection = () => {
       const g = gsap as any;
 
       // ── Left col elements ──
-      const bsLabel   = sectionRef.current.querySelector('[data-bs-label]');
+      const bsLabel = sectionRef.current.querySelector('[data-bs-label]');
       const bsHeading = sectionRef.current.querySelector('[data-bs-heading]');
-      const bsPara    = sectionRef.current.querySelector('[data-bs-para]');
-      g.set(bsLabel,   { y: 32, autoAlpha: 0 });
+      const bsPara = sectionRef.current.querySelector('[data-bs-para]');
+      g.set(bsLabel, { y: 32, autoAlpha: 0 });
       g.set(bsHeading, { y: 65, autoAlpha: 0, filter: 'blur(12px)' });
-      g.set(bsPara,    { x: -55, autoAlpha: 0 });
+      g.set(bsPara, { x: -55, autoAlpha: 0 });
 
       // ── Right cards ──
       // Right-side cards are intentionally left static; no GSAP entrance/tilt animations.
@@ -34,7 +34,7 @@ const BrandServicesSection = () => {
         const leftTl = g.timeline({
           scrollTrigger: { trigger: leftRef.current, start: 'top 88%', end: 'top 40%', scrub: 1.8 },
         });
-        leftTl.to(bsLabel,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+        leftTl.to(bsLabel, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
         leftTl.to(bsHeading, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' }, 0.28);
 
         // Paragraph: scrub slide from left
@@ -68,13 +68,13 @@ const BrandServicesSection = () => {
           {/* ── Left Content ── */}
           <div ref={leftRef} className="w-full lg:w-1/2 will-change-transform">
             <p data-bs-label className="text-[13px] font-light text-[#737373] leading-[28px] mt-2">
-              The Home of Hypergram and Hypertouch
+              Experiential Innovation Built for Real World Impact
             </p>
             <h2 data-bs-heading className="text-2xl sm:text-3xl md:text-4xl font-normal leading-tight text-[#141414CC] tracking-[-0.02em] mb-6 md:mb-8">
-              We design brands that utilize holographic displays, augmented reality experiences, and experiential marketing.
+              Technology driven experiences designed to be seen, felt, filmed, and remembered.
             </h2>
             <p data-bs-para className="text-[15px] md:text-[17px] font-light text-[#737373] leading-[1.6] mb-8 md:mb-10 max-w-[500px]">
-              We design and deliver end-to-end brand experiences by aligning strategy, creativity, and technology into one cohesive system. By combining deep audience insight, clear brand positioning, and cutting-edge digital solutions, we create experiences that are not only visually compelling but strategically effective. Every touchpoint is thoughtfully crafted to engage, resonate, and leave a lasting impression turning interactions into meaningful, memorable moments that drive long-term brand value.
+              We create bold experiential moments across retail, live events, public spaces, music, sampling activations, and bespoke brand experiences. Using a wide range of immersive technologies alongside our own proprietary innovations currently in development, we design experiences that capture attention, spark conversation, and create lasting impact. From concept and creative through production, fabrication, installation, logistics, staffing, content capture, social amplification, and live delivery, our team manages every detail from start to finish.
             </p>
           </div>
 

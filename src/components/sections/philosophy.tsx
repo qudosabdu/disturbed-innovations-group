@@ -13,8 +13,8 @@ const Philosophy = () => {
   const approachCards = [
     {
       icon: <Image src={Assets.ArrowOne} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
-      title: "Top global creative talent",
-      description: "Access world-class designers, technologists, and strategists.",
+      title: "Creative Thinking. Technical Execution",
+      description: "Bold ideas mean nothing without flawless delivery. Our team combines creativity, innovation, and technical expertise to bring standout experiences to life.",
     },
     {
       icon: <Image src={Assets.ArrowTwo} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,

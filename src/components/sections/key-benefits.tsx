@@ -9,7 +9,7 @@ import Assets from '@/lib/assests';
 const benefits = [
   {
     title: "Disrupting Attention. Driving Impact.",
-    description: "Disturbed Innovations Group (DMG) is a global experiential innovation company built to create unforgettable real world brand experience. We Specialise in disruptive short-term activations utilising immensive technology, and high impact experiences that stop people in their tracks. Using a wide range of emerging technologies, alongside our own innovations currently in development, we create experiences designed to capture attention, spark conversation, and deliver real impact. From creative concept development and production through fabrication, installation, logistics"
+    description: "Disturbed Innovations Group (DMG) is a global experiential innovation company built to create unforgettable real world brand experiences. We specialise in disruptive short-term activations, utilising immersive technology, and high impact experiences that stop people in their tracks. Using a wide range of emerging technologies, alongside our own innovations currently in development, we create experiences designed to capture attention, spark conversation, and deliver real impact. Operating globally across, entertainment, live events, cultural moments, public spaces, music, bespoke brand activations, trade shows and sampling experiences, we deliver bold executions wherever audiences gather. From creative concept development and production through fabrication, installation, logistics, staffing, content capture, social amplification, sampling activations, and live delivery, our team manages every detail from start to finish. We do not just create campaigns. We build moments people remember, film, and share."
   },
   {
     title: "Boost Engagement",
@@ -17,11 +17,11 @@ const benefits = [
   },
   {
     title: "Unforgettable Moments",
-    description: "Deliver experiences that remain in memory long after the event is over. Our holographic displays and cutting-edge technology create those 'wow' moments that people talk about, share, and remember for years to come."
+    description: "We create experiences designed to pull people in, turning passive audiences into active participants. Whether through immersive technology, live interaction, sampling, or unexpected real world executions, we build moments that encourage engagement, conversation, and genuine connection with your brand."
   },
   {
-    title: "Disrupt Advertising",
-    description: "Break through the noise with innovative technology that commands attention. In a world of banner blindness and ad fatigue, our experiential approach creates genuine curiosity and stops people in their tracks."
+    title: "Disrupt Attention",
+    description: "Break through the noise with experiences designed to command attention. In a world where audiences are constantly overloaded with content, our experiential approach creates genuine curiosity, sparks interaction, and stops people in their tracks with massive average dwell times."
   }
 ];
 

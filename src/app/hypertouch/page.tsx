@@ -135,19 +135,19 @@ export default function HypertouchPage() {
         loadGSAP().then((gsap) => {
             if (!techSectionRef.current) return;
             const g = gsap as any;
-            const label   = techSectionRef.current.querySelector('[data-tech-label]');
+            const label = techSectionRef.current.querySelector('[data-tech-label]');
             const heading = techSectionRef.current.querySelector('[data-tech-heading]');
-            const para    = techSectionRef.current.querySelector('[data-tech-para]');
-            const feats   = techSectionRef.current.querySelectorAll('[data-tech-feature]');
-            const cta     = techSectionRef.current.querySelector('[data-tech-cta]');
-            const right   = techSectionRef.current.querySelector('[data-tech-right]');
+            const para = techSectionRef.current.querySelector('[data-tech-para]');
+            const feats = techSectionRef.current.querySelectorAll('[data-tech-feature]');
+            const cta = techSectionRef.current.querySelector('[data-tech-cta]');
+            const right = techSectionRef.current.querySelector('[data-tech-right]');
 
-            g.set(label,   { y: 30, autoAlpha: 0 });
+            g.set(label, { y: 30, autoAlpha: 0 });
             g.set(heading, { y: 45, autoAlpha: 0 });
-            g.set(para,    { y: 35, autoAlpha: 0 });
-            g.set(feats,   { y: 25, autoAlpha: 0 });
-            g.set(cta,     { y: 20, autoAlpha: 0 });
-            g.set(right,   { x: 60, autoAlpha: 0 });
+            g.set(para, { y: 35, autoAlpha: 0 });
+            g.set(feats, { y: 25, autoAlpha: 0 });
+            g.set(cta, { y: 20, autoAlpha: 0 });
+            g.set(right, { x: 60, autoAlpha: 0 });
 
             ctx = g.context(() => {
                 const tl = g.timeline({
@@ -158,12 +158,12 @@ export default function HypertouchPage() {
                         scrub: 1.8,
                     },
                 });
-                tl.to(label,   { y: 0, autoAlpha: 1, duration: 1,   ease: 'power2.out' }, 0);
+                tl.to(label, { y: 0, autoAlpha: 1, duration: 1, ease: 'power2.out' }, 0);
                 tl.to(heading, { y: 0, autoAlpha: 1, duration: 1.4, ease: 'power2.out' }, 0.3);
-                tl.to(para,    { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.7);
-                tl.to(feats,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.15 }, 1.1);
-                tl.to(cta,     { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 2.5);
-                tl.to(right,   { x: 0, autoAlpha: 1, duration: 1.6, ease: 'power2.out' }, 0.2);
+                tl.to(para, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 0.7);
+                tl.to(feats, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.15 }, 1.1);
+                tl.to(cta, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 2.5);
+                tl.to(right, { x: 0, autoAlpha: 1, duration: 1.6, ease: 'power2.out' }, 0.2);
             }, techSectionRef.current);
         });
         return () => ctx?.revert();
@@ -299,13 +299,16 @@ export default function HypertouchPage() {
             <FullHouseSection
                 title={
                     <>
-                        From in-house <br className="hidden md:block" />
-                        to full house
+                        Full House
+                        {/* <br className="hidden md:block" />
+                        to full house */}
                     </>
                 }
                 paragraphs={[
-                    "If the ideal creative team for building your brand does not work at Disturbed, they likely work with Disturbed. Our extended, full-house team includes 10,000+ curated creative freelancers from 100+ countries.",
-                    "So when your brief requires very specific creative skills, knowledge of a rare language, or niche industry expertise, you still get the full package through Disturbed and don't need to shop around."
+                    "World class creativity, without limitations.",
+                    "Our in house creative and innovation team develops bold concepts designed to capture attention and deliver real world impact.",
+                    "When a brief demands highly specialised technical execution, advanced visual effects, immersive engineering, or niche expertise, we collaborate with a trusted network of globally recognised specialist studios responsible for some of the world’s most iconic experiential and visual campaigns.",
+                    "This means every project gets the right minds behind it, whether developed entirely in house or powered by our extended innovation network, all delivered seamlessly through Disturbed Innovations Group."
                 ]}
                 brands={assets.brands}
                 gapClass="gap-16"
