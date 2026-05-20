@@ -2,19 +2,19 @@ import Assets from '@/lib/assests';
 
 export const showcaseItems = [
   {
-    title: 'Holographic Product Launch',
-    subtitle: '3D / Motion',
-    image: Assets.Studio1.src,
+    title: 'HyperGram Experiences',
+    subtitle: 'Holographic',
+    image: Assets.HypergramDreamies.src,
   },
   {
-    title: 'Interactive Brand Experience',
-    subtitle: 'Immersive',
-    image: Assets.Studio2.src,
+    title: 'Experiential Installations',
+    subtitle: 'Interactive',
+    image: Assets.ExperientialWheel.src,
   },
   {
-    title: 'Event Visual Design',
-    subtitle: 'Creative Direction',
-    image: Assets.Studio3.src,
+    title: 'Large-Format',
+    subtitle: 'Anamorphic 3D DOOH',
+    image: Assets.AnamorphicFootball.src,
   },
 ];
 
@@ -26,32 +26,43 @@ export const services = [
 ];
 
 export const capabilities = [
-  'Brand Identity',
-  'VFX & CGI',
-  'Multi-platform Content',
-  'Photography',
+  'HyperGram Experiences',
+  'Anamorphic & 3D DOOH',
+  'Large-Format Digital Displays',
+  'Interactive Experiences',
+  'Projection Mapping',
+  'AR Activations',
+  'Experiential Installations',
+  'Retail Media Environments',
+  'Multi-Screen Experiences',
+  'Live Event Visuals',
+  'Social & Digital Platforms',
 ];
 
 export const processSteps = [
   {
     number: '01',
-    title: 'Discovery',
-    description: 'We learn about your brand, goals, and vision.',
+    title: 'Viewing Distance',
+    description: 'Composition tuned to how close or far the audience experiences the content.',
+    image: Assets.Distance,
   },
   {
     number: '02',
-    title: 'Concept',
-    description: 'Our team develops creative concepts and strategies.',
+    title: 'Dwell & Movement',
+    description: 'Pacing designed for whether people pass by or stop to engage.',
+    image:Assets.Dwell,
   },
   {
     number: '03',
-    title: 'Production',
-    description: 'We bring concepts to life with cutting-edge tech.',
+    title: 'Scale & Lighting',
+    description: 'Look development calibrated to physical screen size and ambient conditions.',
+    image: Assets.Scale,
   },
   {
     number: '04',
-    title: 'Delivery',
-    description: 'Final assets optimised for all platforms.',
+    title: 'Screen Architecture',
+    description: 'Content built around display shape, placement and surrounding space.',
+    image: Assets.Architecture,
   },
 ];
 

@@ -120,6 +120,35 @@ import Hypergram_PepsiMax from "@/assets/images/hyper_gram/Hypergram_PepsiMax.pn
 import Hypergram_UEFA from "@/assets/images/hyper_gram/Hypergram_UEFA.png";
 
 
+import Creative_Concept_Development from "@/assets/images/product-gallery/01_Creative_Concept_Development.jpg";
+import Storyboarding_Visual_Planning from "@/assets/images/product-gallery/02_Storyboarding_Visual_Planning.jpg";
+import Modelling_Asset_Development from "@/assets/images/product-gallery/03_3D_Modelling_Asset_Development.jpg";
+import CGI_World_Building from "@/assets/images/product-gallery/04_CGI_World_Building.jpg";
+import Motion_Graphics_Animation from "@/assets/images/product-gallery/05_Product_Visualisation.jpg";
+import Visual_Effects_Compositing from "@/assets/images/product-gallery/06_Character_Animation.jpg";
+import Brand_Identity_Design_Systems from "@/assets/images/product-gallery/07_Motion_Design.jpg";
+import Video_Production_Direction from "@/assets/images/product-gallery/08_Motion_Design.jpg";
+import Product_Visualisation_Rendering from "@/assets/images/product-gallery/09_Visual_Effects.jpg";
+import Immersive_AR_VR_Experiences from "@/assets/images/product-gallery/10_Compositing.jpg";
+import Sound_Design_Audio_Mixing from "@/assets/images/product-gallery/11_Lighting_Look Development.jpg";
+import Interactive_Web_Experiences from "@/assets/images/product-gallery/12_Simulation_Particle_Systems.jpg";
+import Photography_Retouching from "@/assets/images/product-gallery/13_Environment_Design.jpg";
+import Social_Media_Content_Creation from "@/assets/images/product-gallery/14_Rendering_Optimisation.jpg";
+import Campaign_Strategy_Rollout from "@/assets/images/product-gallery/15_Spatial_Content_Adaptation.jpg";
+import Post_Production_Colour_Grading from "@/assets/images/product-gallery/16_Mult_Format_Content_Delivery.jpg";
+
+
+import Hypergram_Dreamies from "@/assets/images/product-gallery/01_hypergram_dreamies.jpg";
+import Anamorphic_Football from "@/assets/images/product-gallery/02_anamorphic_football.jpg";
+import Experiential_Wheel from "@/assets/images/product-gallery/03_experiential_wheel.jpg";
+import Capri_Sun_3D_Holographic_Campaign from "@/assets/images/product-gallery/04_Capri_Sun_3D_Holographic_Campaign.jpg";
+
+
+import Distance from "@/assets/images/product-gallery/01_distance.jpg";
+import Dwell from "@/assets/images/product-gallery/02_dwell.jpg";
+import Scale from "@/assets/images/product-gallery/03_scale.jpg";
+import Architecture from "@/assets/images/product-gallery/04_architecture.jpg";
+
 const Assets = {
   uefaImage: uefaImage,
   amazonImage: amazonImage,
@@ -240,6 +269,35 @@ const Assets = {
   // HypergramFrame55020: Hypergram_frame_55020,
   HypergramPepsiMax: Hypergram_PepsiMax,
   HypergramUEFA: Hypergram_UEFA,
+
+
+  CreativeConceptDevelopment: Creative_Concept_Development,
+  StoryboardingVisualPlanning: Storyboarding_Visual_Planning,
+  ModellingAssetDevelopment: Modelling_Asset_Development,
+  CGIWorldBuilding: CGI_World_Building,
+  MotionGraphicsAnimation: Motion_Graphics_Animation,
+  VisualEffectsCompositing: Visual_Effects_Compositing,
+  BrandIdentityDesignSystems: Brand_Identity_Design_Systems,
+  VideoProductionDirection: Video_Production_Direction,
+  ProductVisualisationRendering: Product_Visualisation_Rendering,
+  ImmersiveARVRExperiences: Immersive_AR_VR_Experiences,
+  SoundDesignAudioMixing: Sound_Design_Audio_Mixing,
+  InteractiveWebExperiences: Interactive_Web_Experiences,
+  PhotographyRetouching: Photography_Retouching,
+  SocialMediaContentCreation: Social_Media_Content_Creation,
+  CampaignStrategyRollout: Campaign_Strategy_Rollout,
+  PostProductionColourGrading: Post_Production_Colour_Grading,
+
+  HypergramDreamies: Hypergram_Dreamies,
+  AnamorphicFootball: Anamorphic_Football,
+  ExperientialWheel: Experiential_Wheel,
+  CapriSun3DHolographicCampaign: Capri_Sun_3D_Holographic_Campaign,
+
+
+  Distance:Distance,
+  Dwell:Dwell,
+  Scale:Scale,
+  Architecture:Architecture,
 
 
 };

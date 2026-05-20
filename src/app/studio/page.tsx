@@ -10,18 +10,21 @@ import { sub } from "date-fns";
 import VideoHero from "@/components/sections/VideoHero";
 import GradientBackground from "@/components/GradientBackground";
 import { showcaseItems, services, capabilities, processSteps } from '@/lib/data';
+import ProductionGallery from "@/components/Productiongallery";
+import RecentWorkCarousel from "@/components/RecentWorkCarousel";
+import Image from "next/image";
 
 
 
 export default function StudioPage() {
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const heroRef     = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
   const videoSectionRef = useRef<HTMLElement>(null);
   const showcaseRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLElement>(null);
-  const capsRef     = useRef<HTMLElement>(null);
-  const processRef  = useRef<HTMLElement>(null);
+  const capsRef = useRef<HTMLElement>(null);
+  const processRef = useRef<HTMLElement>(null);
   const [isMuted, setIsMuted] = useState<boolean>(true);
 
   useEffect(() => {
@@ -40,25 +43,25 @@ export default function StudioPage() {
         // Hover interactions are handled via CSS `group-hover` on image elements.
         // Services section — per-element scrub animations
         if (servicesRef.current) {
-          const svcLabel   = servicesRef.current.querySelector('[data-svc-label]');
+          const svcLabel = servicesRef.current.querySelector('[data-svc-label]');
           const svcHeading = servicesRef.current.querySelector('[data-svc-heading]');
-          const svcPara    = servicesRef.current.querySelector('[data-svc-para]');
-          const svcSublabel= servicesRef.current.querySelector('[data-svc-sublabel]');
-          const svcItems   = servicesRef.current.querySelectorAll('[data-svc-item]');
+          const svcPara = servicesRef.current.querySelector('[data-svc-para]');
+          const svcSublabel = servicesRef.current.querySelector('[data-svc-sublabel]');
+          const svcItems = servicesRef.current.querySelectorAll('[data-svc-item]');
 
-          g.set(svcLabel,   { y: 35, autoAlpha: 0 });
+          g.set(svcLabel, { y: 35, autoAlpha: 0 });
           g.set(svcHeading, { y: 55, autoAlpha: 0, filter: 'blur(10px)' });
-          g.set(svcPara,    { y: 30, autoAlpha: 0 });
-          g.set(svcSublabel,{ y: 25, autoAlpha: 0 });
-          g.set(svcItems,   { x: -60, autoAlpha: 0 });
+          g.set(svcPara, { y: 30, autoAlpha: 0 });
+          g.set(svcSublabel, { y: 25, autoAlpha: 0 });
+          g.set(svcItems, { x: -60, autoAlpha: 0 });
 
           // Header scrub
           const hTl = g.timeline({
             scrollTrigger: { trigger: servicesRef.current, start: 'top 88%', end: 'top 35%', scrub: 1.6 },
           });
-          hTl.to(svcLabel,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+          hTl.to(svcLabel, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
           hTl.to(svcHeading, { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.3, ease: 'power3.out' }, 0.35);
-          hTl.to(svcPara,    { y: 0, autoAlpha: 1, duration: 1.0, ease: 'power2.out' }, 0.85);
+          hTl.to(svcPara, { y: 0, autoAlpha: 1, duration: 1.0, ease: 'power2.out' }, 0.85);
 
           // Service items scrub — slide in from left one by one
           const iTl = g.timeline({
@@ -74,11 +77,11 @@ export default function StudioPage() {
         }
         // Capabilities — scrub header + wave-burst tags
         if (capsRef.current) {
-          const capsLabel   = capsRef.current.querySelector('[data-caps-label]');
+          const capsLabel = capsRef.current.querySelector('[data-caps-label]');
           const capsHeading = capsRef.current.querySelector('[data-caps-heading]');
-          const tags        = capsRef.current.querySelectorAll('[data-cap-tag]');
+          const tags = capsRef.current.querySelectorAll('[data-cap-tag]');
 
-          g.set(capsLabel,   { y: 35, autoAlpha: 0 });
+          g.set(capsLabel, { y: 35, autoAlpha: 0 });
           g.set(capsHeading, { y: 55, autoAlpha: 0, filter: 'blur(12px)', scale: 0.95 });
           g.set(tags, {
             scale: 0.4,
@@ -91,7 +94,7 @@ export default function StudioPage() {
           const capHeadTl = g.timeline({
             scrollTrigger: { trigger: capsRef.current, start: 'top 88%', end: 'top 40%', scrub: 1.6 },
           });
-          capHeadTl.to(capsLabel,   { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
+          capHeadTl.to(capsLabel, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power2.out' }, 0);
           capHeadTl.to(capsHeading, { y: 0, autoAlpha: 1, filter: 'blur(0px)', scale: 1, duration: 1.4, ease: 'power3.out' }, 0.35);
 
           // Tags: scale+rotation pop-in, wave ripple from center, one-shot
@@ -157,7 +160,7 @@ export default function StudioPage() {
     videoRef.current.volume = 1;
     if (!newMuted) {
       const playPromise = videoRef.current.play();
-      if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+      if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => { });
     }
   }
 
@@ -194,7 +197,7 @@ export default function StudioPage() {
         {/* Color Overlays */}
         <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-[#FECDD399] rounded-full blur-3xl opacity-90 animate-blob"></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#FBCFE880] rounded-full blur-3xl opacity-75 animate-blob" style={{ animationDelay: '2s' }}></div>
-        
+
         <div ref={heroRef} className="max-w-3xl mx-auto relative z-10">
           <span data-hero-item className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em] opacity-0">FULL PRODUCTION SERVICES</span>
           <h1 data-hero-item className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight opacity-0">
@@ -246,17 +249,32 @@ export default function StudioPage() {
         </div>
       </section>
 
+
+
       {/* Showcase Grid */}
       <section className="py-10 md:py-20 px-6 md:px-12 lg:px-32">
         <div ref={showcaseRef} className="max-w-7xl mx-auto">
+          <div data-svc-header className="text-center mb-16">
+            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">CREATIVE PRODUCTION</span>
+            <h2 data-svc-heading className="text-[#141414] mb-4 font-light text-xl md:text-5xl lg:text-5xl">Built For Every Screen. And Beyond Them.</h2>
+            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-4xl mx-auto mb-4">
+              DIG Studio develops creative that is purpose-built for the environment it lives in. Whether the campaign appears in a shopping mall, train station, retail space, live event, public activation, digital billboard or social feed, we create immersive content designed to stop audiences in their tracks.
+            </p>
+
+            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-4xl mx-auto">
+              We are format-agnostic, production-led and engineered for real-world impact — combining creative direction, 3D production, motion design and technical delivery into one end-to-end studio workflow.
+            </p>
+          </div>
+
+
           <div className="grid md:grid-cols-3 gap-6">
             {showcaseItems.map((item) => (
               <div
-                  key={item.title}
-                  data-showcase-card
-                  className="group relative overflow-hidden will-change-transform"
-                  style={{ width: '100%', height: '400px', borderRadius: '16px' }}
-                >
+                key={item.title}
+                data-showcase-card
+                className="group relative overflow-hidden will-change-transform"
+                style={{ width: '100%', height: '200px', borderRadius: '16px' }}
+              >
                 <img
                   data-sc-img
                   src={item.image}
@@ -278,53 +296,33 @@ export default function StudioPage() {
       <section ref={servicesRef} className="py-10 md:py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         <div className="max-w-7xl mx-auto">
           <div data-svc-header className="text-center mb-16">
-            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">WHAT WE DO</span>
-            <h2 data-svc-heading className="text-[#141414] mb-4 font-light text-xl md:text-5xl lg:text-6xl">Full-Service Creative Production</h2>
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">
-              Our in-house creative team brings your vision to life with cutting-edge technology and artistic excellence.
+            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">STUDIO WORKFLOW</span>
+            <h2 data-svc-heading className="text-[#141414] mb-4 font-light text-xl md:text-5xl lg:text-6xl">Creative & Technical Production</h2>
+            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-3xl mx-auto">
+              Our studio combines creative direction with advanced cinematic and real-time production workflows to develop deployment-ready content for modern digital environments.
             </p>
+            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">PRODUCTION CAPABILITIES</span>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-start">
-            {/* Services List */}
-            <div data-svc-left>
-              <span data-svc-sublabel className="label-caps text-[#737373] font-medium text-[13px] mb-8 block tracking-[0.2em]">ALL SERVICES</span>
-              <div className="flex flex-col">
-                {services.map((service) => (
-                  <button
-                    key={service}
-                    data-svc-item
-                    className="text-left py-4 md:py-5 border-t border-[#141414]/10 text-base md:text-lg lg:text-3xl text-[#141414] hover:text-[#737373] font-light"
-                  >
-                    {service}
-                  </button>
-                ))}
-              </div>
-            </div>
+          <ProductionGallery />
 
-            {/* Image */}
-            <div data-svc-right className="rounded-2xl overflow-hidden">
-              <img
-                src={Assets.StudioService.src}
-                alt="Creative production"
-                className="w-full h-[400px] object-cover"
-              />
-            </div>
-          </div>
+
         </div>
       </section>
 
-      {/* Capabilities */}
+      {/* FORMATS WE CREATE FOR */}
       <section ref={capsRef} className="py-10 md:py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden">
         {/* Gradient overlay from left bottom */}
         <div className="absolute bottom-0 left-0 w-1/2 h-1/2 blur-xl opacity-60" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)", borderRadius: "0 100% 0 0" }}></div>
-        
+
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <div data-caps-header>
-            <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block tracking-[0.2em]">CAPABILITIES</span>
-            <h2 data-caps-heading className="text-[#141414] mb-8 md:mb-16 text-2xl md:text-5xl lg:text-6xl font-light">Everything you need, in-house</h2>
+            <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block tracking-[0.2em]">FORMATS WE CREATE FOR</span>
+            <h2 data-caps-heading className="text-[#141414] mb-4  text-2xl md:text-5xl lg:text-6xl font-light">Format-Agnostic Creative Production</h2>
+            <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 md:mb-16 block tracking-[0.2em]">We create immersive content for:</span>
           </div>
           <div className="flex flex-wrap justify-center gap-4">
+
             {capabilities.map((cap) => (
               <span
                 key={cap}
@@ -336,6 +334,8 @@ export default function StudioPage() {
             ))}
           </div>
         </div>
+
+        <RecentWorkCarousel />
       </section>
 
       {/* Process */}
@@ -346,8 +346,18 @@ export default function StudioPage() {
         <GradientBackground />
         <div className="max-w-7xl mx-auto relative z-10">
           <div data-proc-header className="text-center mb-16">
-            <span className="label-caps text-white font-medium text-xs md:text-[13px] mb-4 block tracking-widest">OUR PROCESS</span>
-            <h2 className="text-white font-light text-2xl md:text-4xl lg:text-5xl mb-16">From concept to creation</h2>
+            <span className="label-caps text-white font-medium text-xs md:text-[13px] mb-4 block tracking-widest">REAL-WORLD ENGINEERING</span>
+            <h2 className="text-white font-light text-2xl md:text-4xl lg:text-5xl mb-4">Engineered For Real-World Environments</h2>
+            <div className="mb-16">
+              <p data-svc-para className="text-white/50 text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-4">
+                Immersive digital content requires more than great visuals. It must be designed around how people actually experience it — viewing distance, audience movement, dwell time, scale, lighting, screen architecture and the physical environment around it.
+              </p>
+              <p data-svc-para className="text-white/50 text-sm md:text-[17px] font-normal max-w-3xl mx-auto">
+                Every piece of content we create is built with the final display environment in mind, ensuring it feels native to the space and delivers maximum impact.
+              </p>
+            </div>
+
+
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -363,6 +373,19 @@ export default function StudioPage() {
                 <p data-proc-desc className="text-white/50 text-xs md:text-sm font-normal leading-relaxed">
                   {step.description}
                 </p>
+
+                <div className="relative w-full h-32 overflow-hidden rounded-sm mt-3">
+                  <div className="relative w-full h-40 overflow-hidden rounded-sm">
+                    <Image
+                      src={step.image}
+                      alt={step.title}
+                      fill
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                      quality={85}
+                      className="object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                  </div>
+                </div>
               </div>
             ))}
           </div>

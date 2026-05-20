@@ -9,7 +9,7 @@ import Assets from '@/lib/assests';
 const benefits = [
   {
     title: "Disrupting Attention. Driving Impact.",
-    description: "Disturbed Innovations Group, Also Know Worldwide As Disturbed Media Group, Are A Full Service Marketing And Media Agency. Combining Over 35 Years Of Experience In Creating The Most Effective, Engaging & Disruptive Campaigns By Utilizing An Expansive Network Of Outdoor, Digital And Experiential Solutions. We Are The Go-To Guys When It Comes To Disturbing Consumers In A Competitive Ever-Changing World!"
+    description: "Disturbed Innovations Group (DMG) is a global experiential innovation company built to create unforgettable real world brand experience. We Specialise in disruptive short-term activations utilising immensive technology, and high impact experiences that stop people in their tracks. Using a wide range of emerging technologies, alongside our own innovations currently in development, we create experiences designed to capture attention, spark conversation, and deliver real impact. From creative concept development and production through fabrication, installation, logistics"
   },
   {
     title: "Boost Engagement",
