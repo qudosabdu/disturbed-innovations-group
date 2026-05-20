@@ -17,7 +17,7 @@ const projects = [
   {
     title: "UEFA Women's Euros 2025",
     description: "Immersive holographic displays across 10+ stadiums reaching 500,000+ attendees.",
-    image: Assets.UefaHypergram,
+    image: Assets.UEFA,
     tags: ["Sports", "Holographic", "Events"],
     href: "/projects",
     additionalImages: [Assets.HyperGram],
@@ -32,7 +32,7 @@ const projects = [
   {
     title: "Pepsi",
     description: "Engaging brand activations at major events worldwide.",
-    image: Assets.pepsiImage,
+    image: Assets.PepsiCo,
     tags: ["Beverage", "Events", "Experiential"],
     href: "/projects",
     additionalImages: [Assets.HyperTouch],
