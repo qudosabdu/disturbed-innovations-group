@@ -149,6 +149,20 @@ import Dwell from "@/assets/images/product-gallery/02_dwell.jpg";
 import Scale from "@/assets/images/product-gallery/03_scale.jpg";
 import Architecture from "@/assets/images/product-gallery/04_architecture.jpg";
 
+
+
+import Air_France from "@/assets/images/new-gallery/Air_France.jpg";
+import UEFA from "@/assets/images/new-gallery/UEFA.jpeg";
+import Nescafe from "@/assets/images/new-gallery/Nescafe.jpeg";
+import Lilo_Disney from "@/assets/images/new-gallery/Lilo_(Disney).jpg";
+import Amex from "@/assets/images/new-gallery/Amex.jpeg";
+import F1_Car from "@/assets/images/new-gallery/F1_Car.jpeg";
+import Vodafone from "@/assets/images/new-gallery/Vodafone.jpeg";
+import PepsiCo from "@/assets/images/new-gallery/PepsiCo.jpg";
+import L_Oreal from "@/assets/images/new-gallery/L'Oreal.png";
+import United_Airlines from "@/assets/images/new-gallery/United_Airlines.jpg";
+
+
 const Assets = {
   uefaImage: uefaImage,
   amazonImage: amazonImage,
@@ -298,6 +312,19 @@ const Assets = {
   Dwell:Dwell,
   Scale:Scale,
   Architecture:Architecture,
+
+
+  AirFrance: Air_France,
+  UEFA: UEFA,
+  Nescafe: Nescafe,
+  LiloDisney: Lilo_Disney,
+  Amex: Amex,
+  F1Car: F1_Car,
+  VodafoneReal: Vodafone,
+  PepsiCo: PepsiCo,
+  L_Oreal: L_Oreal,
+  UnitedAirlinesReal: United_Airlines,
+
 
 
 };
