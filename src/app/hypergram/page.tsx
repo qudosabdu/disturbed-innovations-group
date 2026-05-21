@@ -272,9 +272,9 @@ export default function HyperGramPage() {
       <FullHouseSection
         title={
           <>
-            Full House
-            {/* <br className="hidden md:block" /> */}
-            {/* to full house */}
+            From in-house
+            <br className="hidden md:block" />
+            to full house!
           </>
         }
         paragraphs={[

@@ -176,7 +176,7 @@ const Philosophy = () => {
               The DIG Approach
             </h2>
             <p data-phil-sub className="text-lg font-light text-[#FFFFFF99] leading-[28px] max-w-150 mx-auto">
-              The Home of Hypergram and Hypertouch
+              Top creative global talent
             </p>
           </div>
 

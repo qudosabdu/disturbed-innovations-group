@@ -158,7 +158,7 @@ export default function FullHouseSection({
               <p
                 key={i}
                 data-fh-para
-                className="text-[#737373] text-base md:text-lg leading-relaxed font-light md:font-normal"
+                className="text-[#FFFFFF] text-base md:text-lg leading-relaxed font-light md:font-normal"
               >
                 {text}
               </p>
