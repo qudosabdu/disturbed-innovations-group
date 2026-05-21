@@ -55,25 +55,37 @@ const projects = [
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function RecentWorkCarousel() {
-  const [current, setCurrent] = useState(4);
+  const [current, setCurrent] = useState(0);
+  const [fade, setFade] = useState(true);
 
-  // autoplay
+  // AUTOPLAY
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % projects.length);
+      handleSlideChange((current + 1) % projects.length);
     }, 5000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [current]);
+
+  // FADE ANIMATION
+  const handleSlideChange = (index) => {
+    setFade(false);
+
+    setTimeout(() => {
+      setCurrent(index);
+      setFade(true);
+    }, 250);
+  };
 
   const activeProject = projects[current];
+
+  const pad = (num) => String(num).padStart(2, "0");
 
   return (
     <section
       style={{
         width: "100%",
-        // background: "#f3f3f3",
-        padding: "24px",
+        padding: "24px 16px",
         fontFamily: "'DM Sans', sans-serif",
       }}
     >
@@ -84,13 +96,14 @@ export default function RecentWorkCarousel() {
           justifyContent: "space-between",
           alignItems: "center",
           marginBottom: "18px",
-          paddingInline: "4px",
+          gap: "12px",
+          flexWrap: "wrap",
         }}
       >
         {/* LEFT */}
         <span
           style={{
-            fontSize: "14px",
+            fontSize: "13px",
             letterSpacing: "0.22em",
             color: "#6b6b6b",
             fontWeight: 500,
@@ -102,7 +115,7 @@ export default function RecentWorkCarousel() {
         {/* RIGHT */}
         <span
           style={{
-            fontSize: "14px",
+            fontSize: "13px",
             letterSpacing: "0.14em",
             color: "#6b6b6b",
             fontWeight: 500,
@@ -122,20 +135,29 @@ export default function RecentWorkCarousel() {
           overflow: "hidden",
           background: "#111",
         }}
+        className="recent-carousel"
       >
         {/* IMAGE */}
-        <Image
-          src={activeProject.image}
-          alt={activeProject.title}
-          fill
-          priority
-          quality={85}
-          sizes="100vw"
+        <div
           style={{
-            objectFit: "cover",
-            transition: "all 0.7s ease",
+            position: "absolute",
+            inset: 0,
+            opacity: fade ? 1 : 0,
+            transition: "opacity 0.6s ease",
           }}
-        />
+        >
+          <Image
+            src={activeProject.image}
+            alt={activeProject.title}
+            fill
+            priority
+            quality={90}
+            sizes="100vw"
+            style={{
+              objectFit: "cover",
+            }}
+          />
+        </div>
 
         {/* OVERLAY */}
         <div
@@ -154,6 +176,7 @@ export default function RecentWorkCarousel() {
             position: "absolute",
             bottom: "38px",
             left: "38px",
+            right: "38px",
             zIndex: 2,
             display: "flex",
             flexDirection: "column",
@@ -162,7 +185,7 @@ export default function RecentWorkCarousel() {
         >
           <span
             style={{
-              fontSize: "14px",
+              fontSize: "13px",
               letterSpacing: "0.24em",
               color: "rgba(255,255,255,0.75)",
               fontWeight: 500,
@@ -175,10 +198,11 @@ export default function RecentWorkCarousel() {
             style={{
               margin: 0,
               color: "#fff",
-              fontSize: "clamp(28px, 3vw, 28px)",
-              fontWeight: 500,
+              fontSize: "clamp(28px, 5vw, 36px)",
+              fontWeight: 400,
               letterSpacing: "-0.03em",
               lineHeight: 1.1,
+              maxWidth: "700px",
             }}
           >
             {activeProject.title}
@@ -200,9 +224,9 @@ export default function RecentWorkCarousel() {
           {projects.map((_, index) => (
             <button
               key={index}
-              onClick={() => setCurrent(index)}
+              onClick={() => handleSlideChange(index)}
               style={{
-                width: current === index ? "28px" : "8px",
+                width: current === index ? "30px" : "8px",
                 height: "8px",
                 borderRadius: "999px",
                 border: "none",
@@ -217,6 +241,29 @@ export default function RecentWorkCarousel() {
           ))}
         </div>
       </div>
+
+      {/* RESPONSIVE */}
+      <style jsx>{`
+        @media (max-width: 1024px) {
+          .recent-carousel {
+            height: 580px !important;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .recent-carousel {
+            height: 460px !important;
+            border-radius: 20px !important;
+          }
+        }
+
+        @media (max-width: 540px) {
+          .recent-carousel {
+            height: 380px !important;
+            border-radius: 18px !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }
