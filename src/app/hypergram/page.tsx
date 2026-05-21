@@ -22,8 +22,9 @@ const assets = {
     Assets.HypergramAmazon.src,
     Assets.HypergramDSC00755.src,
     Assets.HypergramFrame508.src,
-    Assets.HypergramPepsiMax.src,
-    Assets.HypergramUEFA.src
+    Assets.PepsiCo.src,
+    Assets.UEFA.src,
+    Assets.Spaceman.src
   ],
   applications: [
     Assets.Mobile1.src,

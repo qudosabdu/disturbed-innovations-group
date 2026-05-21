@@ -20,7 +20,7 @@ const assets = {
     hologram: Assets.HyperTouchTechnology,
     gallery: [
         Assets.HypertouchGallery1,
-        Assets.HypertouchGallery2,
+        Assets.Spaceman,
         Assets.HypertouchGallery3,
     ],
     applications: [

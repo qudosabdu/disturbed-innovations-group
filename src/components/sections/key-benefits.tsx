@@ -155,14 +155,14 @@ export default function KeyBenefits() {
               {/* Back phone */}
               <div ref={backPhoneRef} className="relative z-10 lg:translate-y-24 will-change-transform">
                 <IPhoneMockup
-                  src={Assets.Mobile2}
+                  src={Assets.HypergramDreamies}
                   alt="Santa hologram activation at Kings Cross"
                 />
               </div>
               {/* Front phone */}
               <div ref={frontPhoneRef} className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-300 lg:translate-y-36 will-change-transform">
                 <IPhoneMockup
-                  src={Assets.Mobile1}
+                  src={Assets.Nespresso}
                   alt="Luxury watch hologram display"
                 />
               </div>
