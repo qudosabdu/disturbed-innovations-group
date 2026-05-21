@@ -385,7 +385,7 @@ export default function StudioPage() {
 
         <div ref={heroRef} className="max-w-3xl mx-auto relative z-10">
           <span data-hero-item className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em] opacity-0">DIG STUDIO</span>
-          <h1 data-hero-item className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight opacity-0">
+          <h1 data-hero-item className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight">
             Creative Studio
           </h1>
           <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-xl mx-auto mb-4 leading-relaxed opacity-0">
@@ -396,7 +396,7 @@ export default function StudioPage() {
               href="/contact"
               className=" text-[#141414] px-6 md:px-8 py-2.5 md:py-3.5 border border-[#14141433] rounded-full text-xs md:text-[15px] font-normal hover:bg-[#141414] hover:text-white transition-colors"
             >
-              Start a Project
+              Start A Project
             </a>
             <a
               href="/projects"
@@ -440,13 +440,10 @@ export default function StudioPage() {
       <section className="py-10 md:py-20 px-6 md:px-12 lg:px-32">
         <div ref={showcaseRef} className="max-w-7xl mx-auto">
           <div data-svc-header className="text-center mb-16">
-            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">CREATIVE PRODUCTION</span>
-            <h2 data-svc-heading className="text-[#141414] mb-4 font-light text-xl md:text-5xl lg:text-5xl">Built For Every Screen. And Beyond Them.</h2>
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-4xl mx-auto mb-4">
+            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">CREATIVE PRODUCTION</span>
+            <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto">Built For Every Screen. And Beyond Them.</h2>
+            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-4">
               DIG Studio develops creative that is purpose-built for the environment it lives in. Whether the campaign appears in a shopping mall, train station, retail space, live event, public activation, digital billboard or social feed, we create immersive content designed to stop audiences in their tracks.
-            </p>
-
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-4xl mx-auto">
               We are format-agnostic, production-led and engineered for real-world impact — combining creative direction, 3D production, motion design and technical delivery into one end-to-end studio workflow.
             </p>
           </div>
@@ -481,9 +478,9 @@ export default function StudioPage() {
       <section ref={servicesRef} className="py-10 md:py-24 px-6 md:px-12 lg:px-32 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         <div className="max-w-7xl mx-auto">
           <div data-svc-header className="text-center mb-8">
-            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">STUDIO WORKFLOW</span>
-            <h2 data-svc-heading className="text-[#141414] mb-4 font-light text-xl md:text-5xl lg:text-6xl">Creative & Technical Production</h2>
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-8">
+            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">STUDIO WORKFLOW</span>
+            <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-6xl">Creative & Technical Production</h2>
+            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-16">
               Our studio combines creative direction with advanced cinematic and real-time production workflows to develop deployment-ready content for modern digital environments.
             </p>
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] block tracking-[0.2em]">PRODUCTION CAPABILITIES</span>
@@ -502,11 +499,11 @@ export default function StudioPage() {
 
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <div data-caps-header>
-            <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block tracking-[0.2em]">FORMATS WE CREATE FOR</span>
-            <h2 data-caps-heading className="text-[#141414] mb-4  text-2xl md:text-5xl lg:text-6xl font-light">Format-Agnostic Creative Production</h2>
-            <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 md:mb-16 block tracking-[0.2em]">We create immersive content for:</span>
+            <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block ">FORMATS WE CREATE FOR</span>
+            <h2 data-caps-heading className="text-[#141414] mb-2 text-2xl md:text-5xl lg:text-6xl font-normal">Format-Agnostic Creative Production</h2>
+            <span data-caps-label className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">We create immersive content for:</span>
           </div>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap justify-center gap-4 text-[#737373] text-sm md:text-[17px] font-normal mt-8 md:mt-12 mb-2">
 
             {capabilities.map((cap) => (
               <span
@@ -531,13 +528,13 @@ export default function StudioPage() {
         <GradientBackground />
         <div className="max-w-7xl mx-auto relative z-10">
           <div data-proc-header className="text-center mb-16">
-            <span className="label-caps text-white font-medium text-xs md:text-[13px] mb-4 block tracking-widest">REAL-WORLD ENGINEERING</span>
-            <h2 className="text-white font-light text-2xl md:text-4xl lg:text-5xl mb-4">Engineered For Real-World Environments</h2>
+            <span className="label-caps text-white font-medium text-xs md:text-[13px] mb-2 block tracking-widest">REAL-WORLD ENGINEERING</span>
+            <h2 className="text-white font-normal text-2xl md:text-4xl lg:text-5xl mb-4 max-w-2xl mx-auto">Engineered For Real-World Environments</h2>
             <div className="mb-16">
-              <p data-svc-para className="text-white/50 text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-4">
+              <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-3/5 mx-auto mb-4">
                 Immersive digital content requires more than great visuals. It must be designed around how people actually experience it — viewing distance, audience movement, dwell time, scale, lighting, screen architecture and the physical environment around it.
               </p>
-              <p data-svc-para className="text-white/50 text-sm md:text-[17px] font-normal max-w-3xl mx-auto">
+              <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-3/5 mx-auto">
                 Every piece of content we create is built with the final display environment in mind, ensuring it feels native to the space and delivers maximum impact.
               </p>
             </div>
@@ -554,7 +551,7 @@ export default function StudioPage() {
 
                 <div
                   data-proc-num
-                  className="text-2xl md:text-5xl font-light text-white/50 mb-4 tracking-tight"
+                  className="text-2xl md:text-5xl font-normal text-white/50 mb-2 tracking-tight"
                 >
                   {step.number}
                 </div>
@@ -566,7 +563,7 @@ export default function StudioPage() {
                   {step.title}
                 </h4>
 
-                <div className="min-h-22.5 md:min-h-30">
+                <div className="min-h-22.5 md:min-h-15">
                   <p
                     data-proc-desc
                     className="text-white/50 text-xs md:text-sm font-normal leading-relaxed"
@@ -578,7 +575,7 @@ export default function StudioPage() {
                 {/* IMAGE */}
                 <div
                   data-proc-image
-                  className="relative w-full h-32 md:h-40 overflow-hidden rounded-sm mt-3"
+                  className="relative w-full h-32 md:h-40 overflow-hidden rounded-sm mt-1"
                 >
                   <Image
                     src={step.image}
