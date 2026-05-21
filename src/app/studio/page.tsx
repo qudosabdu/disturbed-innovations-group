@@ -42,6 +42,80 @@ export default function StudioPage() {
         // Showcase grid — animations removed; retain simple CSS hover effects
         // Hover interactions are handled via CSS `group-hover` on image elements.
         // Services section — per-element scrub animations
+
+        // Showcase section text animation
+        if (showcaseRef.current) {
+          const showcaseLabel = showcaseRef.current.querySelector(
+            '[data-svc-label]'
+          );
+
+          const showcaseHeading = showcaseRef.current.querySelector(
+            '[data-svc-heading]'
+          );
+
+          const showcaseParas = showcaseRef.current.querySelectorAll(
+            '[data-svc-para]'
+          );
+
+          g.set(showcaseLabel, {
+            y: 35,
+            autoAlpha: 0,
+          });
+
+          g.set(showcaseHeading, {
+            y: 55,
+            autoAlpha: 0,
+            filter: 'blur(10px)',
+          });
+
+          g.set(showcaseParas, {
+            y: 30,
+            autoAlpha: 0,
+          });
+
+          const showcaseTl = g.timeline({
+            scrollTrigger: {
+              trigger: showcaseRef.current,
+              start: 'top 82%',
+              toggleActions: 'play none none none',
+            },
+          });
+
+          showcaseTl.to(
+            showcaseLabel,
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.7,
+              ease: 'power2.out',
+            },
+            0
+          );
+
+          showcaseTl.to(
+            showcaseHeading,
+            {
+              y: 0,
+              autoAlpha: 1,
+              filter: 'blur(0px)',
+              duration: 1,
+              ease: 'power3.out',
+            },
+            0.15
+          );
+
+          showcaseTl.to(
+            showcaseParas,
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 0.8,
+              stagger: 0.18,
+              ease: 'power2.out',
+            },
+            0.35
+          );
+        }
         if (servicesRef.current) {
           const svcLabel = servicesRef.current.querySelector('[data-svc-label]');
           const svcHeading = servicesRef.current.querySelector('[data-svc-heading]');
@@ -119,28 +193,139 @@ export default function StudioPage() {
         }
         // Process steps — animate header then reveal each step in sequence
         if (processRef.current) {
-          const headerLabel = processRef.current.querySelector('[data-proc-header] .label-caps');
-          const headerTitle = processRef.current.querySelector('[data-proc-header] h2');
-          const steps = Array.from(processRef.current.querySelectorAll('[data-proc-step]')) as Element[];
+          const headerLabel = processRef.current.querySelector(
+            '[data-proc-header] .label-caps'
+          );
 
-          const nums = steps.map((s) => s.querySelector('[data-proc-num]'));
-          const titles = steps.map((s) => s.querySelector('[data-proc-title]'));
-          const descs = steps.map((s) => s.querySelector('[data-proc-desc]'));
+          const headerTitle = processRef.current.querySelector(
+            '[data-proc-header] h2'
+          );
 
-          g.set([headerLabel, headerTitle, ...nums, ...titles, ...descs], { autoAlpha: 0, y: 24 });
-          g.set(headerTitle, { filter: 'blur(8px)', scale: 0.98 });
+          const steps = Array.from(
+            processRef.current.querySelectorAll('[data-proc-step]')
+          ) as Element[];
 
-          const procTl = g.timeline({
-            scrollTrigger: { trigger: processRef.current, start: 'top 78%', toggleActions: 'play none none none' },
+          const nums = steps.map((s) =>
+            s.querySelector('[data-proc-num]')
+          );
+
+          const titles = steps.map((s) =>
+            s.querySelector('[data-proc-title]')
+          );
+
+          const descs = steps.map((s) =>
+            s.querySelector('[data-proc-desc]')
+          );
+
+          const images = steps.map((s) =>
+            s.querySelector('[data-proc-image]')
+          );
+
+          // INITIAL STATES
+          g.set(
+            [headerLabel, headerTitle, ...nums, ...titles, ...descs],
+            {
+              autoAlpha: 0,
+              y: 24,
+            }
+          );
+
+          g.set(headerTitle, {
+            filter: 'blur(8px)',
+            scale: 0.98,
           });
 
-          procTl.to(headerLabel, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0);
-          procTl.to(headerTitle, { autoAlpha: 1, y: 0, filter: 'blur(0px)', scale: 1, duration: 0.8, ease: 'power3.out' }, 0.05);
+          // IMAGE INITIAL STATE
+          g.set(images, {
+            autoAlpha: 0,
+            x: -80,
+            scale: 0.95,
+          });
 
-          // Reveal numbers, titles, descriptions in sequence with slight overlap
-          procTl.to(nums, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.5, ease: 'power2.out' }, 0.4);
-          procTl.to(titles, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.5, ease: 'power3.out' }, 0.5);
-          procTl.to(descs, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.5, ease: 'power2.out' }, 0.65);
+          const procTl = g.timeline({
+            scrollTrigger: {
+              trigger: processRef.current,
+              start: 'top 78%',
+              toggleActions: 'play none none none',
+            },
+          });
+
+          // HEADER
+          procTl.to(
+            headerLabel,
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.5,
+              ease: 'power2.out',
+            },
+            0
+          );
+
+          procTl.to(
+            headerTitle,
+            {
+              autoAlpha: 1,
+              y: 0,
+              filter: 'blur(0px)',
+              scale: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+            },
+            0.05
+          );
+
+          // NUMBERS
+          procTl.to(
+            nums,
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.45,
+              stagger: 0.5,
+              ease: 'power2.out',
+            },
+            0.4
+          );
+
+          // TITLES
+          procTl.to(
+            titles,
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.5,
+              ease: 'power3.out',
+            },
+            0.5
+          );
+
+          // DESCRIPTIONS
+          procTl.to(
+            descs,
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.5,
+              stagger: 0.5,
+              ease: 'power2.out',
+            },
+            0.65
+          );
+
+          procTl.to(
+            images,
+            {
+              autoAlpha: 1,
+              x: 0,
+              scale: 1,
+              duration: 0.8,
+              stagger: 0.25,
+              ease: 'power3.out',
+            },
+            0.9
+          );
         }
         // Video section animations removed — video renders statically
       });
@@ -360,31 +545,49 @@ export default function StudioPage() {
 
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-start">
             {processSteps.map((step, i) => (
-              <div key={step.number} data-proc-step className="relative">
+              <div key={step.number} data-proc-step className="relative flex flex-col">
                 {i > 0 && (
                   <div className="hidden md:block absolute -left-16 top-6 w-8 h-px bg-[#E6E6E6]" />
                 )}
-                <div data-proc-num className="text-2xl md:text-5xl font-light text-white/50 mb-4 tracking-tight">
+
+                <div
+                  data-proc-num
+                  className="text-2xl md:text-5xl font-light text-white/50 mb-4 tracking-tight"
+                >
                   {step.number}
                 </div>
-                <h4 data-proc-title className="text-white text-base md:text-lg font-medium mb-2">{step.title}</h4>
-                <p data-proc-desc className="text-white/50 text-xs md:text-sm font-normal leading-relaxed">
-                  {step.description}
-                </p>
 
-                <div className="relative w-full h-32 overflow-hidden rounded-sm mt-3">
-                  <div className="relative w-full h-40 overflow-hidden rounded-sm">
-                    <Image
-                      src={step.image}
-                      alt={step.title}
-                      fill
-                      sizes="(max-width: 768px) 50vw, 25vw"
-                      quality={85}
-                      className="object-cover transition-transform duration-700 hover:scale-105"
-                    />
-                  </div>
+                <h4
+                  data-proc-title
+                  className="text-white text-base md:text-lg font-medium mb-2"
+                >
+                  {step.title}
+                </h4>
+
+                <div className="min-h-22.5 md:min-h-30">
+                  <p
+                    data-proc-desc
+                    className="text-white/50 text-xs md:text-sm font-normal leading-relaxed"
+                  >
+                    {step.description}
+                  </p>
+                </div>
+
+                {/* IMAGE */}
+                <div
+                  data-proc-image
+                  className="relative w-full h-32 md:h-40 overflow-hidden rounded-sm mt-3"
+                >
+                  <Image
+                    src={step.image}
+                    alt={step.title}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    quality={85}
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                  />
                 </div>
               </div>
             ))}
