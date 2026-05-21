@@ -161,6 +161,8 @@ import Vodafone from "@/assets/images/new-gallery/Vodafone.jpeg";
 import PepsiCo from "@/assets/images/new-gallery/PepsiCo.jpg";
 import L_Oreal from "@/assets/images/new-gallery/L'Oreal.png";
 import United_Airlines from "@/assets/images/new-gallery/United_Airlines.jpg";
+import Spaceman from "@/assets/images/new-gallery/Spaceman.png";
+
 
 
 const Assets = {
@@ -324,6 +326,7 @@ const Assets = {
   PepsiCo: PepsiCo,
   L_Oreal: L_Oreal,
   UnitedAirlinesReal: United_Airlines,
+  Spaceman:Spaceman
 
 
 

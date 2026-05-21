@@ -95,7 +95,7 @@ const BrandServicesSection = () => {
                     aspectRatio: '1 / 1',
                   }}
                 >
-                  <div data-svc-card-img className="absolute inset-0 will-change-transform" style={{ backgroundImage: `url(${Assets.Hyper1.src})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
+                  <div data-svc-card-img className="absolute inset-0 will-change-transform" style={{ backgroundImage: `url(${Assets.Spaceman.src})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
                   <div
                     className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
                     style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}

@@ -7,48 +7,48 @@ import Assets from "@/lib/assests";
 const projects = [
   {
     id: 1,
-    category: "INTERACTIVE RETAIL",
-    title: "Gesture-Controlled Beauty Wall",
+    category: "HyperGram",
+    title: "Dreamies · Train Station Activation",
     image:Assets.HypergramDreamies,
   },
   {
     id: 2,
-    category: "DIGITAL EXPERIENCE",
-    title: "Immersive Projection Mapping",
+    category: "Anamorphic DOOH",
+    title: "Large-Format Sport Campaign",
     image: Assets.AnamorphicFootball, },
   {
     id: 3,
-    category: "LIVE VISUALS",
-    title: "Anamorphic LED Installation",
+    category: "Experiential Installation",
+    title: "Bayer Bepanthen · Interactive Activation",
     image: Assets.ExperientialWheel,
   },
   {
     id: 4,
-    category: "AR ACTIVATION",
-    title: "Retail AR Product Experience",
+    category: "HyperGram",
+    title: "Capri Sun · 3D Holographic Campaign",
     image: Assets.CapriSun3DHolographicCampaign, },
   {
     id: 5,
-    category: "EXPERIENTIAL",
-    title: "Interactive Fashion Installation",
+    category: "Interactive Retail",
+    title: "Gesture-Controlled Beauty Wall",
     image: Assets.CampaignStrategyRollout,
   },
   {
     id: 6,
-    category: "MULTI SCREEN",
-    title: "Realtime Motion Environment",
+    category: "Visual Effects",
+    title: "Pepsi · Cinematic Brand Spot",
     image: Assets.ProductVisualisationRendering, },
   {
     id: 7,
-    category: "RETAIL MEDIA",
-    title: "Luxury Beauty Experience",
+    category: "Simulation & CGI",
+    title: "Red Bull · Liquid Dynamics",
     image: 
     Assets.InteractiveWebExperiences,
  },
   {
     id: 8,
-    category: "SOCIAL CONTENT",
-    title: "Digital Product Showcase",
+    category: "CGI World-Building",
+    title: "Red Bull · F1 Environment",
     image: Assets.CGIWorldBuilding, },
 ];
 
