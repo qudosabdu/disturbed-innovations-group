@@ -205,14 +205,15 @@ export default function HyperGramPage() {
               <span data-tech-label className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
                 TECHNOLOGY
               </span>
-              {/* <h2 data-tech-heading className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
-                8K Ultra-HD <br className="hidden lg:block" />
-                Holographic <br className="hidden lg:block" />
-                Displays
-              </h2> */}
+              <h2 data-tech-heading className="text-2xl text-[#141414] md:text-3xl font-light leading-[1.15] tracking-tight mb-4">
+                HyperGram delivers  <br className="hidden lg:block" />
+                immersive 360° <br className="hidden lg:block" />
+                {/* Displays */}
+                 Holographic experiences 
+              </h2>
               
               <p data-tech-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-8 max-w-md">
-                HyperGram delivers immersive 360° holographic experiences designed to stop audiences in their tracks. Using advanced floating 3D visual technology, HyperGram creates high impact real world moments that appear to exist in mid air, without the need for screens, glass, or headsets.
+               designed to stop audiences in their tracks. Using advanced floating 3D visual technology, HyperGram creates high impact real world moments that appear to exist in mid air, without the need for screens, glass, or headsets.
                 Built for flexibility, HyperGram can be adapted for a wide range of environments, from retail and public spaces to live events, music experiences, and bespoke brand activations. <br />
                 
               </p>
