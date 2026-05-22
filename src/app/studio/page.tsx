@@ -19,8 +19,8 @@ import Image from "next/image";
 export default function StudioPage() {
 
   const rows = [
-    capabilities.slice(0, 4),   // Row 1 → 4
-    capabilities.slice(4, 9),   // Row 2 → 5
+    capabilities.slice(0, 6),   // Row 1 → 4
+    capabilities.slice(6, 10),   // Row 2 → 5
     capabilities.slice(9, 11),  // Row 3 → 2
   ];
 
@@ -515,7 +515,7 @@ export default function StudioPage() {
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <div data-caps-header>
             <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block ">FORMATS WE CREATE FOR</span>
-            <h2 data-caps-heading className="text-[#141414]  mb-2 text-2xl md:text-5xl lg:text-6xl font-normal max-w-7xl max-auto whitespace-nowrap">Format-Agnostic Creative Production</h2>
+            <h2 data-caps-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xlmax-w-7xl max-auto whitespace-nowrap">Format-Agnostic Creative Production</h2>
             <span data-caps-label className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">We create immersive content for:</span>
           </div>
           <div className="text-[#737373] text-sm md:text-[15px] font-light mt-8 md:mt-12 mb-2 text-center flex flex-col gap-4">
