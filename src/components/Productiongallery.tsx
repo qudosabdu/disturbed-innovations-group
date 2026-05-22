@@ -176,10 +176,10 @@ export default function ProductionGallery() {
           return (
             <div
               key={rowIdx}
-              style={{ display: "flex", height: "300px", gap: "8px" }}
+              style={{ display: "flex", height: "260px", gap: "8px" }}
             >
               {pair.map((item, colIdx) => {
-                const isLarge = largeOnLeft ? colIdx === 0 : colIdx === 1;
+                const isLarge = largeOnLeft ? colIdx === 1 : colIdx === 0;
                 return (
                   <GalleryCard
                     key={item.id}
