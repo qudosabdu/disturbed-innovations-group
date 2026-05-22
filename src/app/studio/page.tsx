@@ -458,39 +458,39 @@ export default function StudioPage() {
 
 
           <div className="grid md:grid-cols-3 gap-6">
-  {showcaseItems.map((item) => (
-    <div
-      key={item.title}
-      data-showcase-card
-      className="
+            {showcaseItems.map((item) => (
+              <div
+                key={item.title}
+                data-showcase-card
+                className="
         group relative overflow-hidden will-change-transform 
         w-full h-[180px] sm:h-[180px] md:h-[180px] lg:h-[200px] xl:h-[340px]
         rounded-2xl
       "
-    >
-      <img
-        data-sc-img
-        src={item.image}
-        alt={item.title}
-        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
+              >
+                <img
+                  data-sc-img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
-      <div className="absolute bottom-6 left-6">
-        <span
-          data-sc-subtitle
-          className="text-sm text-[#737373] font-normal block mb-1"
-        >
-          {item.subtitle}
-        </span>
-        <p data-sc-title className="text-white text-sm md:text-xl font-medium">
-          {item.title}
-        </p>
-      </div>
-    </div>
-  ))}
-</div>
+                <div className="absolute bottom-6 left-6">
+                  <span
+                    data-sc-subtitle
+                    className="text-sm text-[#737373] font-normal block mb-1"
+                  >
+                    {item.subtitle}
+                  </span>
+                  <p data-sc-title className="text-white text-sm md:text-xl font-medium">
+                    {item.title}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -500,7 +500,7 @@ export default function StudioPage() {
           <div data-svc-header className="text-center mb-8">
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">STUDIO WORKFLOW</span>
             <h2 data-svc-heading className="text-[#141414] z-50 text-3xl md:text-4xl lg:text-6xl font-light mb-4">Creative & Technical Production</h2>
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-16">
+            <p data-svc-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal max-w-3xl mx-auto mb-16">
               Our studio combines creative direction with advanced cinematic and real-time production workflows to develop deployment-ready content for modern digital environments.
             </p>
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] block tracking-[0.2em]">PRODUCTION CAPABILITIES</span>
@@ -622,11 +622,11 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <Footer 
+      <Footer
         ctaHeading="If You Can Imagine It, We Can Build It."
         ctaPara="Whether you have a campaign brief, a media placement, a launch moment or simply an ambition to create something impossible to ignore, DIG Studio can help shape the idea, visualise the experience and produce the final creative from concept to deployment."
         ctaBtnText="Start A Project"
-       />
+      />
     </main>
   );
 }
