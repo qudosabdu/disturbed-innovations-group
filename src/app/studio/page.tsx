@@ -18,6 +18,12 @@ import Image from "next/image";
 
 export default function StudioPage() {
 
+  const rows = [
+    capabilities.slice(0, 4),   // Row 1 → 4
+    capabilities.slice(4, 9),   // Row 2 → 5
+    capabilities.slice(9, 11),  // Row 3 → 2
+  ];
+
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const videoSectionRef = useRef<HTMLElement>(null);
@@ -505,17 +511,27 @@ export default function StudioPage() {
             <h2 data-caps-heading className="text-[#141414]  mb-2 text-2xl md:text-5xl lg:text-6xl font-normal ">Format-Agnostic Creative Production</h2>
             <span data-caps-label className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">We create immersive content for:</span>
           </div>
-          <div className="flex flex-wrap justify-center gap-4 text-[#737373] text-sm md:text-[17px] font-normal mt-8 md:mt-12 mb-2">
+          <div className="text-[#737373] text-sm md:text-[15px] font-light mt-8 md:mt-12 mb-2 text-center flex flex-col gap-4">
 
-            {capabilities.map((cap) => (
-              <span
-                key={cap}
-                data-cap-tag
-                className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414] px-4 md:px-6 py-2 md:py-3 rounded-xl md:rounded-2xl text-sm font-normal md:font-medium flex items-center justify-center min-w-30 md:min-w-55"
+            {rows.map((group, index) => (
+              <div
+                key={index}
+                className="flex justify-center gap-2 flex-nowrap"
               >
-                {cap}
-              </span>
+                {group.map((cap) => (
+                  <span
+                    key={cap}
+                    data-cap-tag
+                    className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414]
+          px-2 md:px-1 py-2 md:py-3 rounded-xl md:rounded-2xl
+          text-sm font-light md:font-normal min-w-30 md:min-w-56"
+                  >
+                    {cap}
+                  </span>
+                ))}
+              </div>
             ))}
+
           </div>
         </div>
 

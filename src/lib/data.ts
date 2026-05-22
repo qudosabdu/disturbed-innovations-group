@@ -71,7 +71,7 @@ export const categories = ["All", "HyperGram", "HyperTouch", "Bespoke Creations"
 export const projects = [
   {
     title: "UEFA Women's Euros",
-    slug: "uefa-womens-euros",
+    // slug: "uefa-womens-euros",
     description:
       "Delivering immersive brand activations across 10+ stadiums, reaching over 500,000 attendees.",
     image: Assets.UEFA,
@@ -109,7 +109,7 @@ export const projects = [
   },
   {
     title: "WWE 02 Arena",
-    slug: "wwe-money-in-the-bank",
+    // slug: "wwe-money-in-the-bank",
     description:
       "Transforming fan experiences with holographic championship displays",
     image: Assets.WWE_Live,
@@ -125,7 +125,7 @@ export const projects = [
   },
   {
     title: "Bahamas Tourism Board",
-    slug: "bahamas-tourism-board",
+    // slug: "bahamas-tourism-board",
     description: "Industry-first HyperGram experience in London",
     image: Assets.AirFrance,
     tags: ["Holographic", "3D Display", "London"],
