@@ -391,10 +391,10 @@ export default function StudioPage() {
 
         <div ref={heroRef} className="max-w-3xl mx-auto relative z-10">
           <span data-hero-item className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em] opacity-0">DIG STUDIO</span>
-          <h1 data-hero-item className="text-[#141414] mb-4 font-normal text-3xl md:text-4xl lg:text-6xl leading-tight">
+          <h1 data-hero-item className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight">
             Creative Studio
           </h1>
-          <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-xl mx-auto mb-4 leading-relaxed">
+          <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-[580] mx-auto mb-4 leading-relaxed">
             We concept, design and produce immersive brand experiences across modern digital media environments — from HyperGram and anamorphic DOOH to AR, projection mapping, interactive installations, social-first content and large-format digital displays.
           </p>
           <div data-hero-item className="flex items-center justify-center gap-4 opacity-0">
@@ -448,37 +448,49 @@ export default function StudioPage() {
           <div data-svc-header className="text-center mb-16 max-w-[810px] mx-auto">
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">CREATIVE PRODUCTION</span>
             <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto leading-tight">Built For Every Screen. And Beyond Them.</h2>
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal leading-relaxed mb-4">
+            <p data-svc-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal max-w-[890px] mx-auto mb-4 leading-tight nowrap">
               DIG Studio develops creative that is purpose-built for the environment it lives in. Whether the campaign appears in a shopping mall, train station, retail space, live event, public activation, digital billboard or social feed, we create immersive content designed to stop audiences in their tracks.
             </p>
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-[830px] mx-auto mb-4 leading-tight">
+            <p data-svc-para className="text-[#737373] text-sm md:text-lg font-normal max-w-[830px] mx-auto mb-4 leading-tight">
               We are format-agnostic, production-led and engineered for real-world impact — combining creative direction, 3D production, motion design and technical delivery into one end-to-end studio workflow.
             </p>
           </div>
 
 
           <div className="grid md:grid-cols-3 gap-6">
-            {showcaseItems.map((item) => (
-              <div
-                key={item.title}
-                data-showcase-card
-                className="group relative overflow-hidden will-change-transform"
-                style={{ width: '100%', height: '179px', borderRadius: '16px' }}
-              >
-                <img
-                  data-sc-img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                <div className="absolute bottom-6 left-6">
-                  <span data-sc-subtitle className="text-sm text-[#737373] font-normal text-start block mb-1">{item.subtitle}</span>
-                  <p data-sc-title className="text-white text-sm md:text-xl font-medium">{item.title}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+  {showcaseItems.map((item) => (
+    <div
+      key={item.title}
+      data-showcase-card
+      className="
+        group relative overflow-hidden will-change-transform 
+        w-full h-[180px] sm:h-[180px] md:h-[180px] lg:h-[200px] xl:h-[340px]
+        rounded-2xl
+      "
+    >
+      <img
+        data-sc-img
+        src={item.image}
+        alt={item.title}
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+
+      <div className="absolute bottom-6 left-6">
+        <span
+          data-sc-subtitle
+          className="text-sm text-[#737373] font-normal block mb-1"
+        >
+          {item.subtitle}
+        </span>
+        <p data-sc-title className="text-white text-sm md:text-xl font-medium">
+          {item.title}
+        </p>
+      </div>
+    </div>
+  ))}
+</div>
         </div>
       </section>
 
@@ -487,7 +499,7 @@ export default function StudioPage() {
         <div className="max-w-7xl mx-auto">
           <div data-svc-header className="text-center mb-8">
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">STUDIO WORKFLOW</span>
-            <h2 data-svc-heading className="text-[#141414] mb-4 font-light text-xl md:text-5xl lg:text-6xl">Creative & Technical Production</h2>
+            <h2 data-svc-heading className="text-[#141414] z-50 text-3xl md:text-4xl lg:text-6xl font-light mb-4">Creative & Technical Production</h2>
             <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-16">
               Our studio combines creative direction with advanced cinematic and real-time production workflows to develop deployment-ready content for modern digital environments.
             </p>
