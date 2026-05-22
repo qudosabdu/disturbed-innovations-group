@@ -233,7 +233,7 @@ const Philosophy = () => {
                   <div className="w-[40px] h-[40px] rounded-full bg-[#383838] flex items-center justify-center mb-8 border border-white/10">
                     <span data-phil-icon className="contents">{card.icon}</span>
                   </div>
-                  <h3 data-phil-title className="text-lg font-normal text-white mb-3">{card.title}</h3>
+                  <h3 data-phil-title className="text-lg font-normal text-white mb-3 max-w-[230px] max-w-auto">{card.title}</h3>
                   <p data-phil-desc className="text-sm font-light text-[#FFFFFF99] leading-[1.6]">{card.description}</p>
                 </div>
               ))}

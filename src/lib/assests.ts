@@ -152,6 +152,7 @@ import Architecture from "@/assets/images/product-gallery/04_architecture.jpg";
 
 
 import Air_France from "@/assets/images/new-gallery/Air_France.jpg";
+import Air_France_Copy from "@/assets/images/new-gallery/Air_France_Copy.jpg";
 import UEFA from "@/assets/images/new-gallery/UEFA.jpeg";
 import Nescafe from "@/assets/images/new-gallery/Nescafe.jpeg";
 import Lilo_Disney from "@/assets/images/new-gallery/Lilo_(Disney).jpg";
@@ -328,7 +329,8 @@ const Assets = {
   L_Oreal: L_Oreal,
   UnitedAirlinesReal: United_Airlines,
   Spaceman:Spaceman,
-  Nespresso:Nespresso
+  Nespresso:Nespresso,
+  AirFranceCopy: Air_France_Copy,
 
 
 

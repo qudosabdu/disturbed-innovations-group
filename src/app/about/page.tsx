@@ -374,11 +374,12 @@ export default function AboutPage() {
             {/* Right side content */}
             <div data-work-rightcol className="grid gap-4 md:gap-6">
               <div data-work-text className="bg-[#ffffff]/50 border border-white/20 rounded-xl p-8">
-                <h2 data-work-heading className="text-[#141414] font-light text-sm md:text-base lg:text-xl mb-4">From ambitious ideas to flawless execution, we manage the entire journey.</h2>
+                {/* <h2 data-work-heading className="text-[#141414] font-light text-sm md:text-base lg:text-xl mb-4">From ambitious ideas to flawless execution, we manage the entire journey.</h2> */}
 
                 <p className="text-[#141414] text-sm md:text-[15px] leading-relaxed font-light mb-6">
-                  Every project starts with understanding the objective, audience, and environment before our creative and technical teams begin shaping the experience. <br />
-                  Whether built entirely in house or alongside our specialist innovation partners, we develop the right concept, technology, and execution plan to bring bold ideas to life. <br/>
+                  From ambitious ideas to flawless execution, we manage the entire journey.
+                  Every project starts with understanding the objective, audience, and environment before our creative and technical teams begin shaping the experience.
+                  Whether built entirely in house or alongside our specialist innovation partners, we develop the right concept, technology, and execution plan to bring bold ideas to life.
                   From creative development and fabrication to logistics, installation, staffing, live operations, content capture, and social amplification, DIG delivers every detail from start to finish.
                 </p>
                 <a

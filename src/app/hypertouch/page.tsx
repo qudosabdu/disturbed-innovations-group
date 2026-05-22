@@ -199,7 +199,7 @@ export default function HypertouchPage() {
                         description: "We created a HyperTouch campaign for Unilever, directly in collaboration with Cristiano Ronaldo.",
                         image: Assets.HyperTouch1,
                         tags: ["Sports", "Holographic", "Events"],
-                        href: "/projects/uefa-womens-euros",
+                        // href: "/projects/uefa-womens-euros",
 
                     },
                     {
@@ -207,14 +207,14 @@ export default function HypertouchPage() {
                         description: "The experience delivered for Mattel, in Europe, was forthe iconic ‘Barbie’ brand and their ‘Dreamhouse’ playset.",
                         image: Assets.HyperTouch2,
                         tags: ["Retail", "AR", "Global"],
-                        href: "/projects/amazon-retail",
+                        // href: "/projects/amazon-retail",
                     },
                     {
                         title: "Xiaomi",
                         description: "We worked with Xiaomi for their European launch of their new ‘Redmi Note 10’ 5G smartphone.",
                         image: Assets.HyperTouch3,
                         tags: ["Beverage", "Events", "Experiential"],
-                        href: "/projects/pepsi-campaign",
+                        // href: "/projects/pepsi-campaign",
 
                     },
                 ]}

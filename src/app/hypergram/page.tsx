@@ -27,7 +27,7 @@ const assets = {
     Assets.Spaceman.src
   ],
   applications: [
-    Assets.Mobile1.src,
+    Assets.Spaceman.src,
     Assets.Hyper1.src,
     Assets.Hyper2.src,
     Assets.Mobile2.src,
@@ -205,16 +205,21 @@ export default function HyperGramPage() {
               <span data-tech-label className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
                 TECHNOLOGY
               </span>
-              <h2 data-tech-heading className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
+              {/* <h2 data-tech-heading className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
                 8K Ultra-HD <br className="hidden lg:block" />
                 Holographic <br className="hidden lg:block" />
                 Displays
-              </h2>
-              <p data-tech-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-4 max-w-md">
+              </h2> */}
+              
+              <p data-tech-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal mb-8 max-w-md">
                 HyperGram delivers immersive 360° holographic experiences designed to stop audiences in their tracks. Using advanced floating 3D visual technology, HyperGram creates high impact real world moments that appear to exist in mid air, without the need for screens, glass, or headsets.
                 Built for flexibility, HyperGram can be adapted for a wide range of environments, from retail and public spaces to live events, music experiences, and bespoke brand activations. <br />
-                Feature points
+                
               </p>
+
+               <span data-tech-label className="label-caps text-xs md:text-sm font-semibold text-[#141414] mb-4 block capitalize">
+                Feature points
+              </span>
 
               {/* Feature Grid */}
               <div className="grid grid-cols-2 gap-x-8 gap-y-3 mb-10">
