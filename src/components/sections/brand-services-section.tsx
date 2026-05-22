@@ -126,45 +126,56 @@ const BrandServicesSection = () => {
                 </div>
 
                 {/* Hypertouch Card */}
-                <div
-                  data-svc-card
-                  className="group transform translated relative rounded-[10px] overflow-hidden cursor-pointer will-change-transform"
-                  style={{
-                    backgroundSize: 'contain',
-                    backgroundPosition: 'center',
-                    aspectRatio: '1 / 1',
-                    
-                  }}
-                >
-                  <div data-svc-card-img className="absolute inset-0 will-change-transform" style={{ backgroundImage: `url(${Assets.Hyper2.src})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
-                  <div
-                    className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                    style={{ background: ' linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}
-                  />
-                  <div
-                    className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    style={{ background: 'linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, #0d0d0d 100%)' }}
-                  />
-                  <div className="relative z-10 flex flex-col justify-end h-full p-4 md:p-6">
-                    <div data-svc-card-logo className="mb-2">
-                      <Image
-                        src={Assets.HyperTouch}
-                        alt="Hypertouch"
-                        width={140}
-                        height={28}
-                        className="object-cover w-[90px] md:w-[140px]"
-                      />
-                    </div>
-                    <div className="overflow-hidden max-h-0 opacity-0 group-hover:max-h-[80px] group-hover:opacity-100 transition-all duration-500 ease-in-out">
-                      <p className="text-[11px] md:text-[13px] font-light text-white/80 leading-[1.5] mb-2">
-                        Interactive augmented reality activations that transform brand engagement.
-                      </p>
-                    </div>
-                    <a data-svc-card-link href="/hypertouch" className="text-[11px] md:text-[13px] font-normal text-white flex items-center gap-1 hover:underline">
-                      Learn more <ArrowRight className="w-3 h-3" />
-                    </a>
-                  </div>
-                </div>
+                {/* Hypertouch Card */}
+<div
+  data-svc-card
+  className="group relative rounded-[10px] overflow-hidden cursor-pointer will-change-transform"
+  style={{
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    aspectRatio: '1 / 1',
+  }}
+>
+  <div data-svc-card-img className="absolute inset-0 will-change-transform">
+    <div style={{
+      position: 'absolute',
+      top: '-70%',       // 👈 adjust this value to move image up/down
+      left: 0,
+      right: 0,
+      bottom: '-15%',
+      backgroundImage: `url(${Assets.Hyper2.src})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    }} />
+  </div>
+  <div
+    className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
+    style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}
+  />
+  <div
+    className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+    style={{ background: 'linear-gradient(180deg, rgba(10, 10, 10, 0.55) 0%, #0d0d0d 100%)' }}
+  />
+  <div className="relative z-10 flex flex-col justify-end h-full p-4 md:p-6">
+    <div data-svc-card-logo className="mb-2">
+      <Image
+        src={Assets.HyperTouch}
+        alt="Hypertouch"
+        width={140}
+        height={28}
+        className="object-cover w-[90px] md:w-[140px]"
+      />
+    </div>
+    <div className="overflow-hidden max-h-0 opacity-0 group-hover:max-h-[80px] group-hover:opacity-100 transition-all duration-500 ease-in-out">
+      <p className="text-[11px] md:text-[13px] font-light text-white/80 leading-[1.5] mb-2">
+        Interactive augmented reality activations that transform brand engagement.
+      </p>
+    </div>
+    <a data-svc-card-link href="/hypertouch" className="text-[11px] md:text-[13px] font-normal text-white flex items-center gap-1 hover:underline">
+      Learn more <ArrowRight className="w-3 h-3" />
+    </a>
+  </div>
+</div>
               </div>
 
               {/* Bottom full-width card */}
