@@ -198,7 +198,7 @@ export default function RecentWorkCarousel() {
             style={{
               margin: 0,
               color: "#fff",
-              fontSize: "clamp(28px, 5vw, 36px)",
+              fontSize: "clamp(24px, 4vw, 18px)",
               fontWeight: 400,
               letterSpacing: "-0.03em",
               lineHeight: 1.1,

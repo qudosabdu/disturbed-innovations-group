@@ -3,22 +3,22 @@ import Image from "next/image";
 import { useState } from "react";
 
 const galleryItems = [
-  { id: 1,  title: "Creative Concept Development",       image: Assets.CreativeConceptDevelopment },
-  { id: 2,  title: "Storyboarding & Visual Planning",    image: Assets.StoryboardingVisualPlanning },
-  { id: 3,  title: "3D Modelling & Asset Development",   image: Assets.ModellingAssetDevelopment },
-  { id: 4,  title: "CGI & World Building",               image: Assets.CGIWorldBuilding },
-  { id: 5,  title: "Motion Graphics & Animation",        image: Assets.MotionGraphicsAnimation },
-  { id: 6,  title: "Visual Effects & Compositing",       image: Assets.VisualEffectsCompositing },
-  { id: 7,  title: "Brand Identity & Design Systems",    image: Assets.BrandIdentityDesignSystems },
-  { id: 8,  title: "Video Production & Direction",       image: Assets.VideoProductionDirection },
-  { id: 9,  title: "Product Visualisation & Rendering",  image: Assets.ProductVisualisationRendering },
-  { id: 10, title: "Immersive AR/VR Experiences",        image: Assets.ImmersiveARVRExperiences },
-  { id: 11, title: "Sound Design & Audio Mixing",        image: Assets.SoundDesignAudioMixing },
-  { id: 12, title: "Interactive & Web Experiences",      image: Assets.InteractiveWebExperiences },
-  { id: 13, title: "Photography & Retouching",           image: Assets.PhotographyRetouching },
-  { id: 14, title: "Social Media Content Creation",      image: Assets.SocialMediaContentCreation },
-  { id: 15, title: "Campaign Strategy & Rollout",        image: Assets.CampaignStrategyRollout },
-  { id: 16, title: "Post-Production & Colour Grading",   image: Assets.PostProductionColourGrading },
+  { id: 1, title: "Creative Concept Development", image: Assets.CreativeConceptDevelopment },
+  { id: 2, title: "Storyboarding & Visual Planning", image: Assets.StoryboardingVisualPlanning },
+  { id: 3, title: "3D Modelling & Asset Development", image: Assets.ModellingAssetDevelopment },
+  { id: 4, title: "CGI & World Building", image: Assets.CGIWorldBuilding },
+  { id: 5, title: "Product Visualisation", image: Assets.MotionGraphicsAnimation },
+  { id: 6, title: "Character Animation", image: Assets.VisualEffectsCompositing },
+  { id: 7, title: "Motion Design", image: Assets.BrandIdentityDesignSystems },
+  { id: 8, title: "3D Animation", image: Assets.VideoProductionDirection },
+  { id: 9, title: "Visual Effects", image: Assets.ProductVisualisationRendering },
+  { id: 10, title: "Compositing", image: Assets.ImmersiveARVRExperiences },
+  { id: 11, title: "Lighting & Look Development", image: Assets.SoundDesignAudioMixing },
+  { id: 12, title: "Simulation & Particle Systems", image: Assets.InteractiveWebExperiences },
+  { id: 13, title: "Environment Design", image: Assets.PhotographyRetouching },
+  { id: 14, title: "Rendering & Optimisation", image: Assets.SocialMediaContentCreation },
+  { id: 15, title: "Spatial Content Adaptation", image: Assets.CampaignStrategyRollout },
+  { id: 16, title: "Multi-Format Content Delivery ", image: Assets.PostProductionColourGrading },
 ];
 
 const pad = (n: number): string => String(n).padStart(2, "0");

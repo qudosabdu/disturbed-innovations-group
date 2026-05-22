@@ -12,8 +12,8 @@ export const showcaseItems = [
     image: Assets.ExperientialWheel.src,
   },
   {
-    title: 'Large-Format',
-    subtitle: 'Anamorphic 3D DOOH',
+    title: 'Anamorphic 3D DOOH',
+    subtitle: 'Large-Format',
     image: Assets.AnamorphicFootball.src,
   },
 ];

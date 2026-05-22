@@ -391,10 +391,10 @@ export default function StudioPage() {
 
         <div ref={heroRef} className="max-w-3xl mx-auto relative z-10">
           <span data-hero-item className="label-caps text-[#737373] text-[13px] font-medium mb-4 block tracking-[0.2em] opacity-0">DIG STUDIO</span>
-          <h1 data-hero-item className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight">
+          <h1 data-hero-item className="text-[#141414] mb-4 font-normal text-3xl md:text-4xl lg:text-6xl leading-tight">
             Creative Studio
           </h1>
-          <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-xl mx-auto mb-4 leading-relaxed opacity-0">
+          <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-xl mx-auto mb-4 leading-relaxed">
             We concept, design and produce immersive brand experiences across modern digital media environments — from HyperGram and anamorphic DOOH to AR, projection mapping, interactive installations, social-first content and large-format digital displays.
           </p>
           <div data-hero-item className="flex items-center justify-center gap-4 opacity-0">
@@ -444,11 +444,11 @@ export default function StudioPage() {
 
       {/* Showcase Grid */}
       <section className="py-10 md:py-20 px-6 md:px-12 lg:px-32">
-        <div ref={showcaseRef} className="max-w-7xl mx-auto">
-          <div data-svc-header className="text-center mb-16">
+        <div ref={showcaseRef} className="text-center mb-12 md:mb-16 ">
+          <div data-svc-header className="text-center mb-16 max-w-[810px] mx-auto">
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">CREATIVE PRODUCTION</span>
             <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto leading-tight">Built For Every Screen. And Beyond Them.</h2>
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-[810px] mx-auto mb-4  leading-tight">
+            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal leading-relaxed mb-4">
               DIG Studio develops creative that is purpose-built for the environment it lives in. Whether the campaign appears in a shopping mall, train station, retail space, live event, public activation, digital billboard or social feed, we create immersive content designed to stop audiences in their tracks.
             </p>
             <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-[830px] mx-auto mb-4 leading-tight">
@@ -463,7 +463,7 @@ export default function StudioPage() {
                 key={item.title}
                 data-showcase-card
                 className="group relative overflow-hidden will-change-transform"
-                style={{ width: '100%', height: '200px', borderRadius: '16px' }}
+                style={{ width: '100%', height: '179px', borderRadius: '16px' }}
               >
                 <img
                   data-sc-img
@@ -473,7 +473,7 @@ export default function StudioPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                 <div className="absolute bottom-6 left-6">
-                  <span data-sc-subtitle className="text-sm text-[#737373] font-normal block mb-1">{item.subtitle}</span>
+                  <span data-sc-subtitle className="text-sm text-[#737373] font-normal text-start block mb-1">{item.subtitle}</span>
                   <p data-sc-title className="text-white text-sm md:text-xl font-medium">{item.title}</p>
                 </div>
               </div>
@@ -487,7 +487,7 @@ export default function StudioPage() {
         <div className="max-w-7xl mx-auto">
           <div data-svc-header className="text-center mb-8">
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">STUDIO WORKFLOW</span>
-            <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-6xl">Creative & Technical Production</h2>
+            <h2 data-svc-heading className="text-[#141414] mb-4 font-light text-xl md:text-5xl lg:text-6xl">Creative & Technical Production</h2>
             <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-16">
               Our studio combines creative direction with advanced cinematic and real-time production workflows to develop deployment-ready content for modern digital environments.
             </p>
@@ -508,7 +508,7 @@ export default function StudioPage() {
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <div data-caps-header>
             <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block ">FORMATS WE CREATE FOR</span>
-            <h2 data-caps-heading className="text-[#141414]  mb-2 text-2xl md:text-5xl lg:text-6xl font-normal ">Format-Agnostic Creative Production</h2>
+            <h2 data-caps-heading className="text-[#141414]  mb-2 text-2xl md:text-5xl lg:text-6xl font-normal max-w-7xl max-auto whitespace-nowrap">Format-Agnostic Creative Production</h2>
             <span data-caps-label className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">We create immersive content for:</span>
           </div>
           <div className="text-[#737373] text-sm md:text-[15px] font-light mt-8 md:mt-12 mb-2 text-center flex flex-col gap-4">
