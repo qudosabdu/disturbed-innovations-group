@@ -127,9 +127,7 @@ function GalleryCard({ item, isLarge, total, hovered, setHovered }: CardProps) {
         <h3
           style={{
             margin: 0,
-            fontSize: isLarge
-              ? "clamp(14px, 1.4vw, 20px)"
-              : "clamp(12px, 1.1vw, 16px)",
+            fontSize: "clamp(14px, 1.3vw, 18px)", // SAME for all cards
             fontWeight: 400,
             color: "#fff",
             letterSpacing: "-0.015em",
@@ -138,6 +136,7 @@ function GalleryCard({ item, isLarge, total, hovered, setHovered }: CardProps) {
         >
           {item.title}
         </h3>
+
       </div>
 
       {/* Hover border */}
