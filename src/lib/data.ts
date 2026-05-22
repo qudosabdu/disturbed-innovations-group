@@ -70,62 +70,12 @@ export const categories = ["All", "HyperGram", "HyperTouch", "Bespoke Creations"
 
 export const projects = [
   {
-    title: "WWE 02 Arena",
-    // slug: "wwe-money-in-the-bank",
-    description: "Transforming fan experiences with holographic championship displays",
-    image: Assets.WWE_Live,
-    tags: ["Holographic", "3D Display", "O2 Arena"],
-    category: "HyperGram",
-  },
-  {
     title: "UEFA Women's Euros",
-    // slug: "uefa-womens-euros",
-    description: "Delivering immersive brand activations across 10+ stadiums, reaching over 500,000 attendees.",
+    slug: "uefa-womens-euros",
+    description:
+      "Delivering immersive brand activations across 10+ stadiums, reaching over 500,000 attendees.",
     image: Assets.UEFA,
     tags: ["Holographic", "3D Display", "Global Events"],
-    category: "HyperGram",
-  },
-  {
-    title: "Bahamas Tourism Board",
-    // slug: "bahamas-tourism-board",
-    description: "Industry-first HyperGram experience in London",
-    image: Assets.AirFranceCopy,
-    tags: ["Holographic", "3D Display", "London"],
-    category: "HyperGram",
-  },
-  {
-    title: "Cristiano Ronaldo",
-    description: "We created a HyperTouch campaign for Unilever,directly in collaboration with Cristiano Ronaldo.",
-    image: Assets.RonaldoHypertouch,
-    tags: ["Sports", "Holographic", "Events"],
-    category: "HyperTouch",
-  },
-  {
-    title: "Mattel",
-    description: "The experience delivered for Mattel, in Europe, was for the iconic ‘Barbie’ brand and their ‘Dreamhouse’ playset.",
-    image: Assets.MattelHypertouch,
-    tags: ["Retail", "AR", "Europe"],
-    category: "HyperTouch",
-  },
-  {
-    title: "Xiaomi",
-    description: "We worked with Xiaomi for their European launch of their new ‘Redmi Note 10’ 5G smartphone.",
-    image: Assets.XiaomiHypertouch,
-    tags: ["Technology", "Events", "Product Launch"],
-    category: "HyperTouch",
-  },
-  {
-    title: "Nescafe Experience",
-    description: "Promoting product with stunning 3D holographic displays",
-    image: Assets.Nescafe,
-    tags: ["Holographic", "3D Display", "Product Promotion"],
-    category: "HyperGram",
-  },
-  {
-    title: "Terry's Chocolate Orange",
-    description: "Terry's Product promotion with holographic 3D display",
-    image: Assets.LiloDisney,
-    tags: ["Holographic", "3D Display", "London"],
     category: "HyperGram",
   },
   {
@@ -133,13 +83,6 @@ export const projects = [
     description: "Industry-first HyperGram experience in London",
     image: Assets.Amex,
     tags: ["Holographic", "3D Display", "London"],
-    category: "HyperGram",
-  },
-  {
-    title: "Peugeot Holographic Display",
-    description: "Showcasing automotive excellence through holographic technology",
-    image: Assets.F1Car,
-    tags: ["Holographic", "3D Display", "European Showrooms"],
     category: "HyperGram",
   },
   {
@@ -157,11 +100,45 @@ export const projects = [
     category: "HyperGram",
   },
   {
-    title: "Fulfil Protein Bars",
-    description: "Innovative 3D hologram experiential in London",
-    image: Assets.FulfilProteinBars,
+    title: "Cristiano Ronaldo",
+    description:
+      "We created a HyperTouch campaign for Unilever,directly in collaboration with Cristiano Ronaldo.",
+    image: Assets.RonaldoHypertouch,
+    tags: ["Sports", "Holographic", "Events"],
+    category: "HyperTouch",
+  },
+  {
+    title: "WWE 02 Arena",
+    slug: "wwe-money-in-the-bank",
+    description:
+      "Transforming fan experiences with holographic championship displays",
+    image: Assets.WWE_Live,
+    tags: ["Holographic", "3D Display", "O2 Arena"],
+    category: "HyperGram",
+  },
+  {
+    title: "Nescafe Experience",
+    description: "Promoting product with stunning 3D holographic displays",
+    image: Assets.Nescafe,
+    tags: ["Holographic", "3D Display", "Product Promotion"],
+    category: "HyperGram",
+  },
+  {
+    title: "Bahamas Tourism Board",
+    slug: "bahamas-tourism-board",
+    description: "Industry-first HyperGram experience in London",
+    image: Assets.AirFrance,
     tags: ["Holographic", "3D Display", "London"],
-    category: "Bespoke Creations",
+    category: "HyperGram",
+  },
+
+  {
+    title: "Mattel",
+    description:
+      "The experience delivered for Mattel, in Europe, was for the iconic ‘Barbie’ brand and their ‘Dreamhouse’ playset.",
+    image: Assets.MattelHypertouch,
+    tags: ["Retail", "AR", "Europe"],
+    category: "HyperTouch",
   },
   {
     title: "United Airlines",
@@ -169,6 +146,36 @@ export const projects = [
     image: Assets.UnitedAirlinesReal,
     tags: ["Holographic", "3D Display", "London"],
     category: "Bespoke Creations",
+  },
+  {
+    title: "Peugeot Holographic Display",
+    description:
+      "Showcasing automotive excellence through holographic technology",
+    image: Assets.F1CarCopy,
+    tags: ["Holographic", "3D Display", "European Showrooms"],
+    category: "HyperGram",
+  },
+  {
+    title: "Fulfil Protein Bars",
+    description: "Innovative 3D hologram experiential in London",
+    image: Assets.FulfilProteinBars,
+    tags: ["Holographic", "3D Display", "London"],
+    category: "Bespoke Creations",
+  },
+  {
+    title: "Xiaomi",
+    description:
+      "We worked with Xiaomi for their European launch of their new ‘Redmi Note 10’ 5G smartphone.",
+    image: Assets.XiaomiHypertouch,
+    tags: ["Technology", "Events", "Product Launch"],
+    category: "HyperTouch",
+  },
+  {
+    title: "Terry's Chocolate Orange",
+    description: "Terry's Product promotion with holographic 3D display",
+    image: Assets.LiloDisney,
+    tags: ["Holographic", "3D Display", "London"],
+    category: "HyperGram",
   },
   {
     title: "Loreal",

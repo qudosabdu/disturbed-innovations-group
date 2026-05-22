@@ -158,6 +158,9 @@ import Nescafe from "@/assets/images/new-gallery/Nescafe.jpeg";
 import Lilo_Disney from "@/assets/images/new-gallery/Lilo_(Disney).jpg";
 import Amex from "@/assets/images/new-gallery/Amex.jpeg";
 import F1_Car from "@/assets/images/new-gallery/F1_Car.jpeg";
+import F1_Car_Copy from "@/assets/images/new-gallery/F1_Car_Copy.jpeg";
+
+
 import Vodafone from "@/assets/images/new-gallery/Vodafone.jpeg";
 import PepsiCo from "@/assets/images/new-gallery/PepsiCo.jpg";
 import L_Oreal from "@/assets/images/new-gallery/L'Oreal.png";
@@ -324,6 +327,7 @@ const Assets = {
   LiloDisney: Lilo_Disney,
   Amex: Amex,
   F1Car: F1_Car,
+  F1CarCopy: F1_Car_Copy,
   VodafoneReal: Vodafone,
   PepsiCo: PepsiCo,
   L_Oreal: L_Oreal,
