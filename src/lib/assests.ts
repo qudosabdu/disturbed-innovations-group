@@ -167,6 +167,8 @@ import L_Oreal from "@/assets/images/new-gallery/L'Oreal.png";
 import United_Airlines from "@/assets/images/new-gallery/United_Airlines.jpg";
 import Spaceman from "@/assets/images/new-gallery/Spaceman.png";
 import Nespresso from "@/assets/images/new-gallery/Nespresso.png";
+import Nespresso_Copy from "@/assets/images/new-gallery/Nespresso_Copy.png";
+import Dreams_Copy from "@/assets/images/new-gallery/Dreams-Copy.jpeg";
 
 
 
@@ -335,6 +337,8 @@ const Assets = {
   Spaceman:Spaceman,
   Nespresso:Nespresso,
   AirFranceCopy: Air_France_Copy,
+  NespressoCopy:Nespresso_Copy,
+  DreamsCopy:Dreams_Copy
 
 
 

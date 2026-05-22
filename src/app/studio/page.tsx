@@ -441,9 +441,11 @@ export default function StudioPage() {
         <div ref={showcaseRef} className="max-w-7xl mx-auto">
           <div data-svc-header className="text-center mb-16">
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">CREATIVE PRODUCTION</span>
-            <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto">Built For Every Screen. And Beyond Them.</h2>
-            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-3xl mx-auto mb-4">
+            <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto leading-tight">Built For Every Screen. And Beyond Them.</h2>
+            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-[810px] mx-auto mb-4  leading-tight">
               DIG Studio develops creative that is purpose-built for the environment it lives in. Whether the campaign appears in a shopping mall, train station, retail space, live event, public activation, digital billboard or social feed, we create immersive content designed to stop audiences in their tracks.
+            </p>
+            <p data-svc-para className="text-[#737373] text-sm md:text-[17px] font-normal max-w-[830px] mx-auto mb-4 leading-tight">
               We are format-agnostic, production-led and engineered for real-world impact — combining creative direction, 3D production, motion design and technical delivery into one end-to-end studio workflow.
             </p>
           </div>
@@ -500,7 +502,7 @@ export default function StudioPage() {
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <div data-caps-header>
             <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block ">FORMATS WE CREATE FOR</span>
-            <h2 data-caps-heading className="text-[#141414] mb-2 text-2xl md:text-5xl lg:text-6xl font-normal">Format-Agnostic Creative Production</h2>
+            <h2 data-caps-heading className="text-[#141414]  mb-2 text-2xl md:text-5xl lg:text-6xl font-normal ">Format-Agnostic Creative Production</h2>
             <span data-caps-label className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">We create immersive content for:</span>
           </div>
           <div className="flex flex-wrap justify-center gap-4 text-[#737373] text-sm md:text-[17px] font-normal mt-8 md:mt-12 mb-2">
@@ -531,10 +533,10 @@ export default function StudioPage() {
             <span className="label-caps text-white font-medium text-xs md:text-[13px] mb-2 block tracking-widest">REAL-WORLD ENGINEERING</span>
             <h2 className="text-white font-normal text-2xl md:text-4xl lg:text-5xl mb-4 max-w-2xl mx-auto">Engineered For Real-World Environments</h2>
             <div className="mb-16">
-              <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-3/5 mx-auto mb-4">
+              <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-[800px] mx-auto mb-4">
                 Immersive digital content requires more than great visuals. It must be designed around how people actually experience it — viewing distance, audience movement, dwell time, scale, lighting, screen architecture and the physical environment around it.
               </p>
-              <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-3/5 mx-auto">
+              <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-[800px] mx-auto">
                 Every piece of content we create is built with the final display environment in mind, ensuring it feels native to the space and delivers maximum impact.
               </p>
             </div>

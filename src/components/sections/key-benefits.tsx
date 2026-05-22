@@ -29,19 +29,21 @@ const IPhoneMockup = ({ src, alt, className = "" }: { src: string | StaticImageD
   <div className={`relative flex-shrink-0 ${className}`}>
     <div className="relative rounded-[40px]  bg-[#2a2a2c]/10 shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_20px_50px_rgba(0,0,0,0.1)]">
       <div className="bg-black rounded-[38px] p-2">
-        <div className="relative rounded-[32px] overflow-hidden bg-black w-[130px] h-[280px] sm:w-[160px] sm:h-[340px] md:w-[200px] md:h-[420px] lg:w-[224px] lg:h-[480px]">
+        <div className="relative rounded-[32px] overflow-hidden bg-black w-[120px] h-[280px] sm:w-[150px] sm:h-[340px] md:w-[210px] md:h-[420px] lg:w-[280px] lg:h-[560px]">
           {/* Dynamic Island */}
           <div className="absolute top-2 left-1/2 -translate-x-1/2 z-30">
             <div className="w-16 h-[20px] bg-black rounded-full" />
           </div>
 
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            className="object-cover"
-            priority
-          />
+          <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
+            <Image
+              src={src}
+              alt={alt}
+              fill
+              className="object-cover scale-90"
+              priority
+            />
+          </div>
 
           {/* Glass Finish */}
           <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-white/5 to-transparent" />
@@ -155,14 +157,14 @@ export default function KeyBenefits() {
               {/* Back phone */}
               <div ref={backPhoneRef} className="relative z-10 lg:translate-y-24 will-change-transform">
                 <IPhoneMockup
-                  src={Assets.HypergramDreamies}
+                  src={Assets.DreamsCopy}
                   alt="Santa hologram activation at Kings Cross"
                 />
               </div>
               {/* Front phone */}
               <div ref={frontPhoneRef} className="relative z-20 -ml-10 sm:-ml-14 md:-ml-18 lg:-ml-20 transition-transform duration-300 lg:translate-y-36 will-change-transform">
                 <IPhoneMockup
-                  src={Assets.Nespresso}
+                  src={Assets.NespressoCopy}
                   alt="Luxury watch hologram display"
                 />
               </div>
