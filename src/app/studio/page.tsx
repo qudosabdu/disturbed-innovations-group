@@ -476,7 +476,7 @@ export default function StudioPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
                 <div className="absolute bottom-6 left-6">
-                  <span className="text-sm text-[#737373] font-normal block mb-1">
+                  <span className="text-sm text-[#737373] font-normal block mb-1 text-start">
                     {item.subtitle}
                   </span>
                   <p className="text-white text-sm md:text-xl font-medium">

@@ -167,7 +167,7 @@ export default function FullHouseSection({
         </div>
 
         {/* Logos */}
-        <div
+        {/* <div
           data-fh-brands
           className="flex items-center justify-center gap-4 md:gap-12 flex-wrap opacity-60"
         >
@@ -185,7 +185,7 @@ export default function FullHouseSection({
               />
             </div>
           ))}
-        </div>
+        </div> */}
 
       </div>
     </section>

@@ -128,17 +128,18 @@ const BrandServicesSection = () => {
                 {/* Hypertouch Card */}
                 <div
                   data-svc-card
-                  className="group relative rounded-[10px] overflow-hidden cursor-pointer will-change-transform"
+                  className="group transform translated relative rounded-[10px] overflow-hidden cursor-pointer will-change-transform"
                   style={{
-                    backgroundSize: 'cover',
+                    backgroundSize: 'contain',
                     backgroundPosition: 'center',
                     aspectRatio: '1 / 1',
+                    
                   }}
                 >
                   <div data-svc-card-img className="absolute inset-0 will-change-transform" style={{ backgroundImage: `url(${Assets.Hyper2.src})`, backgroundSize: 'cover', backgroundPosition: 'center' }} />
                   <div
                     className="absolute inset-0 transition-opacity duration-300 group-hover:opacity-0"
-                    style={{ background: 'linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}
+                    style={{ background: ' linear-gradient(180deg, rgba(20, 20, 20, 0) 3.11%, #141414 88.76%)' }}
                   />
                   <div
                     className="absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -151,7 +152,7 @@ const BrandServicesSection = () => {
                         alt="Hypertouch"
                         width={140}
                         height={28}
-                        className="object-contain w-[90px] md:w-[140px]"
+                        className="object-cover w-[90px] md:w-[140px]"
                       />
                     </div>
                     <div className="overflow-hidden max-h-0 opacity-0 group-hover:max-h-[80px] group-hover:opacity-100 transition-all duration-500 ease-in-out">
