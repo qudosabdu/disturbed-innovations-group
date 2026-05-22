@@ -610,7 +610,11 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <Footer />
+      <Footer 
+        ctaHeading="If You Can Imagine It, We Can Build It."
+        ctaPara="Whether you have a campaign brief, a media placement, a launch moment or simply an ambition to create something impossible to ignore, DIG Studio can help shape the idea, visualise the experience and produce the final creative from concept to deployment."
+        ctaBtnText="Start A Project"
+       />
     </main>
   );
 }

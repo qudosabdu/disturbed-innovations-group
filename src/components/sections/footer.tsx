@@ -6,11 +6,20 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 import Assets from '@/lib/assests';
 
+
 type FooterProps = {
   gradientOff?: boolean;
+  ctaHeading?: string;
+  ctaPara?: string;
+  ctaBtnText?: string;
 };
 
-const Footer = ({ gradientOff = false }: FooterProps) => {
+const Footer = ({
+  gradientOff = false,
+  ctaHeading = "Ready to Collaborate?",
+  ctaPara = "We're ready when you are.",
+  ctaBtnText = "Hire us",
+}: FooterProps) => {
   const currentYear = new Date().getFullYear();
   const footerTopRef = useRef<HTMLDivElement>(null);
   const footerDarkRef = useRef<HTMLDivElement>(null);
@@ -22,31 +31,31 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
       const g = gsap as any;
       if (!footerTopRef.current) return;
 
-      const navLinks  = footerTopRef.current.querySelectorAll('[data-footer-nav-link]');
-      const ctaCard   = footerTopRef.current.querySelector('[data-footer-cta]');
-      const ctaHeading= footerTopRef.current.querySelector('[data-footer-cta-heading]');
-      const ctaPara   = footerTopRef.current.querySelector('[data-footer-cta-para]');
-      const ctaBtn    = footerTopRef.current.querySelector('[data-footer-cta-btn]');
+      const navLinks = footerTopRef.current.querySelectorAll('[data-footer-nav-link]');
+      const ctaCard = footerTopRef.current.querySelector('[data-footer-cta]');
+      const ctaHeading = footerTopRef.current.querySelector('[data-footer-cta-heading]');
+      const ctaPara = footerTopRef.current.querySelector('[data-footer-cta-para]');
+      const ctaBtn = footerTopRef.current.querySelector('[data-footer-cta-btn]');
 
       // Initial states
-      g.set(navLinks,   { y: 45, autoAlpha: 0 });
-      g.set(ctaCard,    { y: 55, autoAlpha: 0, scale: 0.94, transformOrigin: 'center bottom' });
+      g.set(navLinks, { y: 45, autoAlpha: 0 });
+      g.set(ctaCard, { y: 55, autoAlpha: 0, scale: 0.94, transformOrigin: 'center bottom' });
       g.set(ctaHeading, { y: 40, autoAlpha: 0, filter: 'blur(10px)' });
-      g.set(ctaPara,    { x: -35, autoAlpha: 0 });
-      g.set(ctaBtn,     { scale: 0.7, autoAlpha: 0 });
+      g.set(ctaPara, { x: -35, autoAlpha: 0 });
+      g.set(ctaBtn, { scale: 0.7, autoAlpha: 0 });
 
       // ── Dark section elements ──────────────────────────────────────────
-      const tagline     = footerDarkRef.current?.querySelector('[data-footer-tagline]');
+      const tagline = footerDarkRef.current?.querySelector('[data-footer-tagline]');
       const officeCards = footerDarkRef.current?.querySelectorAll('[data-footer-office-card]');
-      const officeCities= footerDarkRef.current?.querySelectorAll('[data-footer-office-city]');
+      const officeCities = footerDarkRef.current?.querySelectorAll('[data-footer-office-city]');
       const officeAddrs = footerDarkRef.current?.querySelectorAll('[data-footer-office-addr]');
       const officeLinks = footerDarkRef.current?.querySelectorAll('[data-footer-office-link]');
 
-      if (tagline)     g.set(tagline,     { y: 80, autoAlpha: 0, scale: 0.92, filter: 'blur(14px)', transformOrigin: 'left center' });
-      if (officeCards) g.set(officeCards,  { autoAlpha: 0, scale: 0.88 });
-      if (officeCities)g.set(officeCities, { y: -20, autoAlpha: 0 });
-      if (officeAddrs) g.set(officeAddrs,  { autoAlpha: 0 });
-      if (officeLinks) g.set(officeLinks,  { y: 12, scale: 0.8, autoAlpha: 0 });
+      if (tagline) g.set(tagline, { y: 80, autoAlpha: 0, scale: 0.92, filter: 'blur(14px)', transformOrigin: 'left center' });
+      if (officeCards) g.set(officeCards, { autoAlpha: 0, scale: 0.88 });
+      if (officeCities) g.set(officeCities, { y: -20, autoAlpha: 0 });
+      if (officeAddrs) g.set(officeAddrs, { autoAlpha: 0 });
+      if (officeLinks) g.set(officeLinks, { y: 12, scale: 0.8, autoAlpha: 0 });
 
       ctx = g.context(() => {
         // ── Dark section: tagline blur-rise scrub ────────────────────────────
@@ -61,7 +70,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
         if (officeCards && officeCards.length >= 2 && footerDarkRef.current) {
           const cardSetups = [
             { rotateY: -18, x: -50, y: 60, rotation: -3 },   // London — from left
-            { rotateY:  18, x:  50, y: 60, rotation:  3 },   // Dubai  — from right
+            { rotateY: 18, x: 50, y: 60, rotation: 3 },   // Dubai  — from right
           ];
           cardSetups.forEach((setup, i) => {
             const card = officeCards[i] as Element;
@@ -213,44 +222,56 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
           }}
         >
           <div className="max-w-7xl mx-auto" ref={footerTopRef}>
-          {/* Navigation with Arrow Links */}
-          <div
-            data-footer-nav
-            className="grid md:grid-cols-3 gap-12 mb-16"
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                data-footer-nav-link
-                className="group flex items-center justify-between py-4 px-2 hover:opacity-70 transition-all duration-300 border-b border-[#141414]/20 will-change-transform"
-              >
-                <span className="text-sm md:text-lg font-normal tracking-tight text-[#141414]">{link.label}</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  <ArrowRight className="w-4 h-4 text-[#141414]" strokeWidth={1.5} />
-                </span>
-              </a>
-            ))}
-          </div>
-
-          {/* Hire Us Call to Action Card */}
-          <div
-            data-footer-cta
-            className="glass-card backdrop-blur-md rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/60 shadow-sm will-change-transform"
-            style={{ background: 'linear-gradient(96.68deg, #E0D7EA 0%, #D5CFE3 100%)' }}
-          >
-            <div>
-              <h2 data-footer-cta-heading className="text-xl md:text-3xl font-normal text-[#141414] mb-2 tracking-tight">Ready to Collaborate?</h2>
-              <p data-footer-cta-para className="text-[#141414B2] text-sm md:text-lg font-light">We&apos;re ready when you are.</p>
-            </div>
-            <a
-              data-footer-cta-btn
-              href="/contact"
-              className="bg-white text-[#141414] px-8 md:px-10 py-2.5 md:py-4 rounded-full text-base md:text-lg font-normal shadow-sm hover:bg-[#141414] hover:text-white transition-all duration-300 will-change-transform"
+            {/* Navigation with Arrow Links */}
+            <div
+              data-footer-nav
+              className="grid md:grid-cols-3 gap-12 mb-16"
             >
-              Hire us
-            </a>
-          </div>
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  data-footer-nav-link
+                  className="group flex items-center justify-between py-4 px-2 hover:opacity-70 transition-all duration-300 border-b border-[#141414]/20 will-change-transform"
+                >
+                  <span className="text-sm md:text-lg font-normal tracking-tight text-[#141414]">{link.label}</span>
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowRight className="w-4 h-4 text-[#141414]" strokeWidth={1.5} />
+                  </span>
+                </a>
+              ))}
+            </div>
+
+            {/* Hire Us Call to Action Card */}
+            <div
+              data-footer-cta
+              className="glass-card backdrop-blur-md rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/60 shadow-sm will-change-transform"
+              style={{ background: 'linear-gradient(96.68deg, #E0D7EA 0%, #D5CFE3 100%)' }}
+            >
+              <div>
+                <h2
+                  data-footer-cta-heading
+                  className="text-xl md:text-3xl font-normal text-[#141414] mb-2 tracking-tight"
+                >
+                  {ctaHeading || "Ready to Collaborate?"}
+                </h2>
+
+                <p
+                  data-footer-cta-para
+                  className="text-[#141414B2] text-sm md:text-lg font-light max-w-2xl"
+                >
+                  {ctaPara || "We’re ready when you are."}
+                </p>
+              </div>
+              <a
+                data-footer-cta-btn
+                href="/contact"
+                className="bg-white text-[#141414] px-8 md:px-10 py-2.5 md:py-4 rounded-full text-base md:text-lg font-normal shadow-sm hover:bg-[#141414] hover:text-white transition-all duration-300 will-change-transform"
+              >
+                
+                {ctaBtnText || "Hire us"}
+              </a>
+            </div>
           </div>
         </section>
       )}
@@ -258,7 +279,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
       {/* Dark Main Footer Body */}
       <section className="bg-dark-section text-white pt-10 md:pt-24 pb-8 px-6 md:px-12 lg:px-32 text-[14px]">
         <div className="max-w-7xl mx-auto" ref={footerDarkRef}>
-          
+
           {/* Tagline and Contact Boxes */}
           <div className="grid lg:grid-cols-2 gap-16 mb-10 md:mb-32 items-start">
             <div>
@@ -377,7 +398,7 @@ const Footer = ({ gradientOff = false }: FooterProps) => {
           {/* Copyright Bottom Bar */}
           <div className="border-t border-white/5 md:pt-6 flex flex-col md:flex-row justify-center items-center text-xs md:text-sm text-white/40 font-normal gap-2 md:gap-1">
             <p className="">© {currentYear} Disturbed Innovations Group. All rights reserved.</p>
-              {/* <p className="text-center">
+            {/* <p className="text-center">
                 Developed by{' '}
                 <a href="https://khronix.co/" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white transition-colors">
                   Khronix
