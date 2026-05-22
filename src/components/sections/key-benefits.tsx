@@ -40,7 +40,7 @@ const IPhoneMockup = ({ src, alt, className = "" }: { src: string | StaticImageD
               src={src}
               alt={alt}
               fill
-              className="object-cover scale-90"
+              className="object-contain scale-110"
               priority
             />
           </div>
