@@ -202,9 +202,9 @@ export default function HyperGramPage() {
         <div ref={techSectionRef} className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-13 items-start">
             <div className="p-10">
-              <span data-tech-label className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
+              {/* <span data-tech-label className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
                 HyperGram delivers
-              </span>
+              </span> */}
               <h2 data-tech-heading className="text-2xl text-[#141414] md:text-6xl font-light leading-[1.15] tracking-tight mb-4">
                 HyperGram delivers  <br className="hidden lg:block" />
                 immersive 360° <br className="hidden lg:block" />
