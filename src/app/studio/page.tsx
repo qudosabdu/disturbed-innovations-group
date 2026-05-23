@@ -19,9 +19,9 @@ import Image from "next/image";
 export default function StudioPage() {
 
   const rows = [
-    capabilities.slice(0, 4),   // Row 1 → 4
-    capabilities.slice(4, 8),   // Row 2 → 5
-    capabilities.slice(8, 11),  // Row 3 → 2
+    capabilities.slice(0, 6),   // Row 1 → 5
+    capabilities.slice(6, 11),   // Row 2 → 5
+    capabilities.slice(11, 12),  // Row 3 → 2
   ];
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -443,49 +443,81 @@ export default function StudioPage() {
 
 
       {/* Showcase Grid */}
-      <section className="py-10 md:py-20 px-6 md:px-12 lg:px-32">
-        <div ref={showcaseRef} className="text-center mb-12 md:mb-16 ">
-          <div data-svc-header className="text-center mb-16 max-w-[810px] mx-auto">
-            <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">CREATIVE PRODUCTION</span>
-            <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto leading-tight">Built For Every Screen. And Beyond Them.</h2>
-            <p data-svc-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal max-w-[890px] mx-auto mb-4 leading-tight nowrap">
-              DIG Studio develops creative that is purpose-built for the environment it lives in. Whether the campaign appears in a shopping mall, train station, retail space, live event, public activation, digital billboard or social feed, we create immersive content designed to stop audiences in their tracks.
+      <section className="py-10 md:py-16 px-6 md:px-12 lg:px-32">
+        <div ref={showcaseRef} className="text-center mb-12 md:mb-16">
+
+          {/* ── HEADER ── */}
+          <div
+            data-svc-header
+            className="text-center mb-16 max-w-[840px] mx-auto"
+          >
+            <span
+              data-svc-label
+              className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]"
+            >
+              CREATIVE PRODUCTION
+            </span>
+            <h2
+              data-svc-heading
+              className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto leading-tight"
+            >
+              Built For Every Screen. And Beyond Them.
+            </h2>
+            <p
+              data-svc-para
+              className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal max-w-[890px] mx-auto mb-4 leading-tight"
+            >
+              DIG Studio develops creative that is purpose-built for the environment
+              it lives in. Whether the campaign appears in a shopping mall, train
+              station, retail space, live event, public activation, digital billboard
+              or social feed, we create immersive content designed to stop audiences
+              in their tracks.
             </p>
-            <p data-svc-para className="text-[#737373] text-sm md:text-lg font-normal max-w-[830px] mx-auto mb-4 leading-tight">
-              We are format-agnostic, production-led and engineered for real-world impact — combining creative direction, 3D production, motion design and technical delivery into one end-to-end studio workflow.
+            <p
+              data-svc-para
+              className="text-[#737373] text-sm md:text-lg font-normal max-w-[830px] mx-auto mb-4 leading-tight"
+            >
+              We are format-agnostic, production-led and engineered for real-world
+              impact — combining creative direction, 3D production, motion design and
+              technical delivery into one end-to-end studio workflow.
             </p>
           </div>
 
+          {/* ── CARDS GRID ── */}
+          <div className="max-w-[1100px] mx-auto">
+            <div
+              className="grid gap-4"
+              style={{
+                gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              }}
+            >
+              {showcaseItems.map((item) => (
+                <div
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl"
+                  style={{ aspectRatio: "16 / 9" }}  
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
 
-          <div className="grid gap-6 justify-center"
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
-            {showcaseItems.map((item) => (
-              <div
-                key={item.title}
-                className="
-        group relative overflow-hidden rounded-2xl 
-        h-[180px] sm:h-[200px] md:h-[220px] lg:h-[230px] xl:h-[250px]
-      "
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-
-                <div className="absolute bottom-6 left-6">
-                  <span className="text-sm text-[#737373] font-normal block mb-1 text-start">
-                    {item.subtitle}
-                  </span>
-                  <p className="text-white text-sm md:text-xl font-medium">
-                    {item.title}
-                  </p>
+                  <div className="absolute bottom-4 left-4">
+                    <span className="text-xs text-[#a0a0a0] font-normal block mb-1 text-start tracking-wide uppercase">
+                      {item.subtitle}
+                    </span>
+                    <p className="text-white text-sm md:text-base font-normal leading-snug">
+                      {item.title}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
+
         </div>
       </section>
 
@@ -520,24 +552,24 @@ export default function StudioPage() {
           </div>
           <div className="text-[#737373] text-sm md:text-[15px] font-light mt-8 md:mt-12 mb-2 text-center flex flex-col gap-4">
 
-            {rows.map((group, index) => (
-              <div
-                key={index}
-                className="flex justify-center gap-2 flex-nowrap"
-              >
-                {group.map((cap) => (
-                  <span
-                    key={cap}
-                    data-cap-tag
-                    className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414]
-          px-2 md:px-1 py-2 md:py-3 rounded-xl md:rounded-2xl
-          text-sm font-light md:font-normal min-w-30 md:min-w-56"
-                  >
-                    {cap}
-                  </span>
-                ))}
-              </div>
-            ))}
+           {rows.map((group, index) => (
+  <div
+    key={index}
+    className="flex justify-center gap-2 flex-wrap"
+  >
+    {group.map((cap) => (
+      <span
+        key={cap}
+        data-cap-tag
+        className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414]
+          px-4 py-2 md:py-3 rounded-xl md:rounded-2xl
+          text-sm font-light md:font-normal whitespace-nowrap"
+      >
+        {cap}
+      </span>
+    ))}
+  </div>
+))}
 
           </div>
         </div>
