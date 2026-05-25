@@ -144,7 +144,7 @@ const LocationActivations = () => {
           {/* Where We Activate - appears from left */}
           <h2
             ref={headingRef}
-            className="text-2xl md:text-4xl font-normal leading-[1.2] tracking-[-0.01em] mb-4"
+            className="text-2xl md:text-5xl font-light leading-[1.2] tracking-[-0.01em] mb-4"
           >
             Where We Activate
           </h2>

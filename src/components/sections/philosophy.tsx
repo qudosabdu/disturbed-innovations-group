@@ -172,10 +172,10 @@ const Philosophy = () => {
             <p data-phil-label className="text-[13px] font-medium tracking-[1.3px] leading-[22.1px] uppercase text-[#FFFFFF99] mb-2">
               Our Philosophy
             </p>
-            <h2 data-phil-heading className="text-2xl md:text-4xl font-normal text-white tracking-[-0.01em] mb-2">
+            <h2 data-phil-heading className="text-2xl md:text-5xl font-light text-white tracking-[-0.01em] mb-2">
               The DIG Approach
             </h2>
-            <p data-phil-sub className="text-lg font-light text-[#FFFFFF99] leading-[28px] max-w-150 mx-auto">
+            <p data-phil-sub className="text-lg font-normal text-[#FFFFFF99] leading-[28px] max-w-150 mx-auto">
               Top creative global talent
             </p>
           </div>

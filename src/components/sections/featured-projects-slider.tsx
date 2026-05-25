@@ -100,10 +100,10 @@ export default function FeaturedProjectsSlider() {
           <span ref={titleRef} className="text-[13px] font-medium tracking-widest uppercase text-[#737373] mb-3 block">
             Featured Work
           </span>
-          <h2 ref={headingRef} className="text-2xl md:text-4xl font-normal tracking-[-0.01em] text-[#141414] mb-3">
+          <h2 ref={headingRef} className="text-2xl md:text-5xl font-light tracking-[-0.01em] text-[#141414] mb-3">
             Projects & Activations
           </h2>
-          <p ref={descriptionRef} className="text-[#737373] text-[17px] max-w-2xl mx-auto font-normal leading-[1.6]">
+          <p ref={descriptionRef} className="text-[#737373] text-lg max-w-2xl mx-auto font-normal leading-[1.6]">
             Explore our portfolio of brand experiences that create lasting impressions.
           </p>
         </div>

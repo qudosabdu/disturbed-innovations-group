@@ -97,10 +97,10 @@ const LocationActivationsAbout = () => {
           <p data-la-header className="label-caps mb-2 text-[#737373] tracking-[0.2em] text-[13px] uppercase font-medium">
             Global Reach
           </p>
-          <h2 data-la-header className="text-2xl md:text-4xl  text-[#141414] font-normal leading-[1.2] tracking-[-0.01em] mb-4">
+          <h2 data-la-header className="text-2xl md:text-5xl  text-[#141414] font-light leading-[1.2] tracking-[-0.01em] mb-4">
             Where We Activate
           </h2>
-          <p data-la-header className="text-[#737373] text-sm md:text-lg font-light max-w-2xl mx-auto ">
+          <p data-la-header className="text-[#737373] text-sm md:text-lg font-normal max-w-2xl mx-auto ">
             Explore where our brand experiences connect with audiences.
           </p>
         </div>

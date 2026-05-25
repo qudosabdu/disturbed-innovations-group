@@ -136,7 +136,7 @@ export default function KeyBenefits() {
               Key Benefits
             </p>
             <div className="overflow-hidden pb-1">
-              <h2 ref={titleRef} className="text-2xl md:text-4xl pb-4 lg:text-5xl leading-[1.2] font-normal text-[#141414] will-change-transform">
+              <h2 ref={titleRef} className="text-2xl md:text-4xl pb-4 lg:text-5xl leading-[1.2] font-light text-[#141414] will-change-transform">
                 Why Brands Choose Us
               </h2>
             </div>
