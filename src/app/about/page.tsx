@@ -289,7 +289,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid md:grid-cols-2 gap-16 items-start">
 
-            <div data-stats-left>
+            <div data-stats-left className="text-center md:text-left">
               {/* <span data-stats-label className="label-caps text-white/50 font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">OUR STORY</span> */}
               <h2 data-stats-heading className="text-white font-light text-2xl md:text-4xl lg:text-5xl mb-6">Our Story</h2>
               <div className="space-y-5 text-white font-light lg:font-normal text-xs md:text-lg leading-relaxed">

@@ -134,7 +134,7 @@ export default function FullHouseSection({
         >
           
           {/* Left */}
-          <div data-fh-left>
+          <div data-fh-left className="text-center lg:text-left">
             <h2 data-fh-heading className="text-3xl md:text-5xl text-white font-light leading-[1.15] tracking-tight mb-8">
               {title}
             </h2>
@@ -152,7 +152,8 @@ export default function FullHouseSection({
           {/* Right */}
           <div
             data-fh-right
-            className="space-y-6"
+            className="space-y-6 text-center lg:text-left"
+
           >
             {paragraphs.map((text, i) => (
               <p
