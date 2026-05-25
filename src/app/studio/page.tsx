@@ -459,7 +459,7 @@ export default function StudioPage() {
             </span>
             <h2
               data-svc-heading
-              className="text-[#141414] mb-4 font-light ext-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto leading-tight"
+              className="text-[#141414] mb-4 font-light ext-xl md:text-5xl lg:text-6xl max-w-4xl mx-auto leading-tight"
             >
               Built For Every Screen. And Beyond Them.
             </h2>
