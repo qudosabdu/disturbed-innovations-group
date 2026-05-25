@@ -193,7 +193,7 @@ export default function KeyBenefits() {
                       <h3 className="text-lg sm:text-xl font-normal text-[#141414] mb-2">
                         {benefit.title}
                       </h3>
-                      <p className="text-[14px] sm:text-[16px] leading-[1.6] text-[#14141480] font-light">
+                      <p className="text-[14px] sm:text-[16px] leading-[1.6] text-[#14141480] font-normal">
                         {benefit.description}
                       </p>
                     </div>
