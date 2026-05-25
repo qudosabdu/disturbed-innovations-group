@@ -67,13 +67,13 @@ const BrandServicesSection = () => {
 
           {/* ── Left Content ── */}
           <div ref={leftRef} className="w-full lg:w-1/2 will-change-transform">
-            <p data-bs-label className="text-[13px] uppercase tracking-[0.2em] font-medium mb-1 text-[#737373]">
+            <p data-bs-label className="text-[13px] uppercase tracking-[0.2em] font-medium mb-1 text-[#737373] text-center md:text-left">
               Experiential Innovation Built for Real World Impact
             </p>
-            <h2 data-bs-heading className="text-2xl sm:text-3xl md:text-5xl font-light leading-tight text-[#141414CC] tracking-[-0.02em] mb-6 md:mb-8">
+            <h2 data-bs-heading className="text-2xl sm:text-3xl md:text-5xl font-light leading-tight text-[#141414CC] tracking-[-0.02em] mb-6 md:mb-8 text-center md:text-left">
               Technology driven experiences designed to be seen, felt, filmed, and remembered.
             </h2>
-            <p data-bs-para className="text-[15px] md:text-lg font-normal text-[#737373] leading-[1.6] mb-8 md:mb-10 max-w-[500px]">
+            <p data-bs-para className="text-[15px] md:text-lg font-normal text-[#737373] leading-relaxed mb-8 md:mb-10 max-w-[500px] text-center md:text-left">
               We create bold experiential moments across retail, live events, public spaces, music, sampling activations, and bespoke brand experiences. Using a wide range of immersive technologies alongside our own proprietary innovations currently in development, we design experiences that capture attention, spark conversation, and create lasting impact. From concept and creative through production, fabrication, installation, logistics, staffing, content capture, social amplification, and live delivery, our team manages every detail from start to finish.
             </p>
           </div>

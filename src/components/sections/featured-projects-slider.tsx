@@ -162,7 +162,7 @@ export default function FeaturedProjectsSlider() {
                     </div>
                   </div>
                   {/* Title */}
-                  <h3 className="text-[15px] md:text-sm lg:text-[17px] font-semibold text-[#141414] group-hover/card:text-[#737373] transition-colors duration-300 leading-snug">
+                  <h3 className="text-[15px] md:text-sm lg:text-[17px] font-semibold text-[#141414] group-hover/card:text-[#737373] transition-colors duration-300 leading-snug text-center md:text-left">
                     {project.title}
                   </h3>
                 </div>
