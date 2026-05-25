@@ -19,9 +19,9 @@ import Image from "next/image";
 export default function StudioPage() {
 
   const rows = [
-    capabilities.slice(0, 6),   // Row 1 → 5
-    capabilities.slice(6, 11),   // Row 2 → 5
-    capabilities.slice(11, 12),  // Row 3 → 2
+    capabilities.slice(0, 4),   // Row 1 → 5
+    capabilities.slice(4, 8),   // Row 2 → 5
+    capabilities.slice(8, 12),  // Row 3 → 4
   ];
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
