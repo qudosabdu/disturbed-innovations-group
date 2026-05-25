@@ -256,15 +256,15 @@ export default function AboutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white w-full overflow-x-hidden">
       <Header forceWhiteBg={true} />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-36 bg-white text-center px-6 overflow-hidden">
+      <section className="relative pt-32 pb-36 bg-white text-center px-6 w-full overflow-hidden">
         {/* Gradient overlays */}
-        <div className="absolute top-0 left-0 w-120 h-55 rounded-2xl blur-xl" style={{ background: "#FECDD399" }}></div>
-        <div className="absolute top-1/2 -translate-y-1/2 right-0 w-90 h-50 rounded-2xl blur-xl" style={{ background: "#FBCFE880" }}></div>
-        <div className="absolute bottom-0 left-1/2 -translate-x-2/5 w-90 h-37.5 rounded-2xl blur-xl" style={{ background: "#FAE8FF66" }}></div>
+        <div className="absolute top-0 left-0 md:w-120 md:h-55 w-80 h-40 rounded-2xl blur-xl" style={{ background: "#FECDD399" }}></div>
+        <div className="absolute top-1/2 -translate-y-1/2 right-0 md:w-90 md:h-50 w-60 h-40 rounded-2xl blur-xl" style={{ background: "#FBCFE880" }}></div>
+        <div className="absolute bottom-0 left-1/2 -translate-x-2/5 md:w-90 md:h-37.5 w-60 h-32 rounded-2xl blur-xl" style={{ background: "#FAE8FF66" }}></div>
         <div ref={heroRef} className="max-w-3xl z-999 mx-auto">
           <span data-hero-item className="label-caps text-[13px] font-medium text-[#737373] mb-4 block tracking-[0.1em]">
             OUR STORY
@@ -281,7 +281,7 @@ export default function AboutPage() {
       </section>
 
       {/* Our Story + Stats */}
-      <section ref={statsRef} className="relative py-10 md:py-24 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white overflow-hidden">
+      <section ref={statsRef} className="relative py-10 md:py-24 px-6 md:px-12 lg:px-32 bg-[#0F0F0F] text-white w-full overflow-hidden">
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 w-1/3 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 animate-blob"></div>
         <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-[#6E0CC366] blur-3xl opacity-70 rounded-tl-full animate-blob" style={{ animationDelay: '1.5s' }}></div>
@@ -335,7 +335,7 @@ export default function AboutPage() {
       </section>
 
       {/* How We Work */}
-      <section ref={workRef} className="py-10 md:py-24 px-6 md:px-12 lg:px-32" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
+      <section ref={workRef} className="py-10 md:py-24 px-6 md:px-12 lg:px-32 w-full overflow-hidden" style={{ background: "linear-gradient(135deg, #F3E8FF 0%, #F5F3FF 50%, #FAF5FF 100%)" }}>
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <span data-work-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-4 block tracking-[0.1em]">OUR APPROACH</span>

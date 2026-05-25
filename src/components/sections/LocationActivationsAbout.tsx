@@ -105,12 +105,12 @@ const LocationActivationsAbout = () => {
           </p>
         </div>
 
-        <div className="relative px-8">
+        <div className="relative px-0 md:px-8">
 
           {/* Left Button */}
           <button
             onClick={() => scroll('left')}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-[#737373] bg-[#141414] backdrop-blur-sm text-white hover:bg-white hover:text-[#737373] transition-all duration-300"
+            className="absolute left-2 md:left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-[#737373] bg-[#141414] backdrop-blur-sm text-white hover:bg-white hover:text-[#737373] transition-all duration-300"
             aria-label="Scroll left"
           >
             <ChevronLeft size={18} strokeWidth={1.5} />
@@ -119,24 +119,24 @@ const LocationActivationsAbout = () => {
           {/* Right Button */}
           <button
             onClick={() => scroll('right')}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-[#737373] bg-[#141414] backdrop-blur-sm text-white hover:bg-white hover:text-[#737373] transition-all duration-300"
+            className="absolute right-2 md:right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center rounded-full border border-[#737373] bg-[#141414] backdrop-blur-sm text-white hover:bg-white hover:text-[#737373] transition-all duration-300"
             aria-label="Scroll right"
           >
             <ChevronRight size={18} strokeWidth={1.5} />
           </button>
 
           {/* Dark container */}
-          <div className="bg-[#141414] rounded-[12px] p-5 overflow-hidden" data-la-cards>
+          <div className="bg-[#141414] rounded-[12px] p-3 md:p-5 overflow-hidden" data-la-cards>
             <div
               ref={scrollRef}
-              className="flex gap-3 overflow-x-auto overflow-y-hidden snap-x snap-mandatory no-scrollbar "
+              className="flex gap-3 overflow-x-auto overflow-y-hidden snap-x snap-mandatory no-scrollbar"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {locations.map((item, index) => (
                 <div
                   key={index}
                   data-la-card
-                  className="shrink-0 snap-start h-80 relative rounded-sm overflow-hidden group/card cursor-pointer w-full md:md:w-[calc((100%-36px)/3)] lg:md:w-[calc((100%-36px)/4)]"
+                  className="shrink-0 snap-start h-80 relative rounded-sm overflow-hidden group/card cursor-pointer w-[calc(100vw-48px)] md:w-[calc((100%-36px)/3)] lg:w-[calc((100%-36px)/4)]"
                 >
                   {/* Background Image */}
                   <Image
