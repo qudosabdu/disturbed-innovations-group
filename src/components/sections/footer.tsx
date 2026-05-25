@@ -251,14 +251,14 @@ const Footer = ({
               <div>
                 <h2
                   data-footer-cta-heading
-                  className="text-xl md:text-3xl font-normal text-[#141414] mb-2 tracking-tight"
+                  className="text-xl md:text-3xl font-normal text-[#141414] mb-2 tracking-tight mx-auto text-center md:text-left"
                 >
                   {ctaHeading || "Ready to Collaborate?"}
                 </h2>
 
                 <p
                   data-footer-cta-para
-                  className="text-[#141414B2] text-sm md:text-lg font-light max-w-2xl"
+                  className="text-[#141414B2] text-sm md:text-lg font-light mx-auto max-w-2xl text-center md:text-left"
                 >
                   {ctaPara || "We’re ready when you are."}
                 </p>
