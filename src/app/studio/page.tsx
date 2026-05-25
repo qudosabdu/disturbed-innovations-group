@@ -394,8 +394,8 @@ export default function StudioPage() {
           <h1 data-hero-item className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight">
             Creative Studio
           </h1>
-          <p data-hero-item className="text-[#737373] text-sm md:text-lg font-normal max-w-[580] mx-auto mb-4 leading-relaxed">
-            We concept, design and produce immersive brand experiences across modern digital media environments — from HyperGram and anamorphic DOOH to AR, projection mapping, interactive installations, social-first content and large-format digital displays.
+          <p data-hero-item className="text-[#737373] text-sm md:text-lg font-normal max-w-[620px] mx-auto mb-4 leading-relaxed">
+            We concept, design and produce immersive brand experiences across < br /> modern digital media environments — from HyperGram and anamorphic DOOH to AR, projection mapping, interactive installations, social-first content and large-format digital displays.
           </p>
           <div data-hero-item className="flex items-center justify-center gap-4 opacity-0">
             <a
@@ -465,7 +465,7 @@ export default function StudioPage() {
             </h2>
             <p
               data-svc-para
-              className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal max-w-[890px] mx-auto mb-4 leading-tight"
+              className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal max-w-[990px] mx-auto mb-4"
             >
               DIG Studio develops creative that is purpose-built for the environment
               it lives in. Whether the campaign appears in a shopping mall, train
@@ -473,14 +473,14 @@ export default function StudioPage() {
               or social feed, we create immersive content designed to stop audiences
               in their tracks.
             </p>
-            <p
-              data-svc-para
-              className="text-[#737373] text-sm md:text-lg font-normal max-w-[830px] mx-auto mb-4 leading-tight"
-            >
-              We are format-agnostic, production-led and engineered for real-world
-              impact — combining creative direction, 3D production, motion design and
-              technical delivery into one end-to-end studio workflow.
-            </p>
+           <p
+  data-svc-para
+  className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mx-auto mb-4 max-w-[920px] "
+>
+  We are format-agnostic, production-led and engineered for real-world
+  impact — combining creative direction, 3D production, motion design and
+  technical delivery into one end-to-end studio workflow.
+</p>
           </div>
 
           {/* ── CARDS GRID ── */}
@@ -495,7 +495,7 @@ export default function StudioPage() {
                 <div
                   key={item.title}
                   className="group relative overflow-hidden rounded-2xl"
-                  style={{ aspectRatio: "16 / 9" }}  
+                  style={{ aspectRatio: "16 / 9" }}
                 >
                   <img
                     src={item.image}
@@ -528,7 +528,7 @@ export default function StudioPage() {
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">STUDIO WORKFLOW</span>
             <h2 data-svc-heading className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-5xl leading-tight">Creative & Technical Production</h2>
             <p data-svc-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal max-w-3xl mx-auto mb-16">
-              Our studio combines creative direction with advanced cinematic and real-time production workflows to develop deployment-ready content for modern digital environments.
+              Our studio combines creative direction with advanced cinematic and real-time production <br /> workflows to develop deployment-ready content for modern digital environments.
             </p>
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] block tracking-[0.2em]">PRODUCTION CAPABILITIES</span>
           </div>
@@ -550,26 +550,29 @@ export default function StudioPage() {
             <h2 data-caps-heading className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-5xl leading-tight max-auto whitespace-nowrap">Format-Agnostic Creative Production</h2>
             <span data-caps-label className="text-[#737373] text-sm md:text-lg font-normal max-w-2xl mx-auto">We create immersive content for:</span>
           </div>
-          <div className="text-[#737373] text-sm md:text-[15px] font-light mt-8 md:mt-12 mb-2 text-center flex flex-col gap-4">
+          <div className="text-[#737373] text-sm md:text-[15px] font-light mt-8 md:mt-12 mb-2 text-center flex flex-col gap-2 md:gap-4">
 
-           {rows.map((group, index) => (
-  <div
-    key={index}
-    className="flex justify-center gap-2 flex-wrap"
-  >
-    {group.map((cap) => (
-      <span
-        key={cap}
-        data-cap-tag
-        className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414]
-          px-4 py-2 md:py-3 rounded-xl md:rounded-2xl
-          text-sm font-light md:font-normal whitespace-nowrap"
-      >
-        {cap}
-      </span>
-    ))}
-  </div>
-))}
+            {rows.map((group, index) => (
+              <div
+                key={index}
+                className="flex justify-center gap-1.5 md:gap-2 flex-wrap"
+              >
+                {group.map((cap) => (
+                  <span
+                    key={cap}
+                    data-cap-tag
+                    className="bg-[#F5F5F5] border border-[#E6E6E6] text-[#141414]
+            w-[calc(50%-3px)] md:w-auto
+            px-2.5 py-1 md:px-4 md:py-3 rounded-sm md:rounded-2xl
+            text-xs md:text-sm font-light md:font-normal
+            whitespace-nowrap overflow-hidden text-ellipsis
+            text-center"
+                  >
+                    {cap}
+                  </span>
+                ))}
+              </div>
+            ))}
 
           </div>
         </div>
@@ -588,7 +591,7 @@ export default function StudioPage() {
             <span className="label-caps text-white font-medium text-xs md:text-[13px] mb-2 block tracking-widest">REAL-WORLD ENGINEERING</span>
             <h2 className="text-white  mb-4 font-light text-3xl md:text-4xl lg:text-5xl leading-tight max-w-2xl mx-auto">Engineered For Real-World Environments</h2>
             <div className="mb-16">
-              <p data-svc-para className="text-white/70 text-sm md:text-lg font-normal max-w-[800px] mx-auto mb-4">
+              <p data-svc-para className="text-white/70 text-sm md:text-lg font-normal max-w-[900px] mx-auto mb-4">
                 Immersive digital content requires more than great visuals. It must be designed around how people actually experience it — viewing distance, audience movement, dwell time, scale, lighting, screen architecture and the physical environment around it.
               </p>
               <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-[800px] mx-auto">

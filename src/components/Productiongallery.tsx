@@ -1,6 +1,7 @@
 import Assets from "@/lib/assests";
 import Image from "next/image";
 import { useState } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const galleryItems = [
   { id: 1, title: "Creative Concept Development", image: Assets.CreativeConceptDevelopment },
@@ -157,11 +158,13 @@ function GalleryCard({ item, isLarge, total, hovered, setHovered }: CardProps) {
 
 export default function ProductionGallery() {
   const [hovered, setHovered] = useState<number | null>(null);
+  const isMobile = useIsMobile();
 
-  // Chunk into pairs of 2
+  // Chunk into pairs of 2 on desktop, 1 per row on mobile
   const rows: GalleryItem[][] = [];
-  for (let i = 0; i < galleryItems.length; i += 2) {
-    rows.push(galleryItems.slice(i, i + 2));
+  const itemsPerRow = isMobile ? 1 : 2;
+  for (let i = 0; i < galleryItems.length; i += itemsPerRow) {
+    rows.push(galleryItems.slice(i, i + itemsPerRow));
   }
 
   return (
@@ -170,15 +173,17 @@ export default function ProductionGallery() {
         {rows.map((pair, rowIdx) => {
           // Row 0,2,4,6 → large on LEFT  (colIdx 0 = large)
           // Row 1,3,5,7 → large on RIGHT (colIdx 1 = large)
+          // On mobile: all cards are equal size
           const largeOnLeft = rowIdx % 2 === 0;
 
           return (
             <div
               key={rowIdx}
-              style={{ display: "flex", height: "260px", gap: "8px" }}
+              style={{ display: "flex", height: isMobile ? "200px" : "260px", gap: "8px" }}
             >
               {pair.map((item, colIdx) => {
-                const isLarge = largeOnLeft ? colIdx === 1 : colIdx === 0;
+                // On mobile, all cards are equal size; on desktop, alternate large/small
+                const isLarge = isMobile ? false : (largeOnLeft ? colIdx === 1 : colIdx === 0);
                 return (
                   <GalleryCard
                     key={item.id}
