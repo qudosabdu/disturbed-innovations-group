@@ -449,7 +449,7 @@ export default function StudioPage() {
           {/* ── HEADER ── */}
           <div
             data-svc-header
-            className="text-center mb-16 max-w-[840px] mx-auto"
+            className="text-center mb-16 max-w-[1400px] mx-auto"
           >
             <span
               data-svc-label
@@ -473,14 +473,13 @@ export default function StudioPage() {
               or social feed, we create immersive content designed to stop audiences
               in their tracks.
             </p>
-           <p
-  data-svc-para
-  className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mx-auto mb-4 max-w-[920px] "
->
-  We are format-agnostic, production-led and engineered for real-world
-  impact — combining creative direction, 3D production, motion design and
-  technical delivery into one end-to-end studio workflow.
-</p>
+            <p
+              data-svc-para
+              className="text-[#737373] text-sm md:text-lg font-normal leading-relaxed mx-auto mb-4 max-w-4xl "
+            >
+              We are format-agnostic, production-led and engineered for real-world impact — combining creative 
+              direction, 3D production, motion design and technical delivery into one end-to-end studio workflow.
+            </p>
           </div>
 
           {/* ── CARDS GRID ── */}
