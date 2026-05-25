@@ -394,7 +394,7 @@ export default function StudioPage() {
           <h1 data-hero-item className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight">
             Creative Studio
           </h1>
-          <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-[580] mx-auto mb-4 leading-relaxed">
+          <p data-hero-item className="text-[#737373] text-sm md:text-lg font-normal max-w-[580] mx-auto mb-4 leading-relaxed">
             We concept, design and produce immersive brand experiences across modern digital media environments — from HyperGram and anamorphic DOOH to AR, projection mapping, interactive installations, social-first content and large-format digital displays.
           </p>
           <div data-hero-item className="flex items-center justify-center gap-4 opacity-0">
@@ -548,7 +548,7 @@ export default function StudioPage() {
           <div data-caps-header>
             <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block ">FORMATS WE CREATE FOR</span>
             <h2 data-caps-heading className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-5xl leading-tight max-auto whitespace-nowrap">Format-Agnostic Creative Production</h2>
-            <span data-caps-label className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">We create immersive content for:</span>
+            <span data-caps-label className="text-[#737373] text-sm md:text-lg font-normal max-w-2xl mx-auto">We create immersive content for:</span>
           </div>
           <div className="text-[#737373] text-sm md:text-[15px] font-light mt-8 md:mt-12 mb-2 text-center flex flex-col gap-4">
 
@@ -588,7 +588,7 @@ export default function StudioPage() {
             <span className="label-caps text-white font-medium text-xs md:text-[13px] mb-2 block tracking-widest">REAL-WORLD ENGINEERING</span>
             <h2 className="text-white  mb-4 font-light text-3xl md:text-4xl lg:text-5xl leading-tight max-w-2xl mx-auto">Engineered For Real-World Environments</h2>
             <div className="mb-16">
-              <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-[800px] mx-auto mb-4">
+              <p data-svc-para className="text-white/70 text-sm md:text-lg font-normal max-w-[800px] mx-auto mb-4">
                 Immersive digital content requires more than great visuals. It must be designed around how people actually experience it — viewing distance, audience movement, dwell time, scale, lighting, screen architecture and the physical environment around it.
               </p>
               <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-[800px] mx-auto">
