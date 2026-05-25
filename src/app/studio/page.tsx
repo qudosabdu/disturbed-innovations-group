@@ -526,7 +526,7 @@ export default function StudioPage() {
         <div className="max-w-7xl mx-auto">
           <div data-svc-header className="text-center mb-8">
             <span data-svc-label className="label-caps text-[#737373] font-medium text-xs md:text-[13px] mb-2 block tracking-[0.2em]">STUDIO WORKFLOW</span>
-            <h2 data-svc-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xl max-w-4xl mx-auto leading-tight mb-4">Creative & Technical Production</h2>
+            <h2 data-svc-heading className="ttext-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight mb-4">Creative & Technical Production</h2>
             <p data-svc-para className="text-[#737373] text-sm md:text-lg leading-relaxed font-normal max-w-3xl mx-auto mb-16">
               Our studio combines creative direction with advanced cinematic and real-time production workflows to develop deployment-ready content for modern digital environments.
             </p>
@@ -547,7 +547,7 @@ export default function StudioPage() {
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <div data-caps-header>
             <span data-caps-label className="label-caps text-[#737373] text-xs md:text-[13px] font-medium mb-4 block ">FORMATS WE CREATE FOR</span>
-            <h2 data-caps-heading className="text-[#141414] mb-4 font-normal text-xl md:text-5xl lg:text-5xlmax-w-7xl max-auto whitespace-nowrap">Format-Agnostic Creative Production</h2>
+            <h2 data-caps-heading className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight max-auto whitespace-nowrap">Format-Agnostic Creative Production</h2>
             <span data-caps-label className="text-[#737373] text-sm md:text-[17px] font-normal max-w-2xl mx-auto">We create immersive content for:</span>
           </div>
           <div className="text-[#737373] text-sm md:text-[15px] font-light mt-8 md:mt-12 mb-2 text-center flex flex-col gap-4">
