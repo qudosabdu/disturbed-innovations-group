@@ -132,7 +132,7 @@ export default function KeyBenefits() {
 
           {/* Header */}
           <div className="text-center">
-            <p ref={labelRef} className="text-xs uppercase tracking-[0.2em] font-medium mb-1 text-[#737373]">
+            <p ref={labelRef} className="text-[13px] uppercase tracking-[0.2em] font-medium mb-1 text-[#737373]">
               Key Benefits
             </p>
             <div className="overflow-hidden pb-1">

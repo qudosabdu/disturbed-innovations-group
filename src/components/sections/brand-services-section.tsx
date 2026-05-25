@@ -67,7 +67,7 @@ const BrandServicesSection = () => {
 
           {/* ── Left Content ── */}
           <div ref={leftRef} className="w-full lg:w-1/2 will-change-transform">
-            <p data-bs-label className="text-[13px] font-light text-[#737373] leading-[28px] mt-2">
+            <p data-bs-label className="text-[13px] uppercase tracking-[0.2em] font-medium mb-1 text-[#737373]">
               Experiential Innovation Built for Real World Impact
             </p>
             <h2 data-bs-heading className="text-2xl sm:text-3xl md:text-5xl font-light leading-tight text-[#141414CC] tracking-[-0.02em] mb-6 md:mb-8">
