@@ -152,7 +152,7 @@ const LocationActivations = () => {
           {/* Description - appears from bottom */}
           <p
             ref={descriptionRef}
-            className="text-white/60 text-lg font-light max-w-2xl mx-auto"
+            className="text-white/60 text-lg font-normal max-w-2xl mx-auto"
           >
             Explore where our brand experiences connect with audiences.
           </p>

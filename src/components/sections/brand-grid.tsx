@@ -87,7 +87,7 @@ const BrandGrid = () => {
         <div className="mb-8 md:mb-12 text-center">
           <h2
             ref={titleRef}
-            className="text-[#141414] font-light text-2xl md:text-4xl tracking-[-0.01em] will-change-transform"
+            className="text-[#141414] font-light text-2xl md:text-4xl lg:text-5xl tracking-[-0.01em] will-change-transform"
             style={{ lineHeight: '1.2' }}
           >
             We work with <span className="font-bold">200+ brands</span> across the world, including:
