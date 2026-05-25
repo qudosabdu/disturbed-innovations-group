@@ -152,7 +152,7 @@ export default function WorkPage() {
           }}
         />
         <div ref={heroRef} className="max-w-4xl mx-auto relative z-10">
-          <p data-hero-label className="label-caps text-[#737373] mb-4 tracking-[0.1em] text-xs lg:text-sm font-normal will-change-transform opacity-0">
+          <p data-hero-label className="label-caps text-[#737373] mb-4 tracking-[0.1em] text-xs lg:text-[13px] font-normal will-change-transform opacity-0">
             PORTFOLIO
           </p>
           <div className="overflow-hidden pb-1">
@@ -160,7 +160,7 @@ export default function WorkPage() {
               Projects that make an impact
             </h1>
           </div>
-          <p data-hero-para className="text-[#737373] text-xs md:text-base lg:text-[17px] font-normal max-w-2xl mx-auto will-change-transform opacity-0">
+          <p data-hero-para className="text-[#737373] text-xs md:text-base lg:text-lg font-normal max-w-2xl mx-auto will-change-transform opacity-0">
             Propel your brand with Disturbed Media Group, where creativity meets productivity
           </p>
         </div>

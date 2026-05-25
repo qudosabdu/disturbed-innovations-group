@@ -122,7 +122,7 @@ export default function ApplicationsSection({
 
           <p
             data-app-header
-            className="text-white text-sm md:text-[17px] font-normal max-w-lg mx-auto leading-relaxed"
+            className="text-white text-sm md:text-lg font-normal max-w-lg mx-auto leading-relaxed"
           >
             {description}
           </p>

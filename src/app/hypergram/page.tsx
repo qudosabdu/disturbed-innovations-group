@@ -205,7 +205,7 @@ export default function HyperGramPage() {
               {/* <span data-tech-label className="label-caps text-xs md:text-[13px] font-medium tracking-[0.2em] text-[#737373] mb-4 block">
                 HyperGram delivers
               </span> */}
-              <h2 data-tech-heading className="text-2xl text-[#141414] md:text-6xl font-light leading-[1.15] tracking-tight mb-4">
+              <h2 data-tech-heading className="text-2xl text-[#141414] md:text-5xl font-light leading-[1.15] tracking-tight mb-4">
                 HyperGram delivers  <br className="hidden lg:block" />
                 immersive 360° <br className="hidden lg:block" />
                 {/* Displays */}

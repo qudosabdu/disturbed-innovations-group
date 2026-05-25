@@ -274,7 +274,7 @@ export default function AboutPage() {
             We help brands <br className="block md:hidden" />create unforgettable experiences
           </h1>
 
-          <p data-hero-item className="text-[#737373] text-sm md:text-[17px] font-normal max-w-md mx-auto leading-relaxed">
+          <p data-hero-item className="text-[#737373] text-sm md:text-lg font-normal max-w-md mx-auto leading-relaxed">
             Strategise. Design. Execute.
           </p>
         </div>
@@ -291,8 +291,8 @@ export default function AboutPage() {
 
             <div data-stats-left>
               {/* <span data-stats-label className="label-caps text-white/50 font-medium text-xs md:text-[13px] mb-4 block tracking-[0.2em]">OUR STORY</span> */}
-              <h2 data-stats-heading className="text-white font-light text-2xl md:text-4xl lg:text-6xl mb-6">Our Story</h2>
-              <div className="space-y-5 text-white font-light lg:font-normal text-xs md:text-base leading-relaxed">
+              <h2 data-stats-heading className="text-white font-light text-2xl md:text-4xl lg:text-5xl mb-6">Our Story</h2>
+              <div className="space-y-5 text-white font-light lg:font-normal text-xs md:text-lg leading-relaxed">
                 <p data-stats-para>
                   What began as Disturbed Media Group (DMG) has evolved into Disturbed Innovations Group (DIG), marking the next chapter in our special journey.
                 </p>
