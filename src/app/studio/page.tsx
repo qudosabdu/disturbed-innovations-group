@@ -586,7 +586,7 @@ export default function StudioPage() {
         <div className="max-w-7xl mx-auto relative z-10">
           <div data-proc-header className="text-center mb-16">
             <span className="label-caps text-white font-medium text-xs md:text-[13px] mb-2 block tracking-widest">REAL-WORLD ENGINEERING</span>
-            <h2 className="text-[#141414] mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight max-w-2xl mx-auto">Engineered For Real-World Environments</h2>
+            <h2 className="text-white  mb-4 font-light text-3xl md:text-4xl lg:text-6xl leading-tight max-w-2xl mx-auto">Engineered For Real-World Environments</h2>
             <div className="mb-16">
               <p data-svc-para className="text-white/70 text-sm md:text-[17px] font-normal max-w-[800px] mx-auto mb-4">
                 Immersive digital content requires more than great visuals. It must be designed around how people actually experience it — viewing distance, audience movement, dwell time, scale, lighting, screen architecture and the physical environment around it.
