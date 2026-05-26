@@ -69,9 +69,9 @@ export default function Home() {
     <main className="min-h-screen" style={{ background: mainBg }}>
       <HeaderAnimated />
       <VideoHero
-        heroSrc="/assets/videos/Jan_2026_Hypergram_Showreel.mp4"
-        modalSrc="/assets/videos/Jan_2026_Hypergram_Showreel.mp4"
-        videoSrc="/assets/videos/Jan_2026_Hypergram_Showreel.mp4"
+        heroSrc="/assets/videos/2026_Jan_Hy_pergram_Hero_15.webm"
+        modalSrc="/assets/videos/2026_Jan_Hy_pergram _Showreel.webm"
+        videoSrc="/assets/videos/2026_Jan_Hy_pergram _Showreel.webm"
         layout="minimal"
         playVariant="floating"
         pauseWhenOutOfView
