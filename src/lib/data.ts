@@ -127,7 +127,7 @@ export const projects = [
     category: "HyperGram",
   },
   {
-    title: "NESCAFE",
+    title: "NESCAFÉ",
     description: "Promoting product with stunning 3D holographic displays",
     image: Assets.Nescafe,
     tags: ["Holographic", "3D Display", "Product Promotion"],
@@ -190,7 +190,7 @@ export const projects = [
   },
 
   {
-    title: "L'Oreal Paris",
+    title: "L'Oréal Paris",
     description: "Innovative 3D hologram experiential in London",
     image: Assets.L_Oreal,
     tags: ["Holographic", "3D Display", "London"],
