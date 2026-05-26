@@ -9,7 +9,7 @@ import GradientBackground from "@/components/GradientBackground";
 const quickLinks = [
   { label: "HyperGram", href: "/hypergram" },
   { label: "HyperTouch", href: "/hypertouch" },
-  { label: "Creative Studio", href: "/studio" },
+  { label: "Creative Studio", href: "/creative-studio" },
 ];
 
 export default function ContactPage() {
