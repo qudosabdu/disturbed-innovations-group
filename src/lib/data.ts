@@ -1,72 +1,81 @@
-import Assets from '@/lib/assests';
+import Assets from "@/lib/assests";
 
 export const showcaseItems = [
   {
-    title: 'HyperGram Experiences',
-    subtitle: 'Holographic',
+    title: "HyperGram Experiences",
+    subtitle: "Holographic",
     image: Assets.HypergramDreamies.src,
   },
   {
-    title: 'Experiential Installations',
-    subtitle: 'Interactive',
+    title: "Experiential Installations",
+    subtitle: "Interactive",
     image: Assets.ExperientialWheel.src,
   },
   {
-    title: 'Anamorphic 3D DOOH',
-    subtitle: 'Large-Format',
+    title: "Anamorphic 3D DOOH",
+    subtitle: "Large-Format",
     image: Assets.AnamorphicFootball.src,
   },
 ];
 
 export const services = [
-  '3D Content Creation',
-  'Motion Design',
-  'Creative Concepting',
-  'Immersive Experiences',
+  "3D Content Creation",
+  "Motion Design",
+  "Creative Concepting",
+  "Immersive Experiences",
 ];
 
 export const capabilities = [
-  'HyperGram Experiences',
-  'Anamorphic & 3D DOOH',
-  'Large-Format Digital Displays',
-  'Interactive Experiences',
-  'Projection Mapping',
-  'AR Activations',
-  'Experiential Installations',
-  'Retail Media Environments',
-  'Multi-Screen Experiences',
-  'Live Event Visuals',
-  'Social & Digital Platforms',
+  "HyperGram Experiences",
+  "Anamorphic & 3D DOOH",
+  "Large-Format Digital Displays",
+  "Interactive Experiences",
+  "Projection Mapping",
+  "AR Activations",
+  "Experiential Installations",
+  "Retail Media Environments",
+  "Multi-Screen Experiences",
+  "Live Event Visuals",
+  "Social & Digital Platforms",
 ];
 
 export const processSteps = [
   {
-    number: '01',
-    title: 'Viewing Distance',
-    description: 'Composition tuned to how close or far the audience experiences the content.',
+    number: "01",
+    title: "Viewing Distance",
+    description:
+      "Composition tuned to how close or far the audience experiences the content.",
     image: Assets.Distance,
   },
   {
-    number: '02',
-    title: 'Dwell & Movement',
-    description: 'Pacing designed for whether people pass by or stop to engage.',
-    image:Assets.Dwell,
+    number: "02",
+    title: "Dwell & Movement",
+    description:
+      "Pacing designed for whether people pass by or stop to engage.",
+    image: Assets.Dwell,
   },
   {
-    number: '03',
-    title: 'Scale & Lighting',
-    description: 'Look development calibrated to physical screen size and ambient conditions.',
+    number: "03",
+    title: "Scale & Lighting",
+    description:
+      "Look development calibrated to physical screen size and ambient conditions.",
     image: Assets.Scale,
   },
   {
-    number: '04',
-    title: 'Screen Architecture',
-    description: 'Content built around display shape, placement and surrounding space.',
+    number: "04",
+    title: "Screen Architecture",
+    description:
+      "Content built around display shape, placement and surrounding space.",
     image: Assets.Architecture,
   },
 ];
 
-export const categories = ["All", "HyperGram", "HyperTouch", "Bespoke Creations"];
+export const categories = [
+  "All",
+  "HyperGram",
+  "HyperTouch",
+  "Bespoke Creations",
+];
 
 export const projects = [
   {
@@ -79,12 +88,13 @@ export const projects = [
     category: "HyperGram",
   },
   {
-    title: "Mastercard Priceless",
-    description: "Industry-first HyperGram experience in London",
-    image: Assets.Amex,
+    title: "Terry's Chocolate Orange",
+    description: "Terry's Product promotion with holographic 3D display",
+    image: Assets.LiloDisney,
     tags: ["Holographic", "3D Display", "London"],
     category: "HyperGram",
   },
+
   {
     title: "VOXI by Vodafone",
     description: "Innovative 3D hologram experiential in London",
@@ -117,14 +127,14 @@ export const projects = [
     category: "HyperGram",
   },
   {
-    title: "Nescafe Experience",
+    title: "NESCAFE",
     description: "Promoting product with stunning 3D holographic displays",
     image: Assets.Nescafe,
     tags: ["Holographic", "3D Display", "Product Promotion"],
     category: "HyperGram",
   },
   {
-    title: "Bahamas Tourism Board",
+    title: "Air France Holographic Cat Walk",
     // slug: "bahamas-tourism-board",
     description: "Industry-first HyperGram experience in London",
     image: Assets.AirFrance,
@@ -148,7 +158,7 @@ export const projects = [
     category: "Bespoke Creations",
   },
   {
-    title: "Peugeot Holographic Display",
+    title: "Signify / Mercedes F1",
     description:
       "Showcasing automotive excellence through holographic technology",
     image: Assets.F1CarCopy,
@@ -170,19 +180,20 @@ export const projects = [
     tags: ["Technology", "Events", "Product Launch"],
     category: "HyperTouch",
   },
+
   {
-    title: "Terry's Chocolate Orange",
-    description: "Terry's Product promotion with holographic 3D display",
-    image: Assets.LiloDisney,
+    title: "Mastercard Priceless",
+    description: "Industry-first HyperGram experience in London",
+    image: Assets.Amex,
     tags: ["Holographic", "3D Display", "London"],
     category: "HyperGram",
   },
+
   {
-    title: "Loreal",
+    title: "L'Oreal Paris",
     description: "Innovative 3D hologram experiential in London",
     image: Assets.L_Oreal,
     tags: ["Holographic", "3D Display", "London"],
     category: "Bespoke Creations",
   },
 ];
-
