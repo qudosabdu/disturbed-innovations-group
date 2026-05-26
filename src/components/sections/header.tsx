@@ -34,7 +34,7 @@ const Header = ({ forceWhiteBg = false }: { forceWhiteBg?: boolean }) => {
     { label: "Work", href: "/projects" },
     { label: "HyperGram", href: "/hypergram" },
     { label: "HyperTouch", href: "/hypertouch" },
-    { label: "Studio", href: "/studio" },
+    { label: "Creative Studio", href: "/creative-studio" },
     { label: "About", href: "/about" },
   ];
 

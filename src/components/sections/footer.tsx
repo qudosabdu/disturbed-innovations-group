@@ -182,7 +182,7 @@ const Footer = ({
   const servicesLinks = [
     { label: "Hyper Gram", href: "/hypergram" },
     { label: "Hyper Touch", href: "/hypertouch" },
-    { label: "Studio", href: "/studio" },
+    { label: "Creative Studio", href: "/creative-studio" },
     // { label: "Holographic Displays", href: "/services/holograms" },
   ];
 
