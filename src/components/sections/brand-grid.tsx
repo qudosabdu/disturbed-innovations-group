@@ -119,11 +119,11 @@ const BrandGrid = () => {
                   width={140}
                   height={60}
                   className={`w-auto object-contain ${brand.name === 'Harry Potter'
-                      ? 'max-w-[130px] md:max-w-[160px] max-h-[52px] md:max-h-[64px] scale-[1.70]'
-                      : brand.name === 'Emporio Armani' || brand.name === 'Stanley Black & Decker' ||  brand.name === 'UEFA Women’s Euro 2025' || brand.name === 'U'
-                        ? 'max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px] scale-[1.35]'
-                        : 'max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px]'
-                        
+                    ? 'max-w-[130px] md:max-w-[160px] max-h-[52px] md:max-h-[64px] scale-[1.70]'
+                    : brand.name === 'Emporio Armani' || brand.name === 'Stanley Black & Decker' || brand.name === 'UEFA Women’s Euro 2025' || brand.name === 'Dolce & Gabbana' || brand.name === 'Nestlé' || brand.name === 'Mastercard Modern' || brand.name === 'Danone' || brand.name ==='Disney' || brand.name ==='United Airlines'
+                      ? 'max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px] scale-[1.35]'
+                      : 'max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px]'
+
                     }`}
                   loading="lazy"
                 />
