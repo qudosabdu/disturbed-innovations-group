@@ -7,6 +7,38 @@ import logo_w from "@/assets/images/logo_w.svg";
 import HyperGram from "@/assets/images/HyperGram.svg";
 import HyperTouch from "@/assets/images/HyperTouch.svg";
 
+
+
+import NetflixLogo from "@/assets/images/companies_logos/01_netflix.svg";
+import BayerLogo from "@/assets/images/companies_logos/02_bayer_ag.svg";
+import BridgestoneLogo from "@/assets/images/companies_logos/03_bridgestone.svg";
+import PepsiLogo from "@/assets/images/companies_logos/04_pepsi.svg";
+import KelloggLogo from "@/assets/images/companies_logos/05_kellogg.svg";
+import BMWLogo from "@/assets/images/companies_logos/06_bmw.svg";
+import PSGLogo from "@/assets/images/companies_logos/07_psg.svg";
+import EmporioArmaniLogo from "@/assets/images/companies_logos/08_emporio_armani.svg";
+import LorealLogo from "@/assets/images/companies_logos/09_l-oreal.svg";
+import PandoraLogo from "@/assets/images/companies_logos/10_pandora.svg";
+import HasbroLogo from "@/assets/images/companies_logos/11_hasbro.svg";
+import DanoneLogo from "@/assets/images/companies_logos/20_danone.svg";
+import UEFAWomenEuroLogo from "@/assets/images/companies_logos/12_uefa-womens-euro-2025.svg";
+import WestfieldLogo from "@/assets/images/companies_logos/13_westfield.svg";
+import StanleyBlackDeckerLogo from "@/assets/images/companies_logos/14_stanley_black_decker.svg";
+import UnileverLogo from "@/assets/images/companies_logos/15_unilever.svg";
+import DisneyLogo from "@/assets/images/companies_logos/16_disney.svg";
+import DolceGabbanaLogo from "@/assets/images/companies_logos/17_dolce-and-gabbana.svg";
+import NestleLogo from "@/assets/images/companies_logos/18_nestle.svg";
+import MastercardModernLogo from "@/assets/images/companies_logos/19_mastercard-modern.svg";
+import AmazonLogo from "@/assets/images/companies_logos/21_amazon.svg";
+import SamsungLogo from "@/assets/images/companies_logos/22_samsung.svg";
+import WWELogo from "@/assets/images/companies_logos/24_wwe.svg";
+import LogitechLogo from "@/assets/images/companies_logos/23_logitech.svg";
+import UnitedAirlinesLogo from "@/assets/images/companies_logos/25_united_airlines.svg";
+import MattelLogo from "@/assets/images/companies_logos/26_mattel.svg";
+import BurgerKingLogo from "@/assets/images/companies_logos/27_burger-king.svg";
+import HarryPotterLogo from "@/assets/images/companies_logos/28_harry_potter.svg";
+
+
 import audi_logo from "@/assets/images/company logo/audi_logo.svg";
 import bayer_logo from "@/assets/images/company logo/bayer_logo.svg";
 import colgate_logo from "@/assets/images/company logo/colgate_logo.svg";
@@ -180,6 +212,37 @@ const Assets = {
   LogoWhite: logo_w,
   HyperGram: HyperGram,
   HyperTouch: HyperTouch,
+
+
+  NetflixLogo: NetflixLogo,
+  BayerLogo: BayerLogo,
+  BridgestoneLogo: BridgestoneLogo,
+  PepsiLogo: PepsiLogo,
+  KelloggLogo: KelloggLogo,
+  BMWLogo: BMWLogo,
+  PSGLogo: PSGLogo,
+  EmporioArmaniLogo:EmporioArmaniLogo,
+  LorealLogo: LorealLogo,
+  PandoraLogo: PandoraLogo,
+  HasbroLogo: HasbroLogo,
+  
+  UEFAWomenEuroLogo: UEFAWomenEuroLogo,
+  WestfieldLogo:WestfieldLogo,
+  StanleyBlackDeckerLogo: StanleyBlackDeckerLogo,
+  UnileverLogo: UnileverLogo,
+  DisneyLogo: DisneyLogo,
+  DolceGabbanaLogo: DolceGabbanaLogo,
+  NestleLogo: NestleLogo,
+  MastercardModernLogo: MastercardModernLogo,
+  DanoneLogo:DanoneLogo,
+  AmazonLogo: AmazonLogo,
+  SamsungLogo: SamsungLogo,
+  WWELogo: WWELogo,
+  LogitechLogo: LogitechLogo,
+  UnitedAirlinesLogo: UnitedAirlinesLogo,
+  MattelLogo: MattelLogo,
+  BurgerKingLogo: BurgerKingLogo,
+  HarryPotterLogo: HarryPotterLogo,
 
   Audi: audi_logo,
   Disney: disneyi_logo,

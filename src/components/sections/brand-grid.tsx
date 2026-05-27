@@ -6,31 +6,42 @@ import Assets from '@/lib/assests';
 import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 
 const brands = [
-  { name: 'WWE', logo: Assets.WWE },
-  { name: 'Red Bull', logo: Assets.RedBull },
-  { name: 'Samsung', logo: Assets.Samsung },
-  { name: 'Vodafone', logo: Assets.Vodafone },
-  { name: 'Hot Wheels', logo: Assets.HotWheels },
-  { name: 'Burger King', logo: Assets.BurgerKing },
-  { name: 'Bayer', logo: Assets.Bayer },
-  { name: 'Emporio Armani', logo: Assets.EmporioArmani },
-  { name: 'Unilever', logo: Assets.Unilever },
-  { name: 'Google', logo: Assets.Google },
-  { name: 'Pepsi', logo: Assets.Pepsi },
-  { name: 'Visa', logo: Assets.Visa },
-  { name: 'Colgate', logo: Assets.Colgate },
-  { name: 'Nestle', logo: Assets.Nestle },
-  { name: 'PSG', logo: Assets.PSG },
-  { name: 'Audi', logo: Assets.Audi },
-  { name: 'Disney', logo: Assets.Disney },
-  { name: 'Universal Music Group', logo: Assets.UniversalMusicGroup },
+  { name: 'Netflix', logo: Assets.NetflixLogo },
+  { name: 'Bayer', logo: Assets.BayerLogo },
+  { name: 'Bridgestone', logo: Assets.BridgestoneLogo },
+  { name: 'Pepsi', logo: Assets.PepsiLogo },
+  { name: 'Kellogg', logo: Assets.KelloggLogo },
+  { name: 'BMW', logo: Assets.BMWLogo },
+  { name: 'PSG', logo: Assets.PSGLogo },
+  { name: 'Emporio Armani', logo: Assets.EmporioArmaniLogo },
+  { name: 'L’Oréal', logo: Assets.LorealLogo },
+  { name: 'Pandora', logo: Assets.PandoraLogo },
+  { name: 'Hasbro', logo: Assets.HasbroLogo },
+  { name: 'UEFA Women’s Euro 2025', logo: Assets.UEFAWomenEuroLogo },
+  { name: 'Westfield', logo: Assets.WestfieldLogo },
+  { name: 'Stanley Black & Decker', logo: Assets.StanleyBlackDeckerLogo },
+  { name: 'Unilever', logo: Assets.UnileverLogo },
+  { name: 'Disney', logo: Assets.DisneyLogo },
+  { name: 'Dolce & Gabbana', logo: Assets.DolceGabbanaLogo },
+  { name: 'Nestlé', logo: Assets.NestleLogo },
+  { name: 'Mastercard Modern', logo: Assets.MastercardModernLogo },
+  { name: 'Danone', logo: Assets.DanoneLogo },
+  { name: 'Amazon', logo: Assets.AmazonLogo },
+  { name: 'Samsung', logo: Assets.SamsungLogo },
+  { name: 'Logitech', logo: Assets.LogitechLogo },
+  { name: 'WWE', logo: Assets.WWELogo },
+  { name: 'United Airlines', logo: Assets.UnitedAirlinesLogo },
+  { name: 'Mattel', logo: Assets.MattelLogo },
+  { name: 'Burger King', logo: Assets.BurgerKingLogo },
+  { name: 'Harry Potter', logo: Assets.HarryPotterLogo },
 ];
+
 
 const BrandGrid = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef   = useRef<HTMLHeadingElement>(null);
-  const gridRef    = useRef<HTMLDivElement>(null);
-  const ctaRef     = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -42,7 +53,7 @@ const BrandGrid = () => {
 
       // ── Initial states ──
       g.set(titleRef.current, { y: 55, autoAlpha: 0, filter: 'blur(12px)' });
-      g.set(ctaRef.current,   { y: 24, autoAlpha: 0, scale: 0.85 });
+      g.set(ctaRef.current, { y: 24, autoAlpha: 0, scale: 0.85 });
 
       // Logos: random scatter from above with random tilt
       logos.forEach((logo: Element) => {
@@ -94,7 +105,7 @@ const BrandGrid = () => {
           </h2>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-8 gap-y-6 md:gap-y-16 items-center justify-items-center">
+        <div ref={gridRef} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-x-8 gap-y-6 md:gap-y-16 items-center justify-items-center">
           {brands.map((brand, index) => (
             <div
               key={`${brand.name}-${index}`}
@@ -107,7 +118,13 @@ const BrandGrid = () => {
                   alt={brand.name}
                   width={140}
                   height={60}
-                  className="w-auto max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px] object-contain"
+                  className={`w-auto object-contain ${brand.name === 'Harry Potter'
+                      ? 'max-w-[130px] md:max-w-[160px] max-h-[52px] md:max-h-[64px] scale-[1.70]'
+                      : brand.name === 'Emporio Armani' || brand.name === 'Stanley Black & Decker' ||  brand.name === 'UEFA Women’s Euro 2025' || brand.name === 'U'
+                        ? 'max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px] scale-[1.35]'
+                        : 'max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px]'
+                        
+                    }`}
                   loading="lazy"
                 />
               </div>
