@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Assets from '@/lib/assests';
 import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
+import Link from 'next/link';
 
 const brands = [
   { name: 'Netflix', logo: Assets.NetflixLogo, maxW: 110, maxH: 20, scale: 1 },
@@ -135,8 +136,8 @@ const BrandGrid = () => {
         </div>
 
         <div ref={ctaRef} className="text-center mt-8 md:mt-12 will-change-transform">
-          <a
-            href="/clients"
+          <Link
+            href="/projects"
             className="group inline-flex items-center gap-2 text-sm font-normal text-[#14141499]/60 hover:text-black transition-all duration-300 link-animated"
           >
             Our clients
@@ -153,7 +154,7 @@ const BrandGrid = () => {
             >
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </section>
