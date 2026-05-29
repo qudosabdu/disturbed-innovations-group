@@ -6,34 +6,34 @@ import Assets from '@/lib/assests';
 import { loadGSAP, prefersReducedMotion } from '@/lib/animation';
 
 const brands = [
-  { name: 'Netflix', logo: Assets.NetflixLogo },
-  { name: 'Bayer', logo: Assets.BayerLogo },
-  { name: 'Bridgestone', logo: Assets.BridgestoneLogo },
-  { name: 'Pepsi', logo: Assets.PepsiLogo },
-  { name: 'Kellogg', logo: Assets.KelloggLogo },
-  { name: 'BMW', logo: Assets.BMWLogo },
-  { name: 'PSG', logo: Assets.PSGLogo },
-  { name: 'Emporio Armani', logo: Assets.EmporioArmaniLogo },
-  { name: 'L’Oréal', logo: Assets.LorealLogo },
-  { name: 'Pandora', logo: Assets.PandoraLogo },
-  { name: 'Hasbro', logo: Assets.HasbroLogo },
-  { name: 'UEFA Women’s Euro 2025', logo: Assets.UEFAWomenEuroLogo },
-  { name: 'Westfield', logo: Assets.WestfieldLogo },
-  { name: 'Stanley Black & Decker', logo: Assets.StanleyBlackDeckerLogo },
-  { name: 'Unilever', logo: Assets.UnileverLogo },
-  { name: 'Disney', logo: Assets.DisneyLogo },
-  { name: 'Dolce & Gabbana', logo: Assets.DolceGabbanaLogo },
-  { name: 'Nestlé', logo: Assets.NestleLogo },
-  { name: 'Mastercard Modern', logo: Assets.MastercardModernLogo },
-  { name: 'Danone', logo: Assets.DanoneLogo },
-  { name: 'Amazon', logo: Assets.AmazonLogo },
-  { name: 'Samsung', logo: Assets.SamsungLogo },
-  { name: 'Logitech', logo: Assets.LogitechLogo },
-  { name: 'WWE', logo: Assets.WWELogo },
-  { name: 'United Airlines', logo: Assets.UnitedAirlinesLogo },
-  { name: 'Mattel', logo: Assets.MattelLogo },
-  { name: 'Burger King', logo: Assets.BurgerKingLogo },
-  { name: 'Harry Potter', logo: Assets.HarryPotterLogo },
+  { name: 'Netflix', logo: Assets.NetflixLogo, maxW: 110, maxH: 20, scale: 1 },
+  { name: 'Bayer', logo: Assets.BayerLogo, maxW: 90, maxH: 40, scale: 1 },
+  { name: 'Bridgestone', logo: Assets.BridgestoneLogo, maxW: 120, maxH: 40, scale: 1 },
+  { name: 'Pepsi', logo: Assets.PepsiLogo, maxW: 80, maxH: 90, scale: 1.2 },
+  { name: 'Kellogg', logo: Assets.KelloggLogo, maxW: 90, maxH: 45, scale: 1.2 },
+  { name: 'BMW', logo: Assets.BMWLogo, maxW: 70, maxH: 40, scale: 1.1 },
+  { name: 'PSG', logo: Assets.PSGLogo, maxW: 75, maxH: 40, scale: 1.1 },
+  { name: 'Emporio Armani', logo: Assets.EmporioArmaniLogo, maxW: 120, maxH: 50, scale: 1.3 },
+  { name: 'L’Oréal', logo: Assets.LorealLogo, maxW: 120, maxH: 40, scale: 0.9 },
+  { name: 'Pandora', logo: Assets.PandoraLogo, maxW: 110, maxH: 40, scale: 1 },
+  { name: 'Hasbro', logo: Assets.HasbroLogo, maxW: 90, maxH: 40, scale: 1 },
+  { name: 'UEFA Women’s Euro 2025', logo: Assets.UEFAWomenEuroLogo, maxW: 120, maxH: 55, scale: 1 },
+  { name: 'Westfield', logo: Assets.WestfieldLogo, maxW: 110, maxH: 40, scale: 0.9 },
+  { name: 'Stanley Black & Decker', logo: Assets.StanleyBlackDeckerLogo, maxW: 130, maxH: 45, scale: 1.4 },
+  { name: 'Unilever', logo: Assets.UnileverLogo, maxW: 70, maxH: 50, scale: 1 },
+  { name: 'Disney', logo: Assets.DisneyLogo, maxW: 120, maxH: 50, scale: 1.2 },
+  { name: 'Dolce & Gabbana', logo: Assets.DolceGabbanaLogo, maxW: 130, maxH: 50, scale: 1.2 },
+  { name: 'Nestlé', logo: Assets.NestleLogo, maxW: 120, maxH: 50, scale: 1 },
+  { name: 'Mastercard Modern', logo: Assets.MastercardModernLogo, maxW: 110, maxH: 40, scale: 0.9 },
+  { name: 'Danone', logo: Assets.DanoneLogo, maxW: 110, maxH: 55, scale: 1.2 },
+  { name: 'Amazon', logo: Assets.AmazonLogo, maxW: 110, maxH: 40, scale: 0.9 },
+  { name: 'Samsung', logo: Assets.SamsungLogo, maxW: 120, maxH: 50, scale: 1 },
+  { name: 'Logitech', logo: Assets.LogitechLogo, maxW: 120, maxH: 55, scale: 0.8 },
+  { name: 'WWE', logo: Assets.WWELogo, maxW: 80, maxH: 60, scale: 1 },
+  { name: 'United Airlines', logo: Assets.UnitedAirlinesLogo, maxW: 120, maxH: 55, scale: 1.2 },
+  { name: 'Mattel', logo: Assets.MattelLogo, maxW: 80, maxH: 50, scale: 1 },
+  { name: 'Burger King', logo: Assets.BurgerKingLogo, maxW: 90, maxH: 50, scale: 1 },
+  { name: 'Harry Potter', logo: Assets.HarryPotterLogo, maxW: 150, maxH: 65, scale: 1.6 },
 ];
 
 
@@ -94,7 +94,7 @@ const BrandGrid = () => {
         background: 'linear-gradient(180deg, #FFFFFF 0%, #D9CDDF 30%, #D9D4E2 50%, #D9E3E8 80%, #DEEDE8 100%), linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 58%)'
       }}
     >
-      <div className="max-w-[1280px] mx-auto relative z-10">
+      <div className="max-w-[1420px] mx-auto relative z-10">
         <div className="mb-8 md:mb-12 text-center">
           <h2
             ref={titleRef}
@@ -105,12 +105,15 @@ const BrandGrid = () => {
           </h2>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-x-8 gap-y-6 md:gap-y-16 items-center justify-items-center">
+        <div
+          ref={gridRef}
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 
+             gap-x-12 gap-y-6 md:gap-y-16 items-center justify-items-center"
+        >
           {brands.map((brand, index) => (
             <div
               key={`${brand.name}-${index}`}
-              data-brand
-              className="relative flex items-center justify-center w-full h-16 md:h-20 will-change-transform"
+              className="relative flex items-center justify-center w-full h-16 md:h-20"
             >
               <div className="relative w-full h-full flex items-center justify-center p-2">
                 <Image
@@ -118,13 +121,12 @@ const BrandGrid = () => {
                   alt={brand.name}
                   width={140}
                   height={60}
-                  className={`w-auto object-contain ${brand.name === 'Harry Potter'
-                    ? 'max-w-[130px] md:max-w-[160px] max-h-[52px] md:max-h-[64px] scale-[1.70]'
-                    : brand.name === 'Emporio Armani' || brand.name === 'Stanley Black & Decker' || brand.name === 'UEFA Women’s Euro 2025' || brand.name === 'Dolce & Gabbana' || brand.name === 'Nestlé' || brand.name === 'Mastercard Modern' || brand.name === 'Danone' || brand.name ==='Disney' || brand.name ==='United Airlines'
-                      ? 'max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px] scale-[1.35]'
-                      : 'max-w-[100px] md:max-w-[120px] max-h-[40px] md:max-h-[50px]'
-
-                    }`}
+                  style={{
+                    maxWidth: `${brand.maxW}px`,
+                    maxHeight: `${brand.maxH}px`,
+                    transform: `scale(${brand.scale})`,
+                  }}
+                  className="w-auto object-contain"
                   loading="lazy"
                 />
               </div>
