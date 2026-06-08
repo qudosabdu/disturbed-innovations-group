@@ -13,18 +13,22 @@ const Philosophy = () => {
   const approachCards = [
     {
       icon: <Image src={Assets.ArrowOne} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
-      title: "Creative Thinking. Technical Execution",
-      description: "Bold ideas mean nothing without flawless delivery. Our team combines creativity, innovation, and technical expertise to bring standout experiences to life.",
+      // title: "Creative Thinking. Technical Execution",
+      title: "DIG creates experiences that audiences can't ignore.",
+      // description: "Bold ideas mean nothing without flawless delivery. Our team combines creativity, innovation, and technical expertise to bring standout experiences to life.",
+      description: "Combining immersive technology, creative innovation, and flawless execution, we deliver high-impact activations across live events, retail, entertainment, public spaces, and cultural moments worldwide. Built to be remembered. Designed to be shared. Engineered to deliver results.",
     },
     {
       icon: <Image src={Assets.ArrowTwo} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
       title: "Ultra-fast turnaround times",
-      description: "Rapid execution without compromising on quality.",
+      // description: "Rapid execution without compromising on quality.",
+      description: "Speed matters when opportunities are limited. Our agile global team, streamlined workflows, and trusted production partners allow us to move from concept to live activation at pace, without compromising creativity, quality, or attention to detail.",
     },
     {
       icon: <Image src={Assets.ArrowThree} alt="Arrow" width={20} height={20} className="text-[#FF7E33]" />,
       title: "Flexible partnership models",
-      description: "Scalable solutions that adapt to your brand's needs.",
+      // description: "Scalable solutions that adapt to your brand's needs.",
+      description: "Every brand is different. Whether you need end-to-end campaign delivery, specialist creative support, production expertise, or a long-term strategic partner, we build scalable solutions tailored to your goals, timelines, and budget.",
     },
   ];
 
