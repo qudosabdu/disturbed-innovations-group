@@ -11,6 +11,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "DIG - Disturbed Innovations Group",
   description: "Breakthrough traditional advertising with cutting-edge 8K Ultra-HD 3D technology and experiential campaigns",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
