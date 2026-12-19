@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { SITE_URL, SITE_NAME, SITE_SHORT_NAME, SITE_DESCRIPTION, SITE_KEYWORDS, organizationJsonLd } from "@/lib/seo";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
@@ -9,11 +10,53 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "DIG - Disturbed Innovations Group",
-  description: "Breakthrough traditional advertising with cutting-edge 8K Ultra-HD 3D technology and experiential campaigns",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} (${SITE_SHORT_NAME}) | Experiential Marketing & 3D Holographic Brand Activations`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Marketing",
+  alternates: { canonical: "/" },
   icons: {
     icon: "/favicon.svg",
   },
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: "/",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} (${SITE_SHORT_NAME})`,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} (${SITE_SHORT_NAME})`,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+      "max-snippet": -1,
+    },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
+  // Paste the code from Google Search Console here (HTML tag method), then redeploy.
+  // verification: { google: "YOUR_GOOGLE_VERIFICATION_CODE" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#141414",
 };
 
 export default function RootLayout({
@@ -26,6 +69,9 @@ export default function RootLayout({
   if (isPrivate) {
     return (
       <html lang="en">
+        <head>
+          <meta name="robots" content="noindex, nofollow" />
+        </head>
         <body className={`${inter.variable} antialiased`} suppressHydrationWarning={true}>
           {/* Blank screen for private mode */}
         </body>
@@ -36,6 +82,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} antialiased`} suppressHydrationWarning={true}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         {children}
       </body>
     </html>
